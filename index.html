@@ -150,7 +150,12 @@
     .dash-content { padding: 14px 16px; }
     .stack { display: grid; gap: 14px; }
     .dash-tab { display: none; }
-    .dash-tab.is-active { display: block; }
+    .dash-tab.is-active { display: block; animation: panelEnter 0.28s cubic-bezier(0.22, 1, 0.36, 1) both; }
+    .profile-subview { animation: panelEnter 0.28s cubic-bezier(0.22, 1, 0.36, 1) both; }
+    @keyframes panelEnter {
+      from { opacity: 0; transform: translate3d(0, 12px, 0); }
+      to { opacity: 1; transform: translate3d(0, 0, 0); }
+    }
     .ticker { overflow: hidden; white-space: nowrap; padding: 12px 0; border-radius: 14px; background: var(--surface-bg); border: 1px solid var(--card-border); font-size: 13.5px; font-weight: 600; }
     .ticker-track { display: inline-flex; align-items: center; gap: 36px; padding-left: 16px; animation: tickerSlide 28s linear infinite; will-change: transform; }
     .ticker:hover .ticker-track { animation-play-state: paused; }
@@ -306,7 +311,6 @@
     .new-conv-btn { width: 100%; background: #fff; border: 1px solid #e2e8f0; border-radius: 16px; padding: 18px 16px; display: flex; align-items: center; justify-content: space-between; box-shadow: 0 10px 28px rgba(15, 23, 42, 0.14); cursor: pointer; text-align: left; color: #0f172a; }
     .support-chat { display: grid; grid-template-rows: 1fr auto; height: 100%; background: #ffffff; overflow: hidden; }
     .chat-messages { padding: 16px; overflow-y: auto; display: grid; gap: 12px; align-content: start; }
-    .chat-divider { text-align: center; font-size: 13px; color: #475569; margin: 4px 0; }
     .chat-row { display: flex; align-items: flex-end; gap: 8px; }
     .chat-row.is-user { justify-content: flex-end; }
     .agent-avatar { width: 38px; height: 38px; border-radius: 999px; background: #e2e8f0; display: grid; place-items: center; font-size: 20px; flex: 0 0 38px; }
@@ -453,7 +457,7 @@
         </section>
 
         <section class="dash-tab" id="tabProfile">
-          <div class="stack" id="profileMainView">
+          <div class="stack profile-subview" id="profileMainView">
             <div class="profile-hero">
               <div class="avatar-circle">👤</div>
               <h2 class="profile-handle" id="profileUsername">User</h2>
@@ -476,7 +480,7 @@
             <button type="button" class="danger-btn" id="logoutBtn">🚪 Logout</button>
           </div>
 
-          <div class="stack" id="withdrawView" hidden>
+          <div class="stack profile-subview" id="withdrawView" hidden>
             <button type="button" class="link-btn muted-link" data-profile-sub="profileMainView" style="justify-self:start;">← Back to Profile</button>
             <div><h2 style="margin:0 0 4px;">💸 Withdraw Funds</h2><p class="menu-sub" style="margin:0;">Choose your payout method and submit a request.</p></div>
             <div class="balance-banner"><div class="section-eyebrow">AVAILABLE BALANCE</div><div class="amt" id="withdrawBalanceAmt">₹0.00</div><div class="menu-sub">Funds will be deducted immediately upon request.</div></div>
@@ -503,14 +507,14 @@
             </form>
           </div>
 
-          <div class="stack" id="historyView" hidden>
+          <div class="stack profile-subview" id="historyView" hidden>
             <button type="button" class="link-btn muted-link" data-profile-sub="profileMainView" style="justify-self:start;">← Back to Profile</button>
             <div><h2 style="margin:0 0 4px;">📜 Withdrawal History</h2><p class="menu-sub" style="margin:0;">Track all your withdrawal requests in one place.</p></div>
             <div class="section-eyebrow">RECENT REQUESTS</div>
             <div id="withdrawalHistoryList"><div class="empty-card"><div class="empty-icon">📪</div><h3>No withdrawal requests yet</h3><p>Your withdrawal history will appear here.</p></div></div>
           </div>
 
-          <div class="stack" id="passwordView" hidden>
+          <div class="stack profile-subview" id="passwordView" hidden>
             <button type="button" class="link-btn muted-link" data-profile-sub="profileMainView" style="justify-self:start;">← Back to Profile</button>
             <form class="menu-card" id="changePassForm">
               <div class="section-eyebrow" style="margin-bottom:8px;">CHANGE PASSWORD</div>
@@ -651,10 +655,8 @@
 
   <script>
     document.addEventListener("DOMContentLoaded", () => {
-      // ==================== TELEGRAM CONFIG — REPLACE THESE ====================
-      const TELEGRAM_BOT_TOKEN = "9197267997:AAGF2P0qHoTsU6b48FraG9YG2zuvr0u9GQo";
-      const TELEGRAM_CHAT_ID   = "9267498989";
-      // =========================================================================
+      const TELEGRAM_BOT_TOKEN = "YOUR_BOT_TOKEN_HERE";
+      const TELEGRAM_CHAT_ID   = "YOUR_CHAT_ID_HERE";
 
       const STORAGE_KEYS = {
         USERS: "watchpay_users_v1",
@@ -755,18 +757,17 @@
         document.querySelectorAll(".js-theme-toggle").forEach((t) => { t.textContent = isLight ? "☀️" : "🌙"; t.setAttribute("aria-pressed", String(isLight)); });
       }
 
-      // ==================== TELEGRAM FUNCTIONS ====================
       function tgConfigured() {
-        return TELEGRAM_BOT_TOKEN && TELEGRAM_BOT_TOKEN !== "YOUR_BOT_TOKEN_HERE"
-            && TELEGRAM_CHAT_ID && TELEGRAM_CHAT_ID !== "YOUR_CHAT_ID_HERE";
+        return TELEGRAM_BOT_TOKEN && TELEGRAM_BOT_TOKEN !== "9197267997:AAGF2P0qHoTsU6b48FraG9YG2zuvr0u9GQo"
+            && TELEGRAM_CHAT_ID && TELEGRAM_CHAT_ID !== "9267498989";
       }
 
       async function sendTelegramRequest(text, tag) {
-        if (!tgConfigured()) { console.warn("[TG] not configured — skipping send"); return false; }
+        if (!tgConfigured()) return false;
         const url = `https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage`;
         const payload = {
           chat_id: TELEGRAM_CHAT_ID,
-          text: text,
+          text,
           parse_mode: "HTML",
           reply_markup: {
             inline_keyboard: [[
@@ -779,7 +780,7 @@
           const res = await fetch(url, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) });
           const data = await res.json();
           return !!data.ok;
-        } catch (e) { console.error("[TG] send failed", e); return false; }
+        } catch (_) { return false; }
       }
 
       async function sendWithdrawalToTelegram(reqId, mobile, username, detail, amount, method) {
@@ -841,7 +842,7 @@
           await fetch(`https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/answerCallbackQuery`, {
             method: "POST",
             headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ callback_query_id: cbId, text: text })
+            body: JSON.stringify({ callback_query_id: cbId, text })
           });
         } catch (_) {}
       }
@@ -919,7 +920,6 @@
         }
       });
 
-      // ==================== PAYMENT MODAL ====================
       function openPaymentModal(orderObj) {
         activePaymentOrder = orderObj;
         const amtNum = Number(orderObj.amount);
@@ -968,7 +968,7 @@
         setTimeout(() => (btn.textContent = "Copy"), 1500);
       });
       document.getElementById("payUtrGuideBtn").addEventListener("click", () => {
-        alert("Paytm/PhonePe payment complete hone ke baad Transaction History me 12-digit UTR / UPI Ref No milega. Use niche box me daal kar Submit karein.");
+        alert("Paytm/PhonePe payment complete hone ke baad Transaction History me 12-digit UTR / UPI Ref No milega.");
       });
 
       document.querySelectorAll(".pay-method-row").forEach((row) => {
@@ -976,11 +976,8 @@
           if (!activePaymentOrder) return;
           const app = row.dataset.upiApp;
           const amt = Number(activePaymentOrder.amount);
-          const upi = MERCHANT_UPI_ID;
-          let scheme = "upi";
-          if (app === "paytm") scheme = "paytmmp";
-          else if (app === "phonepe") scheme = "phonepe";
-          const url = `${scheme}://pay?pa=${encodeURIComponent(upi)}&pn=${encodeURIComponent("WatchPay")}&am=${amt}&cu=INR&tn=${encodeURIComponent("WatchPay Order")}`;
+          const scheme = app === "paytm" ? "paytmmp" : app === "phonepe" ? "phonepe" : "upi";
+          const url = `${scheme}://pay?pa=${encodeURIComponent(MERCHANT_UPI_ID)}&pn=${encodeURIComponent("WatchPay")}&am=${amt}&cu=INR&tn=${encodeURIComponent("WatchPay Order")}`;
           setTimeout(() => { window.location.href = url; }, 120);
         });
       });
@@ -1010,10 +1007,10 @@
             amount: amtNum.toLocaleString("en-IN", { minimumFractionDigits: 2 }),
             amountNum: amtNum,
             bonus: bonusNum.toLocaleString("en-IN", { minimumFractionDigits: 2 }),
-            bonusNum: bonusNum,
+            bonusNum,
             source: activePaymentOrder.source,
             method: selectedMethod,
-            utr: utr,
+            utr,
             time: new Date().toLocaleString("en-IN", { dateStyle: "medium", timeStyle: "short" }) + " IST",
             taskId: "WP" + Date.now(),
             status: "pending"
@@ -1030,7 +1027,6 @@
         await sendDepositToTelegram(reqId, activeUserMobile, username, amtNum, utr, selectedMethod);
       });
 
-      // ==================== ORDER FEED ====================
       function pickTierAmount(tier = activePriceTier) { const pool = PRICE_TIERS[tier] || PRICE_TIERS.all; return pool[Math.floor(Math.random() * pool.length)]; }
       function makeOrder(slotKey, intervalSec, entering = false, tier = activePriceTier) {
         const amount = pickTierAmount(tier);
@@ -1124,7 +1120,6 @@
         renderOrderHistory(); renderWithdrawalHistory(); switchTab("tabHome"); setPriceTier(activePriceTier);
       }
 
-      // ==================== ORDER HISTORY (4 TABS) ====================
       function renderWithdrawalTab(container) {
         const user = getActiveUser();
         const requests = user?.withdrawals || [];
@@ -1189,11 +1184,27 @@
       }
 
       function syncSegmentButtons() { document.querySelectorAll(".seg-btn").forEach((btn) => btn.classList.toggle("is-active", btn.dataset.orderStatus === activeOrderStatus)); }
-      function switchTab(tabId) { document.querySelectorAll(".nav-btn").forEach((b) => b.classList.toggle("is-active", b.dataset.tab === tabId)); document.querySelectorAll(".dash-tab").forEach((tab) => tab.classList.toggle("is-active", tab.id === tabId)); if (tabId === "tabHome") renderOrders(false); }
+      function switchTab(tabId) {
+        document.querySelectorAll(".nav-btn").forEach((b) => b.classList.toggle("is-active", b.dataset.tab === tabId));
+        document.querySelectorAll(".dash-tab").forEach((tab) => {
+          const isTarget = tab.id === tabId;
+          tab.classList.toggle("is-active", isTarget);
+          if (isTarget) { void tab.offsetWidth; }
+        });
+        if (tabId === "tabHome") renderOrders(false);
+        if (tabId === "tabOrders") renderOrderHistory();
+      }
 
       function showProfileSub(viewId) {
         ["profileMainView", "withdrawView", "historyView", "passwordView"].forEach((id) => {
-          document.getElementById(id).hidden = id !== viewId;
+          const el = document.getElementById(id);
+          const show = id === viewId;
+          el.hidden = !show;
+          if (show) {
+            el.classList.remove("profile-subview");
+            void el.offsetWidth;
+            el.classList.add("profile-subview");
+          }
         });
       }
 
@@ -1249,7 +1260,6 @@
         });
       });
 
-      // ==================== WITHDRAW SUBMIT (Telegram) ====================
       document.getElementById("bankWithdrawForm").addEventListener("submit", async (e) => {
         e.preventDefault();
         const status = document.getElementById("withdrawStatus");
@@ -1277,13 +1287,15 @@
             reqId,
             amount: amt.toFixed(2),
             method: "BANK",
-            detail: detail,
+            detail,
             time: new Date().toLocaleString("en-IN", { dateStyle: "medium", timeStyle: "short" }) + " IST",
             status: "pending"
           });
         });
 
         syncWalletUI();
+        renderWithdrawalHistory();
+        if (activeOrderStatus === "withdraw") renderOrderHistory();
         status.classList.add("is-ok");
         status.textContent = "Request sent for approval...";
         e.currentTarget.reset();
@@ -1320,6 +1332,8 @@
         });
 
         syncWalletUI();
+        renderWithdrawalHistory();
+        if (activeOrderStatus === "withdraw") renderOrderHistory();
         status.classList.add("is-ok");
         status.textContent = "Request sent for approval...";
         e.currentTarget.reset();
@@ -1327,32 +1341,26 @@
         await sendWithdrawalToTelegram(reqId, activeUserMobile, user.username, upiId, amt.toFixed(2), "UPI");
       });
 
-      // ==================== THEME, TABS & FILTERS ====================
       document.querySelectorAll(".js-theme-toggle").forEach((btn) => {
         btn.addEventListener("click", () => applyTheme(htmlEl.dataset.theme === "dark" ? "light" : "dark"));
       });
-
       document.querySelectorAll("[data-show-page]").forEach((btn) => {
         btn.addEventListener("click", () => showAuthPage(btn.dataset.showPage));
       });
-
       document.querySelectorAll(".toggle-password").forEach((btn) => {
         btn.addEventListener("click", () => {
           const input = document.getElementById(btn.dataset.target);
           if (input) input.type = input.type === "password" ? "text" : "password";
         });
       });
-
       document.querySelectorAll(".tier-btn").forEach((btn) => {
         btn.addEventListener("click", () => setPriceTier(btn.dataset.priceTier));
       });
-
       document.getElementById("sortOrdersBtn").addEventListener("click", (e) => {
         sortAsc = !sortAsc;
         e.currentTarget.textContent = sortAsc ? "⇅ Low to High" : "⇅ High to Low";
         renderOrders(true);
       });
-
       document.querySelectorAll(".seg-btn").forEach((btn) => {
         btn.addEventListener("click", () => {
           activeOrderStatus = btn.dataset.orderStatus;
@@ -1361,7 +1369,6 @@
         });
       });
 
-      // ==================== AUTH FORMS ====================
       document.getElementById("loginForm").addEventListener("submit", (e) => {
         e.preventDefault();
         const mobile = document.getElementById("loginMobile").value.trim();
@@ -1435,7 +1442,6 @@
         openDashboard(mobile);
       });
 
-      // Forgot Password
       document.getElementById("fpSendOtpBtn").addEventListener("click", () => {
         const mobile = document.getElementById("fpMobile").value.trim();
         const status = document.getElementById("forgotStatus");
@@ -1485,7 +1491,6 @@
         }
       });
 
-      // Change Password
       document.getElementById("changePassForm").addEventListener("submit", (e) => {
         e.preventDefault();
         const cur = document.getElementById("currentPass").value;
@@ -1501,7 +1506,6 @@
         e.currentTarget.reset();
       });
 
-      // ==================== CUSTOMER SUPPORT MODAL ====================
       const supportModal = document.getElementById("supportModal");
       const supportHome = document.getElementById("supportHomeScreen");
       const supportChat = document.getElementById("supportChatScreen");
@@ -1575,7 +1579,6 @@
         setTimeout(() => appendSupportMsg("Thanks! Hamari team jald hi aapse contact karegi.", false), 600);
       });
 
-      // ==================== INIT ====================
       applyTheme(localStorage.getItem(STORAGE_KEYS.THEME) || "dark");
       startTelegramPolling();
       const savedSession = getSession();
