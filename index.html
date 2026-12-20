@@ -20,11 +20,27 @@
       --accent-glow: rgba(34, 197, 122, 0.35);
       --toggle-bg: #1c2422;
       --toggle-icon: #facc15;
+      --step-inactive: #26312e;
+      --line-bg: #2b3835;
       --banner-bg: rgba(20, 74, 53, 0.45);
       --banner-border: rgba(34, 197, 122, 0.45);
+      --tag-bg: rgba(59, 130, 246, 0.14);
+      --tag-text: #7dd3fc;
+      --tag-border: rgba(59, 130, 246, 0.35);
+      --badge-bg: #1c262b;
+      --badge-text: #93c5fd;
       --pending-bg: rgba(245, 158, 11, 0.12);
       --pending-border: rgba(245, 158, 11, 0.38);
       --pending-text: #fbbf24;
+      --sold-bg: rgba(239, 68, 68, 0.12);
+      --sold-border: rgba(248, 113, 113, 0.45);
+      --sold-text: #f87171;
+      --danger-bg: rgba(127, 29, 29, 0.35);
+      --danger-border: rgba(248, 113, 113, 0.35);
+      --danger-text: #fca5a5;
+      --info-bg: rgba(30, 58, 138, 0.32);
+      --info-border: rgba(96, 165, 250, 0.35);
+      --info-text: #93c5fd;
       --logout-bg: linear-gradient(180deg, #ef4444, #dc2626);
     }
     html[data-theme="light"] {
@@ -42,11 +58,27 @@
       --accent-glow: rgba(22, 163, 99, 0.25);
       --toggle-bg: #e2e8f0;
       --toggle-icon: #0f172a;
+      --step-inactive: #cbd5e1;
+      --line-bg: #cbd5e1;
       --banner-bg: rgba(22, 163, 99, 0.12);
       --banner-border: rgba(22, 163, 99, 0.35);
+      --tag-bg: rgba(37, 99, 235, 0.1);
+      --tag-text: #1d4ed8;
+      --tag-border: rgba(37, 99, 235, 0.25);
+      --badge-bg: #e2e8f0;
+      --badge-text: #1e3a8a;
       --pending-bg: rgba(245, 158, 11, 0.14);
       --pending-border: rgba(217, 119, 6, 0.4);
       --pending-text: #b45309;
+      --sold-bg: rgba(254, 226, 226, 0.85);
+      --sold-border: rgba(220, 38, 38, 0.45);
+      --sold-text: #dc2626;
+      --danger-bg: rgba(254, 226, 226, 0.9);
+      --danger-border: rgba(220, 38, 38, 0.35);
+      --danger-text: #991b1b;
+      --info-bg: rgba(219, 234, 254, 0.9);
+      --info-border: rgba(37, 99, 235, 0.3);
+      --info-text: #1e40af;
       --logout-bg: linear-gradient(180deg, #ef4444, #dc2626);
     }
     * { box-sizing: border-box; }
@@ -74,6 +106,13 @@
     .brand { margin: 0; text-align: center; font-size: 30px; font-weight: 800; letter-spacing: 0.06em; }
     .brand span { color: var(--accent); }
     .subtitle { margin: 8px 0 22px; text-align: center; color: var(--muted); font-size: 14px; }
+    .stepper { display: flex; align-items: center; justify-content: center; gap: 10px; margin: 0 0 24px; }
+    .step { width: 34px; height: 34px; border-radius: 999px; display: grid; place-items: center; font-size: 14px; font-weight: 700; background: var(--step-inactive); color: var(--muted); }
+    .step.is-active, .step.is-done { background: var(--accent); color: #052013; box-shadow: 0 0 18px var(--accent-glow); }
+    .step-line { width: 40px; height: 2px; background: var(--line-bg); }
+    .step-line.is-done { background: var(--accent); }
+    .success-banner { display: flex; align-items: flex-start; gap: 12px; padding: 14px; margin-bottom: 20px; border-radius: 14px; background: var(--banner-bg); border: 1px solid var(--banner-border); font-size: 13px; line-height: 1.45; }
+    .success-check { flex: 0 0 22px; height: 22px; border-radius: 6px; display: grid; place-items: center; background: var(--accent); color: #052013; font-weight: 800; font-size: 13px; }
     .page { display: none; }
     .page.is-active { display: block; }
     .field { margin-bottom: 14px; }
@@ -86,10 +125,10 @@
     .input-group input::placeholder { color: var(--muted); }
     .toggle-password { height: 100%; padding: 0 14px; border: 0; background: transparent; color: var(--muted); font-size: 18px; cursor: pointer; }
 
-    /* Clean centered OTP input without spinners or 1 2 3 4 artifacts */
+    /* Clean centered OTP input without spinners or 1 2 3 4 clutter */
     .otp-input-group {
       display: flex; align-items: center; justify-content: center;
-      height: 54px; border-radius: 12px; background: var(--input-bg);
+      height: 50px; border-radius: 12px; background: var(--input-bg);
       border: 1px solid var(--input-border); overflow: hidden;
     }
     .otp-input-group:focus-within {
@@ -99,7 +138,7 @@
     .otp-input-group input {
       width: 100%; height: 100%; padding: 0 14px; border: 0;
       background: transparent; color: var(--text); font-size: 20px; font-weight: 700;
-      text-align: center; letter-spacing: 0.35em; outline: none;
+      text-align: center; letter-spacing: 0.4em; outline: none;
       -webkit-appearance: none; -moz-appearance: textfield;
     }
     .otp-input-group input::-webkit-outer-spin-button,
@@ -112,13 +151,18 @@
 
     .submit-btn { width: 100%; height: 50px; margin-top: 6px; border: 0; border-radius: 14px; background: linear-gradient(180deg, #2fd488, var(--accent)); color: #062114; font-size: 15.5px; font-weight: 700; cursor: pointer; box-shadow: 0 10px 28px var(--accent-glow); }
     .danger-btn { width: 100%; height: 50px; border: 0; border-radius: 14px; background: var(--logout-bg); color: #ffffff; font-size: 15.5px; font-weight: 700; cursor: pointer; }
-    .forgot-wrap, .center-link, .card-footer { margin-top: 14px; text-align: center; font-size: 14px; color: var(--muted); }
-    .forgot-wrap { text-align: right; }
+    .forgot-wrap { margin-top: 14px; text-align: right; }
+    .center-link { margin-top: 14px; text-align: center; font-size: 14px; color: var(--muted); }
     .link-btn { padding: 0; border: 0; background: transparent; color: var(--accent); font: inherit; font-weight: 600; cursor: pointer; }
     .link-btn.muted-link { color: var(--muted); }
+    .link-btn:hover { text-decoration: underline; }
+    .card-footer { margin-top: 24px; text-align: center; font-size: 14px; color: var(--muted); }
+    .card-footer .eyebrow { margin: 0 0 8px; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; }
+    .card-footer p:last-child { margin: 0; }
     .status { min-height: 20px; margin-top: 10px; font-size: 13px; color: #f87171; text-align: center; }
     .status.is-ok { color: var(--accent); }
 
+    /* Main app layout */
     .app-shell { max-width: 980px; margin: 0 auto; padding: 18px 16px 96px; }
     .topbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 18px; }
     .topbar-actions { display: flex; align-items: center; gap: 10px; }
@@ -127,6 +171,7 @@
     .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
     .item-card { background: var(--surface-2); border: 1px solid var(--card-border); border-radius: 16px; padding: 14px; display: grid; gap: 10px; }
     .badge { display: inline-flex; align-items: center; padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 700; background: var(--pending-bg); color: var(--pending-text); border: 1px solid var(--pending-border); width: fit-content; }
+    .badge.is-ok { background: var(--banner-bg); color: var(--accent); border-color: var(--banner-border); }
     .profile-sub { display: none; }
     .profile-sub.is-active { display: grid; gap: 14px; }
     .bottom-nav {
@@ -139,6 +184,7 @@
   </style>
 </head>
 <body>
+  <!-- AUTH VIEW -->
   <section id="authView" class="app-view is-active">
     <div class="auth-shell">
       <div class="auth-card">
@@ -172,7 +218,7 @@
           </div>
         </form>
 
-        <!-- REGISTER (NO SEND OTP BUTTON) -->
+        <!-- REGISTER (NO SEND OTP BUTTON — AUTO-FILL OTP) -->
         <form id="registerPage" class="page">
           <p class="subtitle">Create your account &amp; save locally</p>
           <div class="field">
@@ -202,7 +248,7 @@
           <div class="field">
             <label for="regOtp">Enter OTP</label>
             <div class="otp-input-group">
-              <input id="regOtp" type="text" inputmode="numeric" maxlength="6" placeholder="Auto-fill OTP" autocomplete="one-time-code" required />
+              <input id="regOtp" type="text" inputmode="numeric" maxlength="6" placeholder="OTP" autocomplete="one-time-code" required />
             </div>
           </div>
           <button type="submit" class="submit-btn">Verify &amp; Create Account</button>
@@ -210,7 +256,7 @@
           <div class="card-footer"><p>Already registered? <button type="button" class="link-btn" id="goLoginFromRegBtn">Login →</button></p></div>
         </form>
 
-        <!-- FORGOT PASSWORD (NO SEND OTP BUTTON) -->
+        <!-- FORGOT PASSWORD (NO SEND OTP BUTTON — AUTO-FILL OTP) -->
         <form id="forgotPage" class="page">
           <p class="subtitle">Reset your password</p>
           <div class="field">
@@ -220,12 +266,16 @@
           <div class="field">
             <label for="fpOtp">Enter OTP</label>
             <div class="otp-input-group">
-              <input id="fpOtp" type="text" inputmode="numeric" maxlength="6" placeholder="Auto-fill OTP" autocomplete="one-time-code" required />
+              <input id="fpOtp" type="text" inputmode="numeric" maxlength="6" placeholder="OTP" autocomplete="one-time-code" required />
             </div>
           </div>
           <div class="field">
             <label for="fpNewPass">New Password</label>
-            <div class="input-group"><span class="input-icon">🔒</span><input id="fpNewPass" type="password" placeholder="At least 6 characters" required /></div>
+            <div class="input-group">
+              <span class="input-icon">🔒</span>
+              <input id="fpNewPass" type="password" placeholder="At least 6 characters" required />
+              <button type="button" class="toggle-password" data-target="fpNewPass">👁</button>
+            </div>
           </div>
           <button type="submit" class="submit-btn">Reset Password</button>
           <div id="fpStatus" class="status"></div>
@@ -246,6 +296,7 @@
         </div>
       </header>
 
+      <!-- HOME TAB -->
       <div id="tabHome" class="page is-active">
         <div class="panel">
           <h3>Live Tasks &amp; Orders</h3>
@@ -257,6 +308,7 @@
         </div>
       </div>
 
+      <!-- SUPPORT TAB -->
       <div id="tabSupport" class="page">
         <div class="panel">
           <h3>Customer Support</h3>
@@ -270,6 +322,7 @@
         </div>
       </div>
 
+      <!-- PROFILE TAB -->
       <div id="tabProfile" class="page">
         <div class="panel">
           <h3 id="profileName">User</h3>
@@ -374,8 +427,8 @@
 
     async function autoFillOtp(phone, inputId, statusId, label) {
       if (phone.length !== 10) return;
-      const code = state.otpByPhone[phone] || String(Math.floor(100000 + Math.random() * 900000));
       const isNew = !state.otpByPhone[phone];
+      const code = state.otpByPhone[phone] || String(Math.floor(100000 + Math.random() * 900000));
       state.otpByPhone[phone] = code;
       saveState();
       const input = document.getElementById(inputId);
@@ -439,7 +492,7 @@
         <div class="item-card">
           <strong>${o.title}</strong>
           <span class="muted">₹${Number(o.amount).toFixed(2)} • ${o.time}</span>
-          <span class="badge">${o.status}</span>
+          <span class="badge ${o.status === 'Completed' ? 'is-ok' : ''}">${o.status}</span>
         </div>
       `).join("");
     }
@@ -492,11 +545,17 @@
     document.getElementById("goLoginFromRegBtn").addEventListener("click", () => showAuthPage("loginPage"));
     document.getElementById("goLoginFromFpBtn").addEventListener("click", () => showAuthPage("loginPage"));
 
-    // Auto-fill OTP on phone input/blur for Register & Forgot Password
+    // Auto-fill OTP automatically on phone input/blur
     document.getElementById("regPhone").addEventListener("input", (e) => {
       autoFillOtp(e.target.value.trim(), "regOtp", "regStatus", "Reg");
     });
+    document.getElementById("regPhone").addEventListener("blur", (e) => {
+      autoFillOtp(e.target.value.trim(), "regOtp", "regStatus", "Reg");
+    });
     document.getElementById("fpPhone").addEventListener("input", (e) => {
+      autoFillOtp(e.target.value.trim(), "fpOtp", "fpStatus", "Reset");
+    });
+    document.getElementById("fpPhone").addEventListener("blur", (e) => {
       autoFillOtp(e.target.value.trim(), "fpOtp", "fpStatus", "Reset");
     });
 
