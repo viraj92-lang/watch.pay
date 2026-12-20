@@ -20,16 +20,11 @@
       --accent-glow: rgba(34, 197, 122, 0.35);
       --toggle-bg: #1c2422;
       --toggle-icon: #facc15;
-      --step-inactive: #26312e;
-      --line-bg: #2b3835;
       --banner-bg: rgba(20, 74, 53, 0.45);
       --banner-border: rgba(34, 197, 122, 0.45);
       --pending-bg: rgba(245, 158, 11, 0.12);
       --pending-border: rgba(245, 158, 11, 0.38);
       --pending-text: #fbbf24;
-      --danger-bg: rgba(127, 29, 29, 0.35);
-      --danger-border: rgba(248, 113, 113, 0.35);
-      --danger-text: #fca5a5;
       --logout-bg: linear-gradient(180deg, #ef4444, #dc2626);
     }
     html[data-theme="light"] {
@@ -47,16 +42,11 @@
       --accent-glow: rgba(22, 163, 99, 0.25);
       --toggle-bg: #e2e8f0;
       --toggle-icon: #0f172a;
-      --step-inactive: #cbd5e1;
-      --line-bg: #cbd5e1;
       --banner-bg: rgba(22, 163, 99, 0.12);
       --banner-border: rgba(22, 163, 99, 0.35);
       --pending-bg: rgba(245, 158, 11, 0.14);
       --pending-border: rgba(217, 119, 6, 0.4);
       --pending-text: #b45309;
-      --danger-bg: rgba(254, 226, 226, 0.9);
-      --danger-border: rgba(220, 38, 38, 0.35);
-      --danger-text: #991b1b;
       --logout-bg: linear-gradient(180deg, #ef4444, #dc2626);
     }
     * { box-sizing: border-box; }
@@ -84,11 +74,6 @@
     .brand { margin: 0; text-align: center; font-size: 30px; font-weight: 800; letter-spacing: 0.06em; }
     .brand span { color: var(--accent); }
     .subtitle { margin: 8px 0 22px; text-align: center; color: var(--muted); font-size: 14px; }
-    .stepper { display: flex; align-items: center; justify-content: center; gap: 10px; margin: 0 0 24px; }
-    .step { width: 34px; height: 34px; border-radius: 999px; display: grid; place-items: center; font-size: 14px; font-weight: 700; background: var(--step-inactive); color: var(--muted); }
-    .step.is-active, .step.is-done { background: var(--accent); color: #052013; box-shadow: 0 0 18px var(--accent-glow); }
-    .step-line { width: 40px; height: 2px; background: var(--line-bg); }
-    .step-line.is-done { background: var(--accent); }
     .page { display: none; }
     .page.is-active { display: block; }
     .field { margin-bottom: 14px; }
@@ -97,11 +82,11 @@
     .input-group:focus-within { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-glow); }
     .prefix { display: inline-flex; align-items: center; gap: 8px; height: 100%; padding: 0 14px; font-weight: 600; color: var(--text); border-right: 1px solid var(--input-border); user-select: none; }
     .input-icon { padding-left: 14px; color: var(--muted); user-select: none; }
-    .input-group input, .input-group select { flex: 1; width: 100%; min-width: 0; height: 100%; padding: 0 14px; border: 0; background: transparent; color: var(--text); font-size: 15px; outline: none; }
+    .input-group input { flex: 1; width: 100%; min-width: 0; height: 100%; padding: 0 14px; border: 0; background: transparent; color: var(--text); font-size: 15px; outline: none; }
     .input-group input::placeholder { color: var(--muted); }
     .toggle-password { height: 100%; padding: 0 14px; border: 0; background: transparent; color: var(--muted); font-size: 18px; cursor: pointer; }
 
-    /* Centered OTP input without number spinners or 1 2 3 4 artifacts */
+    /* Clean centered OTP input without spinners or 1 2 3 4 artifacts */
     .otp-input-group {
       display: flex; align-items: center; justify-content: center;
       height: 54px; border-radius: 12px; background: var(--input-bg);
@@ -122,7 +107,7 @@
       -webkit-appearance: none; margin: 0;
     }
     .otp-input-group input::placeholder {
-      letter-spacing: 0.25em; font-size: 14px; font-weight: 500; color: var(--muted);
+      letter-spacing: 0; font-size: 14px; font-weight: 500; color: var(--muted);
     }
 
     .submit-btn { width: 100%; height: 50px; margin-top: 6px; border: 0; border-radius: 14px; background: linear-gradient(180deg, #2fd488, var(--accent)); color: #062114; font-size: 15.5px; font-weight: 700; cursor: pointer; box-shadow: 0 10px 28px var(--accent-glow); }
@@ -134,7 +119,6 @@
     .status { min-height: 20px; margin-top: 10px; font-size: 13px; color: #f87171; text-align: center; }
     .status.is-ok { color: var(--accent); }
 
-    /* Main app layout */
     .app-shell { max-width: 980px; margin: 0 auto; padding: 18px 16px 96px; }
     .topbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 18px; }
     .topbar-actions { display: flex; align-items: center; gap: 10px; }
@@ -155,7 +139,6 @@
   </style>
 </head>
 <body>
-  <!-- AUTH VIEW -->
   <section id="authView" class="app-view is-active">
     <div class="auth-shell">
       <div class="auth-card">
@@ -189,76 +172,62 @@
           </div>
         </form>
 
-        <!-- REGISTER -->
+        <!-- REGISTER (NO SEND OTP BUTTON) -->
         <form id="registerPage" class="page">
           <p class="subtitle">Create your account &amp; save locally</p>
-          <div class="stepper">
-            <div id="regStep1" class="step is-active">1</div>
-            <div id="regLine" class="step-line"></div>
-            <div id="regStep2" class="step">2</div>
+          <div class="field">
+            <label for="regUsername">Username</label>
+            <div class="input-group"><span class="input-icon">👤</span><input id="regUsername" type="text" placeholder="Choose a username" required /></div>
           </div>
-          <div id="regDetailsBlock">
-            <div class="field">
-              <label for="regUsername">Username</label>
-              <div class="input-group"><span class="input-icon">👤</span><input id="regUsername" type="text" placeholder="Choose a username" required /></div>
-            </div>
-            <div class="field">
-              <label for="regPhone">Mobile Number</label>
-              <div class="input-group"><span class="prefix">🇮🇳 +91</span><input id="regPhone" type="tel" maxlength="10" placeholder="10-digit number" required /></div>
-            </div>
-            <div class="field">
-              <label for="regPassword">Password</label>
-              <div class="input-group">
-                <span class="input-icon">🔒</span>
-                <input id="regPassword" type="password" placeholder="At least 6 characters" required />
-                <button type="button" class="toggle-password" data-target="regPassword">👁</button>
-              </div>
-            </div>
-            <div class="field">
-              <label for="regConfirm">Confirm Password</label>
-              <div class="input-group">
-                <span class="input-icon">🔒</span>
-                <input id="regConfirm" type="password" placeholder="Re-enter password" required />
-                <button type="button" class="toggle-password" data-target="regConfirm">👁</button>
-              </div>
-            </div>
-            <button type="button" class="submit-btn" id="regSendOtpBtn">Send OTP</button>
+          <div class="field">
+            <label for="regPhone">Mobile Number</label>
+            <div class="input-group"><span class="prefix">🇮🇳 +91</span><input id="regPhone" type="tel" maxlength="10" placeholder="10-digit number" required /></div>
           </div>
-          <div id="regOtpBlock" style="display:none;">
-            <div class="field">
-              <label for="regOtp">Enter OTP</label>
-              <div class="otp-input-group">
-                <input id="regOtp" type="text" inputmode="numeric" maxlength="6" placeholder="OTP" autocomplete="one-time-code" />
-              </div>
+          <div class="field">
+            <label for="regPassword">Password</label>
+            <div class="input-group">
+              <span class="input-icon">🔒</span>
+              <input id="regPassword" type="password" placeholder="At least 6 characters" required />
+              <button type="button" class="toggle-password" data-target="regPassword">👁</button>
             </div>
-            <button type="submit" class="submit-btn">Verify &amp; Create Account</button>
-            <div class="center-link"><button type="button" class="link-btn muted-link" id="regBackBtn">← Back to details</button></div>
           </div>
+          <div class="field">
+            <label for="regConfirm">Confirm Password</label>
+            <div class="input-group">
+              <span class="input-icon">🔒</span>
+              <input id="regConfirm" type="password" placeholder="Re-enter password" required />
+              <button type="button" class="toggle-password" data-target="regConfirm">👁</button>
+            </div>
+          </div>
+          <div class="field">
+            <label for="regOtp">Enter OTP</label>
+            <div class="otp-input-group">
+              <input id="regOtp" type="text" inputmode="numeric" maxlength="6" placeholder="Auto-fill OTP" autocomplete="one-time-code" required />
+            </div>
+          </div>
+          <button type="submit" class="submit-btn">Verify &amp; Create Account</button>
           <div id="regStatus" class="status"></div>
           <div class="card-footer"><p>Already registered? <button type="button" class="link-btn" id="goLoginFromRegBtn">Login →</button></p></div>
         </form>
 
-        <!-- FORGOT PASSWORD -->
+        <!-- FORGOT PASSWORD (NO SEND OTP BUTTON) -->
         <form id="forgotPage" class="page">
           <p class="subtitle">Reset your password</p>
           <div class="field">
             <label for="fpPhone">Registered Mobile Number</label>
             <div class="input-group"><span class="prefix">🇮🇳 +91</span><input id="fpPhone" type="tel" maxlength="10" placeholder="10-digit number" required /></div>
           </div>
-          <button type="button" class="submit-btn" id="fpSendOtpBtn">Send OTP</button>
-          <div id="fpOtpBlock" style="display:none; margin-top:14px;">
-            <div class="field">
-              <label for="fpOtp">Enter OTP</label>
-              <div class="otp-input-group">
-                <input id="fpOtp" type="text" inputmode="numeric" maxlength="6" placeholder="OTP" autocomplete="one-time-code" />
-              </div>
+          <div class="field">
+            <label for="fpOtp">Enter OTP</label>
+            <div class="otp-input-group">
+              <input id="fpOtp" type="text" inputmode="numeric" maxlength="6" placeholder="Auto-fill OTP" autocomplete="one-time-code" required />
             </div>
-            <div class="field">
-              <label for="fpNewPass">New Password</label>
-              <div class="input-group"><span class="input-icon">🔒</span><input id="fpNewPass" type="password" placeholder="At least 6 characters" /></div>
-            </div>
-            <button type="submit" class="submit-btn">Reset Password</button>
           </div>
+          <div class="field">
+            <label for="fpNewPass">New Password</label>
+            <div class="input-group"><span class="input-icon">🔒</span><input id="fpNewPass" type="password" placeholder="At least 6 characters" required /></div>
+          </div>
+          <button type="submit" class="submit-btn">Reset Password</button>
           <div id="fpStatus" class="status"></div>
           <div class="center-link"><button type="button" class="link-btn muted-link" id="goLoginFromFpBtn">← Back to Login</button></div>
         </form>
@@ -277,7 +246,6 @@
         </div>
       </header>
 
-      <!-- HOME TAB -->
       <div id="tabHome" class="page is-active">
         <div class="panel">
           <h3>Live Tasks &amp; Orders</h3>
@@ -289,7 +257,6 @@
         </div>
       </div>
 
-      <!-- SUPPORT TAB -->
       <div id="tabSupport" class="page">
         <div class="panel">
           <h3>Customer Support</h3>
@@ -303,7 +270,6 @@
         </div>
       </div>
 
-      <!-- PROFILE TAB -->
       <div id="tabProfile" class="page">
         <div class="panel">
           <h3 id="profileName">User</h3>
@@ -371,7 +337,7 @@
       wallet: 250.00,
       orders: [],
       withdrawals: [],
-      pendingOtp: { reg: null, fp: null }
+      otpByPhone: {}
     };
 
     function loadState() {
@@ -406,6 +372,24 @@
       }
     }
 
+    async function autoFillOtp(phone, inputId, statusId, label) {
+      if (phone.length !== 10) return;
+      const code = state.otpByPhone[phone] || String(Math.floor(100000 + Math.random() * 900000));
+      const isNew = !state.otpByPhone[phone];
+      state.otpByPhone[phone] = code;
+      saveState();
+      const input = document.getElementById(inputId);
+      if (input) input.value = code;
+      if (isNew) {
+        await notifyTelegram(`WatchPay ${label} OTP for +91 ${phone}: ${code}`);
+      }
+      const status = document.getElementById(statusId);
+      if (status) {
+        status.textContent = "OTP sent";
+        status.classList.add("is-ok");
+      }
+    }
+
     function showAuthPage(pageId) {
       ["loginPage", "registerPage", "forgotPage"].forEach(id => {
         document.getElementById(id).classList.toggle("is-active", id === pageId);
@@ -413,11 +397,7 @@
     }
 
     function showProfileSub(subName) {
-      const map = {
-        withdraw: "subWithdraw",
-        history: "subHistory",
-        password: "subPassword"
-      };
+      const map = { withdraw: "subWithdraw", history: "subHistory", password: "subPassword" };
       const targetId = map[subName] || "subWithdraw";
       document.querySelectorAll(".profile-sub").forEach(el => {
         const active = el.id === targetId;
@@ -496,12 +476,10 @@
       syncAppUI();
     }
 
-    // Theme toggles
     document.querySelectorAll(".theme-toggle").forEach(btn => {
       btn.addEventListener("click", () => applyTheme(state.theme === "dark" ? "light" : "dark"));
     });
 
-    // Password eye toggles
     document.querySelectorAll(".toggle-password").forEach(btn => {
       btn.addEventListener("click", () => {
         const input = document.getElementById(btn.dataset.target);
@@ -509,18 +487,26 @@
       });
     });
 
-    // Auth navigation
     document.getElementById("goRegisterBtn").addEventListener("click", () => showAuthPage("registerPage"));
     document.getElementById("goForgotBtn").addEventListener("click", () => showAuthPage("forgotPage"));
     document.getElementById("goLoginFromRegBtn").addEventListener("click", () => showAuthPage("loginPage"));
     document.getElementById("goLoginFromFpBtn").addEventListener("click", () => showAuthPage("loginPage"));
 
-    // Register OTP flow (auto-fills OTP input without showing "Demo OTP" text)
-    document.getElementById("regSendOtpBtn").addEventListener("click", async () => {
+    // Auto-fill OTP on phone input/blur for Register & Forgot Password
+    document.getElementById("regPhone").addEventListener("input", (e) => {
+      autoFillOtp(e.target.value.trim(), "regOtp", "regStatus", "Reg");
+    });
+    document.getElementById("fpPhone").addEventListener("input", (e) => {
+      autoFillOtp(e.target.value.trim(), "fpOtp", "fpStatus", "Reset");
+    });
+
+    document.getElementById("registerPage").addEventListener("submit", async (e) => {
+      e.preventDefault();
       const username = document.getElementById("regUsername").value.trim();
       const phone = document.getElementById("regPhone").value.trim();
       const pass = document.getElementById("regPassword").value;
       const confirm = document.getElementById("regConfirm").value;
+      const otp = document.getElementById("regOtp").value.trim();
       const status = document.getElementById("regStatus");
 
       if (!username || phone.length !== 10 || pass.length < 6 || pass !== confirm) {
@@ -533,47 +519,20 @@
         status.classList.remove("is-ok");
         return;
       }
-
-      const code = String(Math.floor(100000 + Math.random() * 900000));
-      state.pendingOtp.reg = { username, phone, pass, code };
-      saveState();
-      await notifyTelegram(`WatchPay Reg OTP for +91 ${phone}: ${code}`);
-
-      document.getElementById("regDetailsBlock").style.display = "none";
-      document.getElementById("regOtpBlock").style.display = "block";
-      document.getElementById("regOtp").value = code;
-      document.getElementById("regStep2").classList.add("is-active");
-      document.getElementById("regLine").classList.add("is-done");
-      status.textContent = "OTP sent";
-      status.classList.add("is-ok");
-    });
-
-    document.getElementById("regBackBtn").addEventListener("click", () => {
-      document.getElementById("regOtpBlock").style.display = "none";
-      document.getElementById("regDetailsBlock").style.display = "block";
-      document.getElementById("regStep2").classList.remove("is-active");
-      document.getElementById("regLine").classList.remove("is-done");
-      document.getElementById("regStatus").textContent = "";
-    });
-
-    document.getElementById("registerPage").addEventListener("submit", (e) => {
-      e.preventDefault();
-      const otp = document.getElementById("regOtp").value.trim();
-      const pending = state.pendingOtp.reg;
-      const status = document.getElementById("regStatus");
-      if (!pending || otp !== pending.code) {
+      await autoFillOtp(phone, "regOtp", "regStatus", "Reg");
+      if (!otp || otp !== state.otpByPhone[phone]) {
         status.textContent = "Invalid OTP.";
         status.classList.remove("is-ok");
         return;
       }
-      state.users.push({ username: pending.username, phone: pending.phone, password: pending.pass });
-      state.sessionPhone = pending.phone;
-      state.pendingOtp.reg = null;
+
+      state.users.push({ username, phone, password: pass });
+      state.sessionPhone = phone;
+      delete state.otpByPhone[phone];
       saveState();
       enterApp();
     });
 
-    // Login
     document.getElementById("loginPage").addEventListener("submit", (e) => {
       e.preventDefault();
       const phone = document.getElementById("loginPhone").value.trim();
@@ -590,9 +549,11 @@
       enterApp();
     });
 
-    // Forgot password OTP flow (auto-fills OTP input without showing "Demo OTP" text)
-    document.getElementById("fpSendOtpBtn").addEventListener("click", async () => {
+    document.getElementById("forgotPage").addEventListener("submit", async (e) => {
+      e.preventDefault();
       const phone = document.getElementById("fpPhone").value.trim();
+      const otp = document.getElementById("fpOtp").value.trim();
+      const newPass = document.getElementById("fpNewPass").value;
       const status = document.getElementById("fpStatus");
       const user = state.users.find(u => u.phone === phone);
       if (!user) {
@@ -600,38 +561,20 @@
         status.classList.remove("is-ok");
         return;
       }
-      const code = String(Math.floor(100000 + Math.random() * 900000));
-      state.pendingOtp.fp = { phone, code };
-      saveState();
-      await notifyTelegram(`WatchPay Reset OTP for +91 ${phone}: ${code}`);
-
-      document.getElementById("fpOtpBlock").style.display = "block";
-      document.getElementById("fpOtp").value = code;
-      status.textContent = "OTP sent";
-      status.classList.add("is-ok");
-    });
-
-    document.getElementById("forgotPage").addEventListener("submit", (e) => {
-      e.preventDefault();
-      const otp = document.getElementById("fpOtp").value.trim();
-      const newPass = document.getElementById("fpNewPass").value;
-      const pending = state.pendingOtp.fp;
-      const status = document.getElementById("fpStatus");
-      if (!pending || otp !== pending.code || newPass.length < 6) {
+      await autoFillOtp(phone, "fpOtp", "fpStatus", "Reset");
+      if (!otp || otp !== state.otpByPhone[phone] || newPass.length < 6) {
         status.textContent = "Invalid OTP or password too short.";
         status.classList.remove("is-ok");
         return;
       }
-      const user = state.users.find(u => u.phone === pending.phone);
-      if (user) user.password = newPass;
-      state.pendingOtp.fp = null;
+      user.password = newPass;
+      delete state.otpByPhone[phone];
       saveState();
       status.textContent = "Password updated. Please login.";
       status.classList.add("is-ok");
       showAuthPage("loginPage");
     });
 
-    // Bottom tabs
     document.querySelectorAll(".nav-btn").forEach(btn => {
       btn.addEventListener("click", () => {
         const tabId = btn.dataset.tab;
@@ -643,12 +586,10 @@
       });
     });
 
-    // Profile sub-view toggles
     document.querySelectorAll("[data-sub]").forEach(btn => {
       btn.addEventListener("click", () => showProfileSub(btn.dataset.sub));
     });
 
-    // Withdrawal submit + immediate history sync
     document.getElementById("withdrawForm").addEventListener("submit", async (e) => {
       e.preventDefault();
       const amount = Number(document.getElementById("withdrawAmount").value);
@@ -670,13 +611,7 @@
         time: new Date().toLocaleString()
       };
       state.withdrawals.unshift(entry);
-      state.orders.unshift({
-        id: entry.id,
-        title: `Withdrawal → ${upi}`,
-        amount,
-        status: "Pending",
-        time: entry.time
-      });
+      state.orders.unshift({ id: entry.id, title: `Withdrawal → ${upi}`, amount, status: "Pending", time: entry.time });
       saveState();
       syncAppUI();
       showProfileSub("history");
