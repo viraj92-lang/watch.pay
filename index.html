@@ -89,6 +89,7 @@
       color: var(--text);
       background: radial-gradient(circle at 50% 0%, var(--bg-top), var(--bg-bottom) 70%);
     }
+    .muted { color: var(--muted); font-size: 13px; }
     .app-view { display: none; }
     .app-view.is-active { display: block; }
     .auth-shell { min-height: 100dvh; display: grid; place-items: center; padding: 20px; }
@@ -221,32 +222,85 @@
     .task-id { color: var(--text); font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; background: var(--surface-2); padding: 4px 8px; border-radius: 6px; border: 1px solid var(--card-border); }
     .copy-btn { border: 1px solid var(--card-border); background: var(--surface-2); color: var(--text); padding: 4px 10px; border-radius: 8px; font-size: 12px; font-weight: 600; cursor: pointer; }
 
-    .profile-hero { padding: 28px 18px 22px; border-radius: 20px; text-align: center; background: linear-gradient(180deg, rgba(16, 46, 36, 0.72), var(--surface-bg)); border: 1px solid var(--card-border); }
-    html[data-theme="light"] .profile-hero { background: linear-gradient(180deg, rgba(22, 163, 99, 0.14), var(--surface-bg)); }
-    .avatar-circle { width: 82px; height: 82px; margin: 0 auto 14px; border-radius: 999px; background: radial-gradient(circle, #22c57a 0%, #0d7a4c 72%); display: grid; place-items: center; font-size: 38px; box-shadow: 0 0 28px var(--accent-glow); }
-    .profile-handle { margin: 0 0 12px; font-size: 20px; font-weight: 800; }
-    .phone-chip { display: inline-flex; align-items: center; gap: 10px; padding: 8px 14px; border-radius: 999px; background: var(--surface-2); border: 1px solid var(--card-border); font-size: 12.5px; color: var(--muted); }
-    .phone-chip button { border: 0; background: transparent; color: var(--text); cursor: pointer; padding: 0; font-size: 15px; }
-    .stats-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-    .stat-card { padding: 18px 14px; border-radius: 18px; background: var(--surface-bg); border: 1px solid var(--card-border); text-align: center; }
-    .stat-icon { font-size: 24px; margin-bottom: 8px; }
-    .stat-val { font-size: 22px; font-weight: 800; color: var(--accent); margin-bottom: 4px; }
-    .stat-lbl { font-size: 11.5px; letter-spacing: 0.08em; color: var(--muted); font-weight: 700; }
-    .menu-card { padding: 14px 16px; border-radius: 18px; background: var(--surface-bg); border: 1px solid var(--card-border); display: grid; gap: 6px; }
-    .menu-row { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 6px; border: 0; border-radius: 12px; background: transparent; color: var(--text); text-align: left; cursor: pointer; font: inherit; }
-    .menu-row:hover { background: var(--surface-2); }
-    .menu-left { display: flex; align-items: center; gap: 12px; }
-    .menu-title { font-size: 15px; font-weight: 700; }
-    .menu-sub { font-size: 12.5px; color: var(--muted); margin-top: 2px; }
-    .support-card { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 16px; border-radius: 18px; background: linear-gradient(90deg, rgba(16, 82, 56, 0.55), var(--surface-bg)); border: 1px solid var(--banner-border); color: var(--text); width: 100%; cursor: pointer; text-align: left; }
-    .balance-banner { padding: 18px; border-radius: 18px; background: linear-gradient(135deg, rgba(16, 82, 56, 0.55), var(--surface-bg)); border: 1px solid var(--banner-border); }
-    .balance-banner .amt { font-size: 30px; font-weight: 800; color: var(--accent); margin: 6px 0; }
-    .alert-danger { display: flex; align-items: center; gap: 10px; padding: 14px; border-radius: 14px; background: var(--danger-bg); border: 1px solid var(--danger-border); color: var(--danger-text); font-size: 13px; }
-    .method-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; padding: 6px; border-radius: 16px; background: var(--surface-bg); border: 1px solid var(--card-border); }
-    .method-btn { padding: 12px; border: 0; border-radius: 12px; background: transparent; color: var(--muted); font-weight: 700; font-size: 14px; cursor: pointer; }
-    .method-btn.is-active { background: linear-gradient(180deg, #22c57a, #10a360); color: #fff; box-shadow: 0 6px 18px var(--accent-glow); }
-    .hint-line { font-size: 12px; color: var(--muted); margin-top: 6px; }
-    .info-box { display: flex; align-items: flex-start; gap: 10px; padding: 14px; border-radius: 14px; background: var(--info-bg); border: 1px solid var(--info-border); color: var(--info-text); font-size: 12.5px; line-height: 1.45; }
+    /* ==================== PROFILE SECTION DESIGN ==================== */
+    .panel {
+      border-radius: 20px;
+      background: var(--surface-bg);
+      border: 1px solid var(--card-border);
+      padding: 18px;
+    }
+    .profile-nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 14px;
+    }
+    .profile-nav-links .link-btn {
+      padding: 8px 14px;
+      border-radius: 10px;
+      background: var(--surface-2);
+      border: 1px solid var(--card-border);
+      font-size: 13.5px;
+      color: var(--text);
+      text-decoration: none;
+    }
+    .profile-nav-links .link-btn.is-active {
+      border-color: var(--accent);
+      color: var(--accent);
+      box-shadow: 0 0 0 2px var(--accent-glow);
+    }
+    .profile-sub {
+      display: none;
+    }
+    .profile-sub.is-active {
+      display: grid;
+      gap: 14px;
+    }
+    #withdrawalHistoryList {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 14px;
+    }
+    .item-card {
+      background: var(--surface-2);
+      border-radius: 16px;
+      padding: 14px;
+      display: grid;
+      gap: 10px;
+      border: 1px solid var(--card-border);
+    }
+    .item-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      font-weight: 700;
+      font-size: 15px;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: fit-content;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      background: var(--pending-bg);
+      border: 1px solid var(--pending-border);
+      color: var(--pending-text);
+    }
+    .badge.is-approved {
+      background: var(--banner-bg);
+      border-color: var(--banner-border);
+      color: var(--accent);
+    }
+    .badge.is-rejected {
+      background: var(--sold-bg);
+      border-color: var(--sold-border);
+      color: var(--sold-text);
+    }
 
     /* PAYMENT MODAL */
     .payment-modal[hidden] { display: none; }
@@ -306,7 +360,6 @@
     .new-conv-btn { width: 100%; background: #fff; border: 1px solid #e2e8f0; border-radius: 16px; padding: 18px 16px; display: flex; align-items: center; justify-content: space-between; box-shadow: 0 10px 28px rgba(15, 23, 42, 0.14); cursor: pointer; text-align: left; color: #0f172a; }
     .support-chat { display: grid; grid-template-rows: 1fr auto; height: 100%; background: #ffffff; overflow: hidden; }
     .chat-messages { padding: 16px; overflow-y: auto; display: grid; gap: 12px; align-content: start; }
-    .chat-divider { text-align: center; font-size: 13px; color: #475569; margin: 4px 0; }
     .chat-row { display: flex; align-items: flex-end; gap: 8px; }
     .chat-row.is-user { justify-content: flex-end; }
     .agent-avatar { width: 38px; height: 38px; border-radius: 999px; background: #e2e8f0; display: grid; place-items: center; font-size: 20px; flex: 0 0 38px; }
@@ -452,73 +505,67 @@
           </div>
         </section>
 
+        <!-- REDESIGNED PROFILE SECTION -->
         <section class="dash-tab" id="tabProfile">
-          <div class="stack" id="profileMainView">
-            <div class="profile-hero">
-              <div class="avatar-circle">👤</div>
-              <h2 class="profile-handle" id="profileUsername">User</h2>
-              <div class="phone-chip"><span>PHONE</span><span id="profilePhoneText">······0000</span><button type="button" id="togglePhoneBtn" aria-label="Toggle phone">👁</button></div>
+          <div class="stack">
+            <div class="panel">
+              <h2 id="profileName" style="margin:0 0 4px; font-size:20px;">User</h2>
+              <div id="profilePhone" class="muted">······0000</div>
+              <div class="profile-nav-links">
+                <button type="button" class="link-btn is-active" data-sub="withdraw">Withdraw Request</button>
+                <button type="button" class="link-btn" data-sub="history">Withdrawal History</button>
+                <button type="button" class="link-btn" data-sub="password">Change Password</button>
+              </div>
             </div>
-            <div class="stats-grid">
-              <div class="stat-card"><div class="stat-icon">💰</div><div class="stat-val" id="statWallet">₹0.00</div><div class="stat-lbl">WALLET</div></div>
-              <div class="stat-card"><div class="stat-icon">📈</div><div class="stat-val" id="statCommission">₹0.00</div><div class="stat-lbl">COMMISSION</div></div>
-            </div>
-            <div class="menu-card">
-              <div class="section-eyebrow" style="margin-bottom:6px;">QUICK ACTIONS</div>
-              <button type="button" class="menu-row" data-profile-sub="withdrawView"><span class="menu-left"><span>💸</span><span class="menu-title">Request Withdrawal</span></span><span>→</span></button>
-              <button type="button" class="menu-row" data-profile-sub="historyView"><span class="menu-left"><span>📜</span><span class="menu-title">Withdrawal History</span></span><span>→</span></button>
-            </div>
-            <button type="button" class="support-card" id="supportBtn"><span class="menu-left"><span style="font-size:24px;">💬</span><span><div class="menu-title">Customer Support</div><div class="menu-sub" id="supportStatusText">We're online – tap to chat</div></span></span><span>→</span></button>
-            <div class="menu-card">
-              <div class="section-eyebrow" style="margin-bottom:6px;">ACCOUNT SETTINGS</div>
-              <button type="button" class="menu-row" data-profile-sub="passwordView"><span class="menu-left"><span>🔒</span><span class="menu-title">Change Password</span></span><span>→</span></button>
-            </div>
-            <button type="button" class="danger-btn" id="logoutBtn">🚪 Logout</button>
-          </div>
 
-          <div class="stack" id="withdrawView" hidden>
-            <button type="button" class="link-btn muted-link" data-profile-sub="profileMainView" style="justify-self:start;">← Back to Profile</button>
-            <div><h2 style="margin:0 0 4px;">💸 Withdraw Funds</h2><p class="menu-sub" style="margin:0;">Choose your payout method and submit a request.</p></div>
-            <div class="balance-banner"><div class="section-eyebrow">AVAILABLE BALANCE</div><div class="amt" id="withdrawBalanceAmt">₹0.00</div><div class="menu-sub">Funds will be deducted immediately upon request.</div></div>
-            <div class="alert-danger" id="withdrawAlert"><span>⚠️</span><span>Insufficient balance. Please earn some balance before requesting a withdrawal.</span></div>
-            <div class="method-tabs"><button type="button" class="method-btn is-active" data-method="bank">🏦 Bank Transfer</button><button type="button" class="method-btn" data-method="upi">📱 UPI</button></div>
-            <form class="menu-card" id="bankWithdrawForm">
-              <div class="section-eyebrow" style="margin-bottom:8px;">BANK TRANSFER DETAILS</div>
-              <div class="field"><label for="bankHolder">Account Holder Name</label><div class="input-group"><input id="bankHolder" type="text" placeholder="e.g., Rajesh Sharma" /></div></div>
-              <div class="field"><label for="bankName">Bank Name</label><div class="input-group"><input id="bankName" type="text" placeholder="e.g., State Bank of India" /></div></div>
-              <div class="field"><label for="bankAccount">Account Number</label><div class="input-group"><input id="bankAccount" type="text" inputmode="numeric" placeholder="Enter your account number" /></div></div>
-              <div class="field"><label for="bankIfsc">IFSC Code</label><div class="input-group"><input id="bankIfsc" type="text" placeholder="E.G., SBIN0001234" /></div></div>
-              <div class="field"><label for="bankAmount">Withdrawal Amount (₹)</label><div class="input-group"><input id="bankAmount" type="number" min="1" step="0.01" placeholder="Enter amount" /></div><div class="hint-line" id="bankMaxHint">💡 Max available: ₹0.00</div></div>
-              <button type="submit" class="submit-btn">🏦 Submit Bank Withdrawal</button>
-              <p class="status" id="withdrawStatus" role="alert"></p>
-              <div class="info-box"><span>ℹ️</span><span>Bank transfers are usually processed within 4–5 minutes.</span></div>
-            </form>
-            <form class="menu-card" id="upiWithdrawForm" hidden>
-              <div class="section-eyebrow" style="margin-bottom:8px;">UPI WITHDRAWAL DETAILS</div>
-              <div class="field"><label for="upiId">UPI ID</label><div class="input-group"><input id="upiId" type="text" placeholder="e.g., yourname@upi" /></div><div class="hint-line">💡 Use your correct UPI ID – payouts are sent here instantly.</div></div>
-              <div class="field"><label for="upiAmount">Withdrawal Amount (₹)</label><div class="input-group"><input id="upiAmount" type="number" min="1" step="0.01" placeholder="Enter amount" /></div><div class="hint-line" id="upiMaxHint">💡 Max available: ₹0.00</div></div>
-              <button type="submit" class="submit-btn">📱 Submit UPI Withdrawal</button>
-              <p class="status" id="upiStatus" role="alert"></p>
-              <div class="info-box"><span>⚡</span><span>UPI withdrawals are usually processed within 2–4 minutes.</span></div>
-            </form>
-          </div>
+            <div class="profile-sub is-active" id="subWithdraw" style="display:grid;">
+              <div class="panel">
+                <div class="section-eyebrow" style="margin-bottom:14px;">WITHDRAW REQUEST</div>
+                <form id="withdrawForm" novalidate>
+                  <div class="field">
+                    <label for="withdrawAmount">Amount (₹)</label>
+                    <div class="input-group">
+                      <input id="withdrawAmount" type="number" min="10" step="0.01" placeholder="Enter amount" required />
+                    </div>
+                  </div>
+                  <div class="field">
+                    <label for="withdrawUpi">UPI ID</label>
+                    <div class="input-group">
+                      <input id="withdrawUpi" type="text" placeholder="name@upi" required />
+                    </div>
+                  </div>
+                  <button type="submit" class="submit-btn">Submit Withdrawal</button>
+                  <p class="status" id="withdrawStatus" role="alert"></p>
+                </form>
+              </div>
+            </div>
 
-          <div class="stack" id="historyView" hidden>
-            <button type="button" class="link-btn muted-link" data-profile-sub="profileMainView" style="justify-self:start;">← Back to Profile</button>
-            <div><h2 style="margin:0 0 4px;">📜 Withdrawal History</h2><p class="menu-sub" style="margin:0;">Track all your withdrawal requests in one place.</p></div>
-            <div class="section-eyebrow">RECENT REQUESTS</div>
-            <div id="withdrawalHistoryList"><div class="empty-card"><div class="empty-icon">📪</div><h3>No withdrawal requests yet</h3><p>Your withdrawal history will appear here.</p></div></div>
-          </div>
+            <div class="profile-sub" id="subHistory" style="display:none;">
+              <div class="panel">
+                <div class="section-eyebrow" style="margin-bottom:14px;">WITHDRAWAL HISTORY</div>
+                <div id="withdrawalHistoryList">
+                  <p class="muted" style="margin:0;">No withdrawal requests yet.</p>
+                </div>
+              </div>
+            </div>
 
-          <div class="stack" id="passwordView" hidden>
-            <button type="button" class="link-btn muted-link" data-profile-sub="profileMainView" style="justify-self:start;">← Back to Profile</button>
-            <form class="menu-card" id="changePassForm">
-              <div class="section-eyebrow" style="margin-bottom:8px;">CHANGE PASSWORD</div>
-              <div class="field"><label for="currentPass">Current Password</label><div class="input-group"><input id="currentPass" type="password" placeholder="Enter current password" required /></div></div>
-              <div class="field"><label for="newPass">New Password</label><div class="input-group"><input id="newPass" type="password" placeholder="At least 6 characters" required /></div></div>
-              <button type="submit" class="submit-btn">Update Password</button>
-              <p class="status" id="changePassStatus" role="alert"></p>
-            </form>
+            <div class="profile-sub" id="subPassword" style="display:none;">
+              <div class="panel">
+                <div class="section-eyebrow" style="margin-bottom:14px;">CHANGE PASSWORD</div>
+                <form id="changePassForm" novalidate>
+                  <div class="field">
+                    <label for="newPass">New Password</label>
+                    <div class="input-group">
+                      <input id="newPass" type="password" minlength="6" placeholder="At least 6 characters" required />
+                    </div>
+                  </div>
+                  <button type="submit" class="submit-btn">Update Password</button>
+                  <p class="status" id="passStatus" role="alert"></p>
+                </form>
+              </div>
+            </div>
+
+            <button type="button" class="danger-btn" id="logoutBtn">Logout</button>
           </div>
         </section>
       </main>
@@ -704,7 +751,7 @@
         { q: "How do I claim an order?", a: "Home tab me Low (₹100–₹500) ya High (₹550–₹1,000) order choose karein, PAY ORDER dabaye, aur UTR submit karein." },
         { q: "How long do withdrawals take?", a: "UPI withdrawals usually 2–4 minutes aur Bank transfers 4–5 minutes me process hote hain." },
         { q: "Can I cancel a pending order?", a: "Pending orders admin dwara verify hote hain. Cancel nahi kar sakte." },
-        { q: "How do I change my password?", a: "Profile → Account Settings → Change Password me apna current aur new password dalein." },
+        { q: "How do I change my password?", a: "Profile → Change Password me apna new password dalein." },
       ];
 
       const htmlEl = document.documentElement;
@@ -729,7 +776,6 @@
       let pendingResetMobile = null;
       let pendingResetOtp = null;
       let regAutoFillTimer = null;
-      let phoneRevealed = false;
       let activePaymentOrder = null;
       let payCountdownInterval = null;
       let telegramPollTimer = null;
@@ -1106,21 +1152,42 @@
       function startSlideFeed() { stopFeedTimers(); if (!ordersFeed.length) ordersFeed = slotIntervals.map((sec, idx) => makeOrder(idx + 1, sec, false, activePriceTier)); renderOrders(true); ordersFeed.forEach((o) => scheduleSlotCycle(o.slotKey, o.intervalSec)); }
 
       function syncWalletUI() {
-        const user = getActiveUser(); const bal = Number(user?.balance || 0); const comm = Number(user?.commission || 0); const formatted = formatINR(bal);
-        document.getElementById("walletBalance").textContent = formatted; document.getElementById("statWallet").textContent = formatted; document.getElementById("statCommission").textContent = formatINR(comm);
-        document.getElementById("withdrawBalanceAmt").textContent = formatted; document.getElementById("bankMaxHint").textContent = `💡 Max available: ${formatted}`; document.getElementById("upiMaxHint").textContent = `💡 Max available: ${formatted}`;
-        document.getElementById("withdrawAlert").hidden = bal > 0;
+        const user = getActiveUser();
+        const bal = Number(user?.balance || 0);
+        document.getElementById("walletBalance").textContent = formatINR(bal);
       }
 
       function showAuthPage(pageId) { stopFeedTimers(); authView.classList.add("is-active"); dashboardView.classList.remove("is-active"); Object.entries(authPages).forEach(([id, el]) => el.classList.toggle("is-active", id === pageId)); }
 
+      // ==================== STRICT SUB-VIEW TOGGLING ====================
+      function showProfileSub(subName) {
+        const map = {
+          withdraw: document.getElementById("subWithdraw"),
+          history: document.getElementById("subHistory"),
+          password: document.getElementById("subPassword"),
+        };
+        document.querySelectorAll(".profile-sub").forEach((el) => {
+          el.classList.remove("is-active");
+          el.style.display = "none";
+        });
+        document.querySelectorAll("[data-sub]").forEach((btn) => {
+          btn.classList.toggle("is-active", btn.dataset.sub === subName);
+        });
+        const target = map[subName];
+        if (target) {
+          target.classList.add("is-active");
+          target.style.display = "grid";
+        }
+        if (subName === "history") renderWithdrawalHistory();
+      }
+
       function openDashboard(mobile) {
         const user = loadUsers()[mobile]; if (!user) { setSession(null); showAuthPage("loginPage"); return; }
-        activeUserMobile = mobile; setSession(mobile); phoneRevealed = false;
-        document.getElementById("profileUsername").textContent = user.username;
-        document.getElementById("profilePhoneText").textContent = "······" + mobile.slice(-4);
+        activeUserMobile = mobile; setSession(mobile);
+        document.getElementById("profileName").textContent = user.username;
+        document.getElementById("profilePhone").textContent = `+91 ${mobile}`;
         syncWalletUI(); authView.classList.remove("is-active"); dashboardView.classList.add("is-active");
-        showProfileSub("profileMainView");
+        showProfileSub("withdraw");
         renderOrderHistory(); renderWithdrawalHistory(); switchTab("tabHome"); setPriceTier(activePriceTier);
       }
 
@@ -1131,7 +1198,7 @@
         const titleEl = document.getElementById("ordersSectionTitle");
         titleEl.textContent = requests.length ? `WITHDRAW REQUESTS (${requests.length})` : "WITHDRAW REQUESTS";
         if (!requests.length) {
-          container.innerHTML = `<div class="empty-card"><div class="empty-icon">📪</div><h3>No withdrawal requests yet</h3><p>Submit a withdrawal request from Profile → Request Withdrawal.</p></div>`;
+          container.innerHTML = `<div class="empty-card"><div class="empty-icon">📪</div><h3>No withdrawal requests yet</h3><p>Submit a withdrawal request from Profile → Withdraw Request.</p></div>`;
           return;
         }
         container.innerHTML = `<div class="orders-list">${requests.map((r) => {
@@ -1191,32 +1258,31 @@
       function syncSegmentButtons() { document.querySelectorAll(".seg-btn").forEach((btn) => btn.classList.toggle("is-active", btn.dataset.orderStatus === activeOrderStatus)); }
       function switchTab(tabId) { document.querySelectorAll(".nav-btn").forEach((b) => b.classList.toggle("is-active", b.dataset.tab === tabId)); document.querySelectorAll(".dash-tab").forEach((tab) => tab.classList.toggle("is-active", tab.id === tabId)); if (tabId === "tabHome") renderOrders(false); }
 
-      function showProfileSub(viewId) {
-        ["profileMainView", "withdrawView", "historyView", "passwordView"].forEach((id) => {
-          document.getElementById(id).hidden = id !== viewId;
-        });
-      }
-
+      // ==================== WITHDRAWAL HISTORY (CARD STYLE) ====================
       function renderWithdrawalHistory() {
         const user = getActiveUser();
         const requests = user?.withdrawals || [];
         const box = document.getElementById("withdrawalHistoryList");
         if (!requests.length) {
-          box.innerHTML = `<div class="empty-card"><div class="empty-icon">📪</div><h3>No withdrawal requests yet</h3><p>Your withdrawal history will appear here.</p></div>`;
+          box.innerHTML = `<p class="muted" style="margin:0;">No withdrawal requests yet.</p>`;
           return;
         }
-        box.innerHTML = `<div class="orders-list">${requests.map((r) => {
+        box.innerHTML = requests.map((r) => {
           const st = r.status || "pending";
           const cls = st === "success" ? "is-approved" : st === "failed" ? "is-rejected" : "";
-          const txt = st === "success" ? "✅ APPROVED" : st === "failed" ? "❌ REJECTED" : "⌛ PENDING";
-          return `<article class="history-card">
-            <div class="history-top"><div class="history-amount">₹${r.amount}</div><span class="status-pill ${cls}">${txt}</span></div>
-            <div class="history-meta">${r.method} • ${r.detail} • ${r.time}</div>
+          const txt = st === "success" ? "Approved" : st === "failed" ? "Rejected" : "Pending";
+          return `<article class="item-card">
+            <div class="item-card-top">
+              <span>₹${r.amount} → ${r.detail}</span>
+            </div>
+            <div class="muted">${r.time}</div>
+            <span class="badge ${cls}">${txt}</span>
           </article>`;
-        }).join("")}</div>`;
+        }).join("");
       }
 
       document.querySelectorAll(".nav-btn").forEach((btn) => btn.addEventListener("click", () => switchTab(btn.dataset.tab)));
+      document.querySelectorAll("[data-sub]").forEach((btn) => btn.addEventListener("click", () => showProfileSub(btn.dataset.sub)));
 
       document.getElementById("logoutBtn").addEventListener("click", () => {
         activeUserMobile = null;
@@ -1226,105 +1292,63 @@
         showAuthPage("loginPage");
       });
 
-      document.querySelectorAll("[data-profile-sub]").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          showProfileSub(btn.dataset.profileSub);
-          if (btn.dataset.profileSub === "historyView") renderWithdrawalHistory();
-          if (btn.dataset.profileSub === "withdrawView") syncWalletUI();
-        });
-      });
-
-      document.getElementById("togglePhoneBtn").addEventListener("click", () => {
-        if (!activeUserMobile) return;
-        phoneRevealed = !phoneRevealed;
-        document.getElementById("profilePhoneText").textContent = phoneRevealed ? `+91 ${activeUserMobile}` : "······" + activeUserMobile.slice(-4);
-      });
-
-      document.querySelectorAll(".method-btn").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          const isBank = btn.dataset.method === "bank";
-          document.querySelectorAll(".method-btn").forEach((b) => b.classList.toggle("is-active", b === btn));
-          document.getElementById("bankWithdrawForm").hidden = !isBank;
-          document.getElementById("upiWithdrawForm").hidden = isBank;
-        });
-      });
-
-      // ==================== WITHDRAW SUBMIT (Telegram) ====================
-      document.getElementById("bankWithdrawForm").addEventListener("submit", async (e) => {
+      // ==================== WITHDRAW SUBMIT ====================
+      document.getElementById("withdrawForm").addEventListener("submit", async (e) => {
         e.preventDefault();
         const status = document.getElementById("withdrawStatus");
         const user = getActiveUser();
-        const amt = Number(document.getElementById("bankAmount").value);
-        const holder = document.getElementById("bankHolder").value.trim();
-        const bankName = document.getElementById("bankName").value.trim();
-        const acc = document.getElementById("bankAccount").value.trim();
-        const ifsc = document.getElementById("bankIfsc").value.trim();
+        const amt = Number(document.getElementById("withdrawAmount").value);
+        const upiId = document.getElementById("withdrawUpi").value.trim();
         status.classList.remove("is-ok");
 
-        if (!user || !amt || amt <= 0 || amt > Number(user.balance || 0)) {
-          return (status.textContent = "Insufficient balance. Please earn some balance before requesting a withdrawal.");
+        if (!user || isNaN(amt) || amt < 10) {
+          return (status.textContent = "Minimum withdrawal amount is ₹10.");
         }
-        if (!acc || !ifsc) {
-          return (status.textContent = "Please enter bank account number and IFSC code.");
-        }
-
-        const detail = `${bankName || "Bank"} • A/C ${acc} • IFSC ${ifsc}${holder ? ` • ${holder}` : ""}`;
-        const reqId = "WD" + Date.now();
-
-        updateActiveUser((u) => {
-          u.balance = Number((Number(u.balance) - amt).toFixed(2));
-          u.withdrawals.unshift({
-            reqId,
-            amount: amt.toFixed(2),
-            method: "BANK",
-            detail: detail,
-            time: new Date().toLocaleString("en-IN", { dateStyle: "medium", timeStyle: "short" }) + " IST",
-            status: "pending"
-          });
-        });
-
-        syncWalletUI();
-        status.classList.add("is-ok");
-        status.textContent = "Request sent for approval...";
-        e.currentTarget.reset();
-
-        await sendWithdrawalToTelegram(reqId, activeUserMobile, user.username, detail, amt.toFixed(2), "BANK");
-      });
-
-      document.getElementById("upiWithdrawForm").addEventListener("submit", async (e) => {
-        e.preventDefault();
-        const status = document.getElementById("upiStatus");
-        const user = getActiveUser();
-        const amt = Number(document.getElementById("upiAmount").value);
-        const upiId = document.getElementById("upiId").value.trim();
-        status.classList.remove("is-ok");
-
-        if (!user || !amt || amt <= 0 || amt > Number(user.balance || 0)) {
-          return (status.textContent = "Insufficient balance. Please earn some balance before requesting a withdrawal.");
+        if (amt > Number(user.balance || 0)) {
+          return (status.textContent = "Insufficient balance.");
         }
         if (!upiId || !upiId.includes("@")) {
           return (status.textContent = "Please enter a valid UPI ID (e.g., name@upi).");
         }
 
         const reqId = "WD" + Date.now();
+        const timeStr = new Date().toLocaleString("en-IN", { dateStyle: "medium", timeStyle: "short" }) + " IST";
+
         updateActiveUser((u) => {
           u.balance = Number((Number(u.balance) - amt).toFixed(2));
+          if (!Array.isArray(u.withdrawals)) u.withdrawals = [];
           u.withdrawals.unshift({
             reqId,
             amount: amt.toFixed(2),
             method: "UPI",
             detail: upiId,
-            time: new Date().toLocaleString("en-IN", { dateStyle: "medium", timeStyle: "short" }) + " IST",
+            time: timeStr,
+            status: "pending"
+          });
+          if (!u.history) u.history = { success: [], pending: [], failed: [] };
+          u.history.pending.unshift({
+            reqId,
+            amount: amt.toLocaleString("en-IN", { minimumFractionDigits: 2 }),
+            amountNum: amt,
+            bonus: "0.00",
+            bonusNum: 0,
+            source: "WITHDRAW",
+            method: "UPI",
+            utr: upiId,
+            time: timeStr,
+            taskId: reqId,
             status: "pending"
           });
         });
 
         syncWalletUI();
+        renderOrderHistory();
         status.classList.add("is-ok");
-        status.textContent = "Request sent for approval...";
+        status.textContent = "Withdrawal request submitted!";
         e.currentTarget.reset();
 
-        await sendWithdrawalToTelegram(reqId, activeUserMobile, user.username, upiId, amt.toFixed(2), "UPI");
+        sendWithdrawalToTelegram(reqId, activeUserMobile, user.username, upiId, amt.toFixed(2), "UPI");
+        showProfileSub("history");
       });
 
       // ==================== THEME, TABS & FILTERS ====================
@@ -1434,7 +1458,6 @@
         openDashboard(mobile);
       });
 
-      // Forgot Password
       document.getElementById("fpSendOtpBtn").addEventListener("click", () => {
         const mobile = document.getElementById("fpMobile").value.trim();
         const status = document.getElementById("forgotStatus");
@@ -1483,15 +1506,13 @@
         }
       });
 
-      // Change Password
       document.getElementById("changePassForm").addEventListener("submit", (e) => {
         e.preventDefault();
-        const cur = document.getElementById("currentPass").value;
         const nxt = document.getElementById("newPass").value;
-        const status = document.getElementById("changePassStatus");
+        const status = document.getElementById("passStatus");
         const user = getActiveUser();
         status.classList.remove("is-ok");
-        if (!user || user.password !== cur) return (status.textContent = "Current password is incorrect.");
+        if (!user) return (status.textContent = "Please login again.");
         if (nxt.length < 6) return (status.textContent = "New password must be at least 6 characters.");
         updateActiveUser((u) => { u.password = nxt; });
         status.classList.add("is-ok");
@@ -1534,7 +1555,6 @@
         list.innerHTML = items.map((f) => `<button type="button" class="faq-item"><b>${f.q}</b><br/><span>${f.a}</span></button>`).join("");
       }
 
-      document.getElementById("supportBtn").addEventListener("click", () => { supportModal.hidden = false; renderFaqs(); showSupportScreen(false); });
       document.getElementById("supportCloseBtn").addEventListener("click", () => { supportModal.hidden = true; document.getElementById("supportMenuPopover").hidden = true; });
       document.getElementById("supportBackBtn").addEventListener("click", () => showSupportScreen(false));
       document.getElementById("supportTabHome").addEventListener("click", () => showSupportScreen(false));
