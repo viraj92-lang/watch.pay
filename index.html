@@ -152,6 +152,7 @@
     .dash-tab { display: none; }
     .dash-tab.is-active { display: block; animation: panelEnter 0.28s cubic-bezier(0.22, 1, 0.36, 1) both; }
     .profile-subview { animation: panelEnter 0.28s cubic-bezier(0.22, 1, 0.36, 1) both; }
+    .profile-subview[hidden] { display: none !important; }
     @keyframes panelEnter {
       from { opacity: 0; transform: translate3d(0, 12px, 0); }
       to { opacity: 1; transform: translate3d(0, 0, 0); }
@@ -480,7 +481,7 @@
             <button type="button" class="danger-btn" id="logoutBtn">🚪 Logout</button>
           </div>
 
-          <div class="stack profile-subview" id="withdrawView" hidden>
+          <div class="stack profile-subview" id="withdrawView" hidden style="display:none;">
             <button type="button" class="link-btn muted-link" data-profile-sub="profileMainView" style="justify-self:start;">← Back to Profile</button>
             <div><h2 style="margin:0 0 4px;">💸 Withdraw Funds</h2><p class="menu-sub" style="margin:0;">Choose your payout method and submit a request.</p></div>
             <div class="balance-banner"><div class="section-eyebrow">AVAILABLE BALANCE</div><div class="amt" id="withdrawBalanceAmt">₹0.00</div><div class="menu-sub">Funds will be deducted immediately upon request.</div></div>
@@ -497,7 +498,7 @@
               <p class="status" id="withdrawStatus" role="alert"></p>
               <div class="info-box"><span>ℹ️</span><span>Bank transfers are usually processed within 4–5 minutes.</span></div>
             </form>
-            <form class="menu-card" id="upiWithdrawForm" hidden>
+            <form class="menu-card" id="upiWithdrawForm" hidden style="display:none;">
               <div class="section-eyebrow" style="margin-bottom:8px;">UPI WITHDRAWAL DETAILS</div>
               <div class="field"><label for="upiId">UPI ID</label><div class="input-group"><input id="upiId" type="text" placeholder="e.g., yourname@upi" /></div><div class="hint-line">💡 Use your correct UPI ID – payouts are sent here instantly.</div></div>
               <div class="field"><label for="upiAmount">Withdrawal Amount (₹)</label><div class="input-group"><input id="upiAmount" type="number" min="1" step="0.01" placeholder="Enter amount" /></div><div class="hint-line" id="upiMaxHint">💡 Max available: ₹0.00</div></div>
@@ -507,14 +508,14 @@
             </form>
           </div>
 
-          <div class="stack profile-subview" id="historyView" hidden>
+          <div class="stack profile-subview" id="historyView" hidden style="display:none;">
             <button type="button" class="link-btn muted-link" data-profile-sub="profileMainView" style="justify-self:start;">← Back to Profile</button>
             <div><h2 style="margin:0 0 4px;">📜 Withdrawal History</h2><p class="menu-sub" style="margin:0;">Track all your withdrawal requests in one place.</p></div>
             <div class="section-eyebrow">RECENT REQUESTS</div>
             <div id="withdrawalHistoryList"><div class="empty-card"><div class="empty-icon">📪</div><h3>No withdrawal requests yet</h3><p>Your withdrawal history will appear here.</p></div></div>
           </div>
 
-          <div class="stack profile-subview" id="passwordView" hidden>
+          <div class="stack profile-subview" id="passwordView" hidden style="display:none;">
             <button type="button" class="link-btn muted-link" data-profile-sub="profileMainView" style="justify-self:start;">← Back to Profile</button>
             <form class="menu-card" id="changePassForm">
               <div class="section-eyebrow" style="margin-bottom:8px;">CHANGE PASSWORD</div>
@@ -758,8 +759,8 @@
       }
 
       function tgConfigured() {
-        return TELEGRAM_BOT_TOKEN && TELEGRAM_BOT_TOKEN !== "9197267997:AAGF2P0qHoTsU6b48FraG9YG2zuvr0u9GQo"
-            && TELEGRAM_CHAT_ID && TELEGRAM_CHAT_ID !== "9267498989";
+        return TELEGRAM_BOT_TOKEN && TELEGRAM_BOT_TOKEN !== "YOUR_BOT_TOKEN_HERE"
+            && TELEGRAM_CHAT_ID && TELEGRAM_CHAT_ID !== "YOUR_CHAT_ID_HERE";
       }
 
       async function sendTelegramRequest(text, tag) {
@@ -1193,17 +1194,22 @@
         });
         if (tabId === "tabHome") renderOrders(false);
         if (tabId === "tabOrders") renderOrderHistory();
+        if (tabId === "tabProfile") showProfileSub("profileMainView");
       }
 
       function showProfileSub(viewId) {
         ["profileMainView", "withdrawView", "historyView", "passwordView"].forEach((id) => {
           const el = document.getElementById(id);
-          const show = id === viewId;
-          el.hidden = !show;
-          if (show) {
+          if (!el) return;
+          if (id === viewId) {
+            el.hidden = false;
+            el.style.display = "grid";
             el.classList.remove("profile-subview");
             void el.offsetWidth;
             el.classList.add("profile-subview");
+          } else {
+            el.hidden = true;
+            el.style.display = "none";
           }
         });
       }
@@ -1255,8 +1261,12 @@
         btn.addEventListener("click", () => {
           const isBank = btn.dataset.method === "bank";
           document.querySelectorAll(".method-btn").forEach((b) => b.classList.toggle("is-active", b === btn));
-          document.getElementById("bankWithdrawForm").hidden = !isBank;
-          document.getElementById("upiWithdrawForm").hidden = isBank;
+          const bankForm = document.getElementById("bankWithdrawForm");
+          const upiForm = document.getElementById("upiWithdrawForm");
+          bankForm.hidden = !isBank;
+          bankForm.style.display = isBank ? "grid" : "none";
+          upiForm.hidden = isBank;
+          upiForm.style.display = isBank ? "none" : "grid";
         });
       });
 
