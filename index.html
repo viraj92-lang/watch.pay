@@ -754,7 +754,7 @@
       const FAQ_ITEMS = [
         { q: "How do I claim an order?", a: "Home tab me Low (₹100–₹500) ya High (₹550–₹1,000) order choose karein, PAY ORDER dabaye, aur UTR + Screenshot submit karein." },
         { q: "How long do withdrawals take?", a: "UPI withdrawals usually 2–4 minutes aur Bank transfers 4–5 minutes me process hote hain." },
-        { q: "Can I cancel a pending order?", a: "Pending orders me aap Pay Again ya Cancel kar sakte hain." },
+        { q: "Can I cancel a pending order?", a: "Pending orders me aap Pay Again ya Cancel kar sakte hain (UTR submit hone ke baad ye buttons hat jaate hain)." },
         { q: "How do I change my password?", a: "Profile → Account Settings → Change Password me apna current aur new password dalein." },
       ];
 
@@ -993,12 +993,14 @@
             const [order] = pending.splice(idx, 1);
             order.resolvedAt = new Date().toLocaleString("en-IN");
             if (isApprove) {
+              order.status = "success";
               u.history.success.unshift(order);
               const amt = Number(order.amountNum) || parseMoneyNum(order.amount);
               const bonus = Number(order.bonusNum) || parseMoneyNum(order.bonus);
               u.balance = Number((Number(u.balance || 0) + amt).toFixed(2));
               u.commission = Number((Number(u.commission || 0) + bonus).toFixed(2));
             } else {
+              order.status = "failed";
               u.history.failed.unshift(order);
             }
             touchedMobile = m;
@@ -1046,10 +1048,44 @@
       });
 
       function openPaymentModal(orderObj) {
-        activePaymentOrder = orderObj;
         const amtNum = Number(orderObj.amount);
-        const qrUrl = QR_BY_AMOUNT[amtNum] || QR_BY_AMOUNT[100];
+        const bonusNum = Number(orderObj.bonus);
+        const reqId = orderObj.reqId || genId("DP");
+        const taskId = orderObj.taskId || genId("WP");
+        const orderCode = orderObj.orderCode || taskId;
 
+        activePaymentOrder = {
+          ...orderObj,
+          amount: amtNum,
+          bonus: bonusNum,
+          reqId,
+          taskId,
+          orderCode,
+        };
+
+        // Order ko turant pending me save karein taaki bina UTR wapas aane par bhi Pending me dikhe
+        updateActiveUser((u) => {
+          const exists = u.history.pending.find((p) => p.reqId === reqId);
+          if (!exists) {
+            u.history.pending.unshift({
+              reqId,
+              taskId,
+              orderCode,
+              amount: amtNum.toLocaleString("en-IN", { minimumFractionDigits: 2 }),
+              amountNum: amtNum,
+              bonus: bonusNum.toLocaleString("en-IN", { minimumFractionDigits: 2 }),
+              bonusNum,
+              source: orderObj.source,
+              method: "UPI",
+              utr: "",
+              utrSubmitted: false,
+              time: new Date().toLocaleString("en-IN", { dateStyle: "medium", timeStyle: "short" }) + " IST",
+              status: "pending",
+            });
+          }
+        });
+
+        const qrUrl = QR_BY_AMOUNT[amtNum] || QR_BY_AMOUNT[100];
         document.getElementById("payAmountValue").textContent = formatINR(amtNum);
         document.getElementById("payUpiText").textContent = MERCHANT_UPI_ID;
         document.getElementById("payQrImage").src = qrUrl;
@@ -1087,6 +1123,9 @@
         if (payCountdownInterval) clearInterval(payCountdownInterval);
         document.getElementById("paymentModal").hidden = true;
         activePaymentOrder = null;
+        if (activeUserMobile && document.getElementById("tabOrders").classList.contains("is-active")) {
+          renderOrderHistory();
+        }
       }
 
       document.getElementById("payCloseBtn").addEventListener("click", closePaymentModal);
@@ -1100,17 +1139,18 @@
         alert("Paytm/PhonePe payment complete hone ke baad Transaction History me 12-digit UTR / UPI Ref No milega. Use niche box me daalein, screenshot upload karein aur Submit karein.");
       });
 
-      // tn parameter removed to avoid merchant message tag in UPI redirect
+      // Dynamic order code in UPI tn parameter
       document.querySelectorAll(".pay-method-row").forEach((row) => {
         row.addEventListener("click", () => {
           if (!activePaymentOrder) return;
           const app = row.dataset.upiApp;
           const amt = Number(activePaymentOrder.amount);
           const upi = MERCHANT_UPI_ID;
+          const orderCode = String(activePaymentOrder.orderCode || activePaymentOrder.taskId || activePaymentOrder.reqId || "");
           let scheme = "upi";
           if (app === "paytm") scheme = "paytmmp";
           else if (app === "phonepe") scheme = "phonepe";
-          const url = `${scheme}://pay?pa=${encodeURIComponent(upi)}&am=${amt}&cu=INR`;
+          const url = `${scheme}://pay?pa=${encodeURIComponent(upi)}&am=${amt}&cu=INR&tn=${encodeURIComponent(orderCode)}`;
           setTimeout(() => { window.location.href = url; }, 120);
         });
       });
@@ -1138,6 +1178,8 @@
         const amtNum = Number(activePaymentOrder.amount);
         const bonusNum = Number(activePaymentOrder.bonus);
         const reqId = activePaymentOrder.reqId || genId("DP");
+        const taskId = activePaymentOrder.taskId || genId("WP");
+        const orderCode = activePaymentOrder.orderCode || taskId;
         const user = getActiveUser();
         const username = user?.username || "User";
 
@@ -1151,16 +1193,18 @@
           const existingIdx = u.history.pending.findIndex((p) => p.reqId === reqId);
           const record = {
             reqId,
+            taskId,
+            orderCode,
             amount: amtNum.toLocaleString("en-IN", { minimumFractionDigits: 2 }),
             amountNum: amtNum,
             bonus: bonusNum.toLocaleString("en-IN", { minimumFractionDigits: 2 }),
-            bonusNum: bonusNum,
+            bonusNum,
             source: activePaymentOrder.source,
             method: selectedMethod,
             utr,
+            utrSubmitted: true,
             time: new Date().toLocaleString("en-IN", { dateStyle: "medium", timeStyle: "short" }) + " IST",
-            taskId: activePaymentOrder.taskId || genId("WP"),
-            status: "pending"
+            status: "submitted",
           };
           if (existingIdx !== -1) u.history.pending[existingIdx] = record;
           else u.history.pending.unshift(record);
@@ -1182,7 +1226,8 @@
         const amount = pickTierAmount(tier);
         const bonus = Math.max(25, Math.round(amount * 0.25));
         const source = providers[Math.floor(Math.random() * providers.length)];
-        return { slotKey, intervalSec, amount, bonus, source, state: "active", busy: false, entering };
+        const orderCode = genId("WP");
+        return { slotKey, intervalSec, amount, bonus, source, orderCode, state: "active", busy: false, entering };
       }
 
       function createOrderCardElement(slotKey, idx) {
@@ -1193,7 +1238,13 @@
         card.querySelector(".pay-btn").addEventListener("click", () => {
           const current = ordersFeed.find((o) => o.slotKey === slotKey);
           if (!current || current.state !== "active") return;
-          openPaymentModal({ amount: current.amount, bonus: current.bonus, source: current.source });
+          openPaymentModal({
+            taskId: current.orderCode,
+            orderCode: current.orderCode,
+            amount: current.amount,
+            bonus: current.bonus,
+            source: current.source,
+          });
         });
         return card;
       }
@@ -1317,23 +1368,28 @@
           container.innerHTML = `<div class="empty-card"><div class="empty-icon">📪</div><h3>${meta.emptyTitle}</h3><p>${meta.emptyDesc}</p></div>`;
           return;
         }
-        const isPending = activeOrderStatus === "pending";
-        container.innerHTML = `<div class="orders-list">${items.map((item) => `
+        const isPendingTab = activeOrderStatus === "pending";
+        container.innerHTML = `<div class="orders-list">${items.map((item) => {
+          const isSubmitted = item.status === "submitted" || Boolean(item.utrSubmitted) || Boolean(item.utr);
+          const showPendingActions = isPendingTab && item.status === "pending" && !isSubmitted;
+          const pillText = isSubmitted ? "📤 UTR SUBMITTED" : meta.text;
+          return `
           <article class="history-card">
-            <div class="history-top"><div class="history-amount">₹${item.amount}</div><span class="status-pill ${meta.cls}">${meta.text}</span></div>
+            <div class="history-top"><div class="history-amount">₹${item.amount}</div><span class="status-pill ${meta.cls}">${pillText}</span></div>
             <div><span class="bonus-pill" style="margin-bottom:0;">🎁 +₹${item.bonus} bonus</span></div>
             <div class="order-source"><span>Payout Requests From</span><span class="source-tag">${item.source}</span></div>
             ${item.utr ? `<div class="history-meta">UTR: <strong>${item.utr}</strong>${item.method ? ` • ${item.method}` : ""}</div>` : ""}
             <div class="history-meta">🕒 ${item.time}</div>
-            <div class="task-row"><span>Task ID:</span><span class="task-id">${item.taskId}</span><button type="button" class="copy-btn" data-copy-id="${item.taskId}">📋 Copy</button></div>
-            ${isPending ? `
+            <div class="task-row"><span>Order Code:</span><span class="task-id">${item.orderCode || item.taskId}</span><button type="button" class="copy-btn" data-copy-id="${item.orderCode || item.taskId}">📋 Copy</button></div>
+            ${showPendingActions ? `
             <div style="display:flex;gap:10px;margin-top:6px;">
               <button type="button" class="pay-btn" style="flex:1;padding:10px;font-size:12px;" data-pay-again="${item.reqId}">💳 Pay Again</button>
               <button type="button" class="pay-btn" style="flex:1;padding:10px;font-size:12px;background:#ef4444;color:#fff;box-shadow:none;" data-cancel-order="${item.reqId}">✕ Cancel</button>
             </div>
             ` : ""}
           </article>
-        `).join("")}</div>`;
+        `;
+        }).join("")}</div>`;
 
         container.querySelectorAll(".copy-btn").forEach((btn) => btn.addEventListener("click", async () => {
           try { await navigator.clipboard.writeText(btn.dataset.copyId); } catch (_) {}
@@ -1341,14 +1397,15 @@
           setTimeout(() => (btn.textContent = prev), 1400);
         }));
 
-        if (isPending) {
+        if (isPendingTab) {
           container.querySelectorAll("[data-pay-again]").forEach((btn) => {
             btn.addEventListener("click", () => {
               const item = (historyData.pending || []).find((p) => p.reqId === btn.dataset.payAgain);
-              if (item) {
+              if (item && item.status === "pending" && !item.utrSubmitted && !item.utr) {
                 openPaymentModal({
                   reqId: item.reqId,
                   taskId: item.taskId,
+                  orderCode: item.orderCode || item.taskId,
                   amount: item.amountNum || parseMoneyNum(item.amount),
                   bonus: item.bonusNum || parseMoneyNum(item.bonus),
                   source: item.source,
@@ -1361,7 +1418,7 @@
             btn.addEventListener("click", () => {
               const reqId = btn.dataset.cancelOrder;
               updateActiveUser((u) => {
-                const idx = u.history.pending.findIndex((p) => p.reqId === reqId);
+                const idx = u.history.pending.findIndex((p) => p.reqId === reqId && p.status === "pending" && !p.utrSubmitted && !p.utr);
                 if (idx !== -1) {
                   const [removed] = u.history.pending.splice(idx, 1);
                   removed.resolvedAt = new Date().toLocaleString("en-IN");
@@ -1386,6 +1443,7 @@
         });
         document.querySelectorAll(".dash-tab").forEach((tab) => tab.classList.toggle("is-active", tab.id === tabId));
         if (tabId === "tabHome") renderOrders(false);
+        if (tabId === "tabOrders") renderOrderHistory();
         if (tabId === "pageHistory") renderWithdrawalHistory();
         if (tabId === "pageWithdraw") { syncWalletUI(); setWithdrawMethod("bank"); }
         window.scrollTo({ top: 0, behavior: "smooth" });
