@@ -1201,7 +1201,7 @@
         st.textContent = "UPI ID copied: " + MERCHANT_UPI_ID;
       });
 
-      // Fixed direct user-click app redirect (Paytm, PhonePe, Google Pay)
+      // Direct UPI intent redirect without transaction note (tn)
       document.getElementById("payLaunchAppBtn")?.addEventListener("click", () => {
         const selected = document.querySelector('input[name="payMethod"]:checked')?.value || "Paytm";
         const amtText = document.getElementById("payAmountValue")?.textContent || "0";
@@ -1209,8 +1209,7 @@
 
         const pa = encodeURIComponent(MERCHANT_UPI_ID);
         const pn = encodeURIComponent("SUPER PAY");
-        const tn = encodeURIComponent("SUPER PAY Order");
-        const baseParams = `pa=${pa}&pn=${pn}&am=${amount}&cu=INR&tn=${tn}`;
+        const baseParams = `pa=${pa}&pn=${pn}&am=${amount}&cu=INR`;
 
         let intentUrl = `upi://pay?${baseParams}`;
         if (selected === "Paytm") {
