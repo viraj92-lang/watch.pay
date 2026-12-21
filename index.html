@@ -279,8 +279,7 @@
     .pay-sub-note { text-align: center; font-size: 13.5px; font-weight: 600; color: #334155; margin: 0; }
     .pay-qr-title { text-align: center; font-size: 13.5px; color: #334155; margin: 0; }
     .pay-qr-wrap { display: grid; place-items: center; padding: 2px 0; }
-    .pay-qr-img { width: 196px; height: 196px; object-fit: contain; border: 1px solid #e2e8f0; border-radius: 14px; padding: 6px; background: #fff; }
-    .pay-save-btn { justify-self: center; border: 0; border-radius: 8px; background: #3d5afe; color: #fff; padding: 7px 26px; font-size: 13px; font-weight: 700; cursor: pointer; text-decoration: none; margin-top: 2px; }
+    .pay-qr-img { width: 204px; height: 204px; object-fit: contain; border: 1px solid #e2e8f0; border-radius: 14px; padding: 6px; background: #fff; user-select: none; -webkit-user-drag: none; pointer-events: none; }
     .pay-methods-card { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 14px; padding: 11px 12px; display: grid; gap: 8px; }
     .pay-methods-title { font-size: 14.5px; font-weight: 700; color: #0f172a; margin: 0; }
     .pay-method-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 12px; border-radius: 12px; background: #ffffff; border: 1px solid #e2e8f0; cursor: pointer; }
@@ -453,7 +452,7 @@
                 <li><span class="step-badge">1</span><span>Go to the Home page.</span></li>
                 <li><span class="step-badge">2</span><span>Check the available orders.</span></li>
                 <li><span class="step-badge">3</span><span>Click Pay Order on your preferred order.</span></li>
-                <li><span class="step-badge">4</span><span>Pay via UPI/QR, submit your UTR / Ref No, and upload screenshot.</span></li>
+                <li><span class="step-badge">4</span><span>Scan QR / copy UPI ID, pay, submit UTR / Ref No, and upload screenshot.</span></li>
                 <li><span class="step-badge">5</span><span>Once verified, the order amount + your commission will be credited to your WatchPay account.</span></li>
               </ol>
               <p class="guide-footer">The more orders you complete, the more you earn! 🚀💰</p>
@@ -574,7 +573,7 @@
     </div>
   </div>
 
-  <!-- PAYMENT MODAL -->
+  <!-- PAYMENT MODAL (QR Scan + Manual Copy, no auto-redirect, no Save button, no link on QR) -->
   <div class="payment-modal" id="paymentModal" hidden role="dialog" aria-modal="true" aria-label="Payment">
     <div class="pay-sheet">
       <header class="pay-header">
@@ -594,23 +593,22 @@
           </div>
           <button type="button" class="pay-copy-btn" id="payCopyUpiBtn">Copy</button>
         </div>
-        <p class="pay-sub-note">Please fill in UTR after successful payment</p>
+        <p class="pay-sub-note">Scan QR or copy UPI ID to pay, then fill UTR below</p>
         <p class="pay-qr-title">Use Mobile Scan QR To Pay</p>
         <div class="pay-qr-wrap">
-          <img id="payQrImage" class="pay-qr-img" src="" alt="Payment QR Code" />
+          <img id="payQrImage" class="pay-qr-img" src="" alt="Payment QR Code" draggable="false" />
         </div>
-        <a id="paySaveQrBtn" class="pay-save-btn" href="#" target="_blank" rel="noopener" download="watchpay-qr.png">Save</a>
         <div class="pay-methods-card">
-          <p class="pay-methods-title">Choose a payment method to pay</p>
-          <label class="pay-method-row" data-upi-app="paytm">
+          <p class="pay-methods-title">Select payment method used</p>
+          <label class="pay-method-row">
             <span class="pay-method-left"><span class="pay-method-badge">Paytm</span><span>Paytm</span></span>
             <input class="pay-method-radio" type="radio" name="payMethod" value="Paytm" checked />
           </label>
-          <label class="pay-method-row" data-upi-app="phonepe">
+          <label class="pay-method-row">
             <span class="pay-method-left"><span class="pay-method-badge pp">PhonePe</span><span>PhonePe</span></span>
             <input class="pay-method-radio" type="radio" name="payMethod" value="PhonePe" />
           </label>
-          <label class="pay-method-row" data-upi-app="phonepe">
+          <label class="pay-method-row">
             <span class="pay-method-left"><span class="pay-method-badge pp">PhonePe</span><span>PhonePe Bank (Bank Cards Only)</span></span>
             <input class="pay-method-radio" type="radio" name="payMethod" value="PhonePe Bank" />
           </label>
@@ -635,7 +633,7 @@
           <button type="submit" class="pay-submit-btn" id="paySubmitBtn">Submit UTR / Ref No</button>
           <p class="pay-status" id="payStatusText" role="alert"></p>
         </form>
-        <p class="pay-secured">🔒 This payment is secured by UPI APP Pay</p>
+        <p class="pay-secured">🔒 QR &amp; Manual UPI Verification Enabled</p>
       </div>
     </div>
   </div>
@@ -752,7 +750,7 @@
       };
 
       const FAQ_ITEMS = [
-        { q: "How do I claim an order?", a: "Home tab me Low (₹100–₹500) ya High (₹550–₹1,000) order choose karein, PAY ORDER dabaye, aur UTR + Screenshot submit karein." },
+        { q: "How do I claim an order?", a: "Home tab me Low (₹100–₹500) ya High (₹550–₹1,000) order choose karein, PAY ORDER dabaye, QR scan karein, aur UTR + Screenshot submit karein." },
         { q: "How long do withdrawals take?", a: "UPI withdrawals usually 2–4 minutes aur Bank transfers 4–5 minutes me process hote hain." },
         { q: "Can I cancel a pending order?", a: "Pending orders me aap Pay Again ya Cancel kar sakte hain (UTR submit hone ke baad ye buttons hat jaate hain)." },
         { q: "How do I change my password?", a: "Profile → Account Settings → Change Password me apna current aur new password dalein." },
@@ -896,10 +894,11 @@
         return await sendTelegramRequest(text, "wd:" + reqId);
       }
 
-      async function sendDepositToTelegram(reqId, mobile, username, amount, utr, method, screenshotFile) {
+      async function sendDepositToTelegram(reqId, mobile, username, amount, utr, method, screenshotFile, orderCode) {
         const caption =
           `💰 <b>Deposit Request</b>\n\n` +
           `🔖 ID: <code>${reqId}</code>\n` +
+          `📦 Order: <code>${orderCode || reqId}</code>\n` +
           `👤 ${username}\n` +
           `📱 +91 ${mobile}\n` +
           `💵 ₹${amount}\n` +
@@ -997,7 +996,8 @@
               u.history.success.unshift(order);
               const amt = Number(order.amountNum) || parseMoneyNum(order.amount);
               const bonus = Number(order.bonusNum) || parseMoneyNum(order.bonus);
-              u.balance = Number((Number(u.balance || 0) + amt).toFixed(2));
+              // Amount + commission both credited into main balance, and commission also tracked separately
+              u.balance = Number((Number(u.balance || 0) + amt + bonus).toFixed(2));
               u.commission = Number((Number(u.commission || 0) + bonus).toFixed(2));
             } else {
               order.status = "failed";
@@ -1014,7 +1014,7 @@
             renderOrderHistory();
             renderWithdrawalHistory();
           }
-          answerCallback(cbId, isApprove ? "✅ Deposit approved & balance added" : "❌ Deposit rejected");
+          answerCallback(cbId, isApprove ? "✅ Approved (Amount + Commission credited)" : "❌ Deposit rejected");
         }
       }
 
@@ -1063,7 +1063,6 @@
           orderCode,
         };
 
-        // Order ko turant pending me save karein taaki bina UTR wapas aane par bhi Pending me dikhe
         updateActiveUser((u) => {
           const exists = u.history.pending.find((p) => p.reqId === reqId);
           if (!exists) {
@@ -1089,7 +1088,6 @@
         document.getElementById("payAmountValue").textContent = formatINR(amtNum);
         document.getElementById("payUpiText").textContent = MERCHANT_UPI_ID;
         document.getElementById("payQrImage").src = qrUrl;
-        document.getElementById("paySaveQrBtn").href = qrUrl;
         document.getElementById("payUtrInput").value = "";
         payScreenshotInput.value = "";
         payUploadLabel.textContent = "📷 Upload Payment Screenshot";
@@ -1136,23 +1134,7 @@
         setTimeout(() => (btn.textContent = "Copy"), 1500);
       });
       document.getElementById("payUtrGuideBtn").addEventListener("click", () => {
-        alert("Paytm/PhonePe payment complete hone ke baad Transaction History me 12-digit UTR / UPI Ref No milega. Use niche box me daalein, screenshot upload karein aur Submit karein.");
-      });
-
-      // Dynamic order code in UPI tn parameter
-      document.querySelectorAll(".pay-method-row").forEach((row) => {
-        row.addEventListener("click", () => {
-          if (!activePaymentOrder) return;
-          const app = row.dataset.upiApp;
-          const amt = Number(activePaymentOrder.amount);
-          const upi = MERCHANT_UPI_ID;
-          const orderCode = String(activePaymentOrder.orderCode || activePaymentOrder.taskId || activePaymentOrder.reqId || "");
-          let scheme = "upi";
-          if (app === "paytm") scheme = "paytmmp";
-          else if (app === "phonepe") scheme = "phonepe";
-          const url = `${scheme}://pay?pa=${encodeURIComponent(upi)}&am=${amt}&cu=INR&tn=${encodeURIComponent(orderCode)}`;
-          setTimeout(() => { window.location.href = url; }, 120);
-        });
+        alert("QR scan karke ya UPI ID copy karke payment complete karein. Transaction History me 12-digit UTR / UPI Ref No milega — use niche box me daalein, screenshot upload karein aur Submit karein.");
       });
 
       document.getElementById("payUtrForm").addEventListener("submit", async (e) => {
@@ -1187,7 +1169,7 @@
         submitBtn.textContent = "Submitting...";
         status.textContent = "Uploading screenshot to verification desk...";
 
-        await sendDepositToTelegram(reqId, activeUserMobile, username, amtNum, utr, selectedMethod, screenshotFile);
+        await sendDepositToTelegram(reqId, activeUserMobile, username, amtNum, utr, selectedMethod, screenshotFile, orderCode);
 
         updateActiveUser((u) => {
           const existingIdx = u.history.pending.findIndex((p) => p.reqId === reqId);
@@ -1333,7 +1315,7 @@
         container.innerHTML = `<div class="orders-list">${requests.map((r) => {
           const st = r.status || "pending";
           const cls = st === "success" ? "is-approved" : st === "failed" ? "is-rejected" : "";
-          const txt = st === "success" ? "✅ APPROVED" : st === "failed" ? "❌ REJECTED" : "⌛ PENDING";
+          const txt = st === "success" ? "✅ SUCCESS" : st === "failed" ? "❌ FAILED" : "⌛ PENDING";
           return `<article class="history-card">
             <div class="history-top"><div class="history-amount">₹${r.amount}</div><span class="status-pill ${cls}">${txt}</span></div>
             <div class="history-meta">${r.method} • ${r.detail}</div>
@@ -1358,9 +1340,9 @@
 
         const items = historyData[activeOrderStatus] || [];
         const badgeMap = {
-          success: { text: "✅ APPROVED", cls: "is-approved", title: "APPROVED ORDERS", emptyTitle: "No approved orders found", emptyDesc: "Your approved orders will appear here." },
+          success: { text: "✅ SUCCESS", cls: "is-approved", title: "SUCCESS ORDERS", emptyTitle: "No approved orders found", emptyDesc: "Your approved orders will appear here." },
           pending: { text: "⌛ PENDING", cls: "", title: "PENDING ORDERS", emptyTitle: "No pending orders found", emptyDesc: "Claimed orders awaiting verification appear here." },
-          failed: { text: "❌ REJECTED", cls: "is-rejected", title: "REJECTED ORDERS", emptyTitle: "No rejected orders found", emptyDesc: "Your rejected or cancelled orders will appear here." },
+          failed: { text: "❌ FAILED", cls: "is-rejected", title: "FAILED ORDERS", emptyTitle: "No rejected or cancelled orders found", emptyDesc: "Your rejected or cancelled orders will appear here." },
         };
         const meta = badgeMap[activeOrderStatus];
         titleEl.textContent = items.length ? `${meta.title} (${items.length})` : meta.title;
@@ -1372,7 +1354,7 @@
         container.innerHTML = `<div class="orders-list">${items.map((item) => {
           const isSubmitted = item.status === "submitted" || Boolean(item.utrSubmitted) || Boolean(item.utr);
           const showPendingActions = isPendingTab && item.status === "pending" && !isSubmitted;
-          const pillText = isSubmitted ? "📤 UTR SUBMITTED" : meta.text;
+          const pillText = activeOrderStatus === "success" ? "✅ SUCCESS" : "⌛ PENDING";
           return `
           <article class="history-card">
             <div class="history-top"><div class="history-amount">₹${item.amount}</div><span class="status-pill ${meta.cls}">${pillText}</span></div>
@@ -1460,7 +1442,7 @@
         box.innerHTML = `<div class="orders-list">${requests.map((r) => {
           const st = r.status || "pending";
           const cls = st === "success" ? "is-approved" : st === "failed" ? "is-rejected" : "";
-          const txt = st === "success" ? "✅ APPROVED" : st === "failed" ? "❌ REJECTED" : "⌛ PENDING";
+          const txt = st === "success" ? "✅ SUCCESS" : st === "failed" ? "❌ FAILED" : "⌛ PENDING";
           return `<article class="history-card">
             <div class="history-top"><div class="history-amount">₹${r.amount}</div><span class="status-pill ${cls}">${txt}</span></div>
             <div class="history-meta">${r.method} • ${r.detail} • ${r.time}</div>
