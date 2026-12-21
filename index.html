@@ -468,7 +468,7 @@
               <button type="button" class="seg-btn" data-order-status="failed">❌ Failed</button>
               <button type="button" class="seg-btn" data-order-status="withdraw">💸 Withdraw</button>
             </div>
-            <div class="section-eyebrow" id="ordersSectionTitle">APPROVED ORDERS</div>
+            <div class="section-eyebrow" id="ordersSectionTitle">SUCCESS ORDERS</div>
             <div id="ordersHistoryContainer"></div>
           </div>
         </section>
@@ -573,7 +573,7 @@
     </div>
   </div>
 
-  <!-- PAYMENT MODAL (QR Scan + Manual Copy, no auto-redirect, no Save button, no link on QR) -->
+  <!-- PAYMENT MODAL -->
   <div class="payment-modal" id="paymentModal" hidden role="dialog" aria-modal="true" aria-label="Payment">
     <div class="pay-sheet">
       <header class="pay-header">
@@ -996,7 +996,6 @@
               u.history.success.unshift(order);
               const amt = Number(order.amountNum) || parseMoneyNum(order.amount);
               const bonus = Number(order.bonusNum) || parseMoneyNum(order.bonus);
-              // Amount + commission both credited into main balance, and commission also tracked separately
               u.balance = Number((Number(u.balance || 0) + amt + bonus).toFixed(2));
               u.commission = Number((Number(u.commission || 0) + bonus).toFixed(2));
             } else {
@@ -1342,9 +1341,9 @@
         const badgeMap = {
           success: { text: "✅ SUCCESS", cls: "is-approved", title: "SUCCESS ORDERS", emptyTitle: "No approved orders found", emptyDesc: "Your approved orders will appear here." },
           pending: { text: "⌛ PENDING", cls: "", title: "PENDING ORDERS", emptyTitle: "No pending orders found", emptyDesc: "Claimed orders awaiting verification appear here." },
-          failed: { text: "❌ FAILED", cls: "is-rejected", title: "FAILED ORDERS", emptyTitle: "No rejected or cancelled orders found", emptyDesc: "Your rejected or cancelled orders will appear here." },
+          failed:  { text: "❌ FAILED",  cls: "is-rejected", title: "FAILED ORDERS", emptyTitle: "No rejected or cancelled orders found", emptyDesc: "Your rejected or cancelled orders will appear here." },
         };
-        const meta = badgeMap[activeOrderStatus];
+        const meta = badgeMap[activeOrderStatus] || badgeMap.pending;
         titleEl.textContent = items.length ? `${meta.title} (${items.length})` : meta.title;
         if (!items.length) {
           container.innerHTML = `<div class="empty-card"><div class="empty-icon">📪</div><h3>${meta.emptyTitle}</h3><p>${meta.emptyDesc}</p></div>`;
@@ -1354,7 +1353,9 @@
         container.innerHTML = `<div class="orders-list">${items.map((item) => {
           const isSubmitted = item.status === "submitted" || Boolean(item.utrSubmitted) || Boolean(item.utr);
           const showPendingActions = isPendingTab && item.status === "pending" && !isSubmitted;
-          const pillText = activeOrderStatus === "success" ? "✅ SUCCESS" : "⌛ PENDING";
+          const pillText =
+            activeOrderStatus === "success" ? "✅ SUCCESS" :
+            activeOrderStatus === "failed"  ? "❌ FAILED"  : "⌛ PENDING";
           return `
           <article class="history-card">
             <div class="history-top"><div class="history-amount">₹${item.amount}</div><span class="status-pill ${meta.cls}">${pillText}</span></div>
