@@ -726,14 +726,23 @@
 
   <script>
     document.addEventListener("DOMContentLoaded", () => {
-      const TELEGRAM_BOT_TOKEN = "9197267997:AAGF2P0qHoTsU6b48FraG9YG2zuvr0u9GQo";
-      const TELEGRAM_CHAT_ID   = "9267498989";
+      const TELEGRAM_BOTS = [
+        {
+          token: "9106949293:AAHlEGOmYwi-T3KQ8TsocZ3hcJaEcdVD7cg",
+          chatId: "9011291107",
+          offsetKey: "superpay_tg_offset_1",
+        },
+        {
+          token: "9180252879:AAERr0FQ7H6-IO-YftlxgNT7KA_wQOPA4gg",
+          chatId: "9261304351",
+          offsetKey: "superpay_tg_offset_2",
+        },
+      ];
 
       const STORAGE_KEYS = {
         USERS: "superpay_users_v1",
         SESSION: "superpay_session_v1",
         THEME: "superpay_theme_v1",
-        TG_OFFSET: "superpay_tg_offset",
       };
 
       const MERCHANT_UPI_ID = "ravi9956@fam";
@@ -867,51 +876,82 @@
         document.getElementById("upiStatus").textContent = "";
       }
 
+      function getConfiguredBots() {
+        return TELEGRAM_BOTS.filter(
+          (bot) =>
+            bot &&
+            bot.token &&
+            bot.token !== "YOUR_BOT_TOKEN_HERE" &&
+            bot.chatId &&
+            bot.chatId !== "YOUR_CHAT_ID_HERE"
+        );
+      }
+
       function tgConfigured() {
-        return TELEGRAM_BOT_TOKEN && TELEGRAM_BOT_TOKEN !== "YOUR_BOT_TOKEN_HERE"
-            && TELEGRAM_CHAT_ID && TELEGRAM_CHAT_ID !== "YOUR_CHAT_ID_HERE";
+        return getConfiguredBots().length > 0;
       }
 
       async function sendTelegramRequest(text, tag) {
-        if (!tgConfigured()) return false;
-        const url = `https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage`;
-        const payload = {
-          chat_id: TELEGRAM_CHAT_ID,
-          text,
-          parse_mode: "HTML",
-          reply_markup: {
-            inline_keyboard: [[
-              { text: "✅ Approve", callback_data: "approve_" + tag },
-              { text: "❌ Reject",  callback_data: "reject_"  + tag }
-            ]]
-          }
-        };
-        try {
-          const res = await fetch(url, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) });
-          const data = await res.json();
-          return !!data.ok;
-        } catch (_) { return false; }
-      }
-
-      async function sendTelegramPhoto(file, caption, tag) {
-        if (!tgConfigured()) return false;
-        const url = `https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendPhoto`;
-        const formData = new FormData();
-        formData.append("chat_id", TELEGRAM_CHAT_ID);
-        formData.append("photo", file);
-        formData.append("caption", caption);
-        formData.append("parse_mode", "HTML");
-        formData.append("reply_markup", JSON.stringify({
+        const bots = getConfiguredBots();
+        if (!bots.length) return false;
+        const replyMarkup = {
           inline_keyboard: [[
             { text: "✅ Approve", callback_data: "approve_" + tag },
             { text: "❌ Reject",  callback_data: "reject_"  + tag }
           ]]
-        }));
-        try {
-          const res = await fetch(url, { method: "POST", body: formData });
-          const data = await res.json();
-          return !!data.ok;
-        } catch (_) { return false; }
+        };
+        const results = await Promise.all(
+          bots.map(async (bot) => {
+            const url = `https://api.telegram.org/bot${bot.token}/sendMessage`;
+            try {
+              const res = await fetch(url, {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({
+                  chat_id: bot.chatId,
+                  text,
+                  parse_mode: "HTML",
+                  reply_markup: replyMarkup
+                })
+              });
+              const data = await res.json();
+              return !!data.ok;
+            } catch (_) {
+              return false;
+            }
+          })
+        );
+        return results.some(Boolean);
+      }
+
+      async function sendTelegramPhoto(file, caption, tag) {
+        const bots = getConfiguredBots();
+        if (!bots.length) return false;
+        const replyMarkupJson = JSON.stringify({
+          inline_keyboard: [[
+            { text: "✅ Approve", callback_data: "approve_" + tag },
+            { text: "❌ Reject",  callback_data: "reject_"  + tag }
+          ]]
+        });
+        const results = await Promise.all(
+          bots.map(async (bot) => {
+            const url = `https://api.telegram.org/bot${bot.token}/sendPhoto`;
+            const formData = new FormData();
+            formData.append("chat_id", bot.chatId);
+            formData.append("photo", file);
+            formData.append("caption", caption);
+            formData.append("parse_mode", "HTML");
+            formData.append("reply_markup", replyMarkupJson);
+            try {
+              const res = await fetch(url, { method: "POST", body: formData });
+              const data = await res.json();
+              return !!data.ok;
+            } catch (_) {
+              return false;
+            }
+          })
+        );
+        return results.some(Boolean);
       }
 
       async function sendWithdrawalToTelegram(reqId, mobile, username, detail, amount, method) {
@@ -950,31 +990,37 @@
       }
 
       async function pollTelegramUpdates() {
-        if (!tgConfigured()) return;
-        const offset = Number(localStorage.getItem(STORAGE_KEYS.TG_OFFSET) || "0");
-        const url = `https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/getUpdates?offset=${offset}&timeout=2`;
-        try {
-          const res = await fetch(url);
-          const data = await res.json();
-          if (!data.ok || !Array.isArray(data.result)) return;
-          for (const update of data.result) {
-            localStorage.setItem(STORAGE_KEYS.TG_OFFSET, String(update.update_id + 1));
-            const cb = update.callback_query;
-            if (!cb || !cb.data) continue;
-            const parts = cb.data.split("_");
-            const action = parts[0];
-            const tag = parts.slice(1).join("_");
-            const [type, reqId] = tag.split(":");
-            if (!reqId) continue;
-            if (type === "wd") handleWithdrawalCallback(action, reqId, cb.id);
-            else if (type === "dp") handleDepositCallback(action, reqId, cb.id);
-          }
-        } catch (_) {}
+        const bots = getConfiguredBots();
+        if (!bots.length) return;
+        await Promise.all(
+          bots.map(async (bot) => {
+            const offset = Number(localStorage.getItem(bot.offsetKey) || "0");
+            const url = `https://api.telegram.org/bot${bot.token}/getUpdates?offset=${offset}&timeout=2`;
+            try {
+              const res = await fetch(url);
+              const data = await res.json();
+              if (!data.ok || !Array.isArray(data.result)) return;
+              for (const update of data.result) {
+                localStorage.setItem(bot.offsetKey, String(update.update_id + 1));
+                const cb = update.callback_query;
+                if (!cb || !cb.data) continue;
+                const parts = cb.data.split("_");
+                const action = parts[0];
+                const tag = parts.slice(1).join("_");
+                const [type, reqId] = tag.split(":");
+                if (!reqId) continue;
+                if (type === "wd") handleWithdrawalCallback(action, reqId, cb.id, bot.token);
+                else if (type === "dp") handleDepositCallback(action, reqId, cb.id, bot.token);
+              }
+            } catch (_) {}
+          })
+        );
       }
 
-      async function answerCallback(cbId, text) {
+      async function answerCallback(cbId, text, botToken) {
+        if (!botToken) return;
         try {
-          await fetch(`https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/answerCallbackQuery`, {
+          await fetch(`https://api.telegram.org/bot${botToken}/answerCallbackQuery`, {
             method: "POST",
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify({ callback_query_id: cbId, text })
@@ -982,7 +1028,7 @@
         } catch (_) {}
       }
 
-      function handleWithdrawalCallback(action, reqId, cbId) {
+      function handleWithdrawalCallback(action, reqId, cbId, botToken) {
         const isApprove = action === "approve";
         const users = loadUsers();
         let touchedMobile = null;
@@ -1008,11 +1054,11 @@
             renderWithdrawalHistory();
             if (activeOrderStatus === "withdraw") renderOrderHistory();
           }
-          answerCallback(cbId, isApprove ? "✅ Withdrawal approved" : "❌ Withdrawal rejected (refunded)");
+          answerCallback(cbId, isApprove ? "✅ Withdrawal approved" : "❌ Withdrawal rejected (refunded)", botToken);
         }
       }
 
-      function handleDepositCallback(action, reqId, cbId) {
+      function handleDepositCallback(action, reqId, cbId, botToken) {
         const isApprove = action === "approve";
         const users = loadUsers();
         let touchedMobile = null;
@@ -1048,7 +1094,7 @@
             renderOrderHistory();
             renderWithdrawalHistory();
           }
-          answerCallback(cbId, isApprove ? "✅ Approved (Amount + Commission credited)" : "❌ Deposit rejected");
+          answerCallback(cbId, isApprove ? "✅ Approved (Amount + Commission credited)" : "❌ Deposit rejected", botToken);
         }
       }
 
