@@ -1,454 +1,351 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="light">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>SUPER PAY</title>
   <style>
     :root {
-      --bg-top: #071310;
-      --bg-bottom: #050708;
-      --card-bg: rgba(15, 22, 21, 0.94);
-      --surface-bg: #101718;
-      --surface-2: #171f21;
-      --card-border: rgba(255, 255, 255, 0.08);
-      --input-bg: #171d1c;
-      --input-border: rgba(255, 255, 255, 0.1);
-      --text: #f3f7f6;
-      --muted: #9aa7a4;
-      --accent: #22c57a;
-      --accent-glow: rgba(34, 197, 122, 0.35);
-      --toggle-bg: #1c2422;
-      --toggle-icon: #facc15;
-      --step-inactive: #26312e;
-      --line-bg: #2b3835;
-      --banner-bg: rgba(20, 74, 53, 0.45);
-      --banner-border: rgba(34, 197, 122, 0.45);
-      --tag-bg: rgba(59, 130, 246, 0.14);
-      --tag-text: #7dd3fc;
-      --tag-border: rgba(59, 130, 246, 0.35);
-      --badge-bg: #1c262b;
-      --badge-text: #93c5fd;
-      --pending-bg: rgba(245, 158, 11, 0.12);
-      --pending-border: rgba(245, 158, 11, 0.38);
-      --pending-text: #fbbf24;
-      --sold-bg: rgba(239, 68, 68, 0.12);
-      --sold-border: rgba(248, 113, 113, 0.45);
-      --sold-text: #f87171;
-      --danger-bg: rgba(127, 29, 29, 0.35);
-      --danger-border: rgba(248, 113, 113, 0.35);
-      --danger-text: #fca5a5;
-      --info-bg: rgba(30, 58, 138, 0.32);
-      --info-border: rgba(96, 165, 250, 0.35);
-      --info-text: #93c5fd;
-      --logout-bg: linear-gradient(180deg, #ef4444, #dc2626);
-    }
-    html[data-theme="light"] {
-      --bg-top: #e8f5ee;
-      --bg-bottom: #f4f7f6;
+      /* High-trust banking & fintech palette */
+      --bg-top: #e2e8f0;
+      --bg-mid: #f1f5f9;
+      --bg-bottom: #e8eef5;
       --card-bg: #ffffff;
       --surface-bg: #ffffff;
-      --surface-2: #f1f5f4;
-      --card-border: rgba(15, 23, 42, 0.12);
-      --input-bg: #f1f5f4;
-      --input-border: rgba(15, 23, 42, 0.14);
+      --surface-2: #f1f5f9;
+      --card-border: #cbd5e1;
+      --input-bg: #f8fafc;
+      --input-border: #cbd5e1;
       --text: #0f172a;
       --muted: #475569;
-      --accent: #16a363;
-      --accent-glow: rgba(22, 163, 99, 0.25);
-      --toggle-bg: #e2e8f0;
-      --toggle-icon: #0f172a;
-      --step-inactive: #cbd5e1;
+      --accent: #047857;
+      --accent-blue: #0f2942;
+      --accent-link: #1d4ed8;
+      --accent-grad: linear-gradient(135deg, #0f2942 0%, #1e40af 100%);
+      --accent-glow: rgba(30, 64, 175, 0.16);
+      --step-inactive: #e2e8f0;
       --line-bg: #cbd5e1;
-      --banner-bg: rgba(22, 163, 99, 0.12);
-      --banner-border: rgba(22, 163, 99, 0.35);
-      --tag-bg: rgba(37, 99, 235, 0.1);
-      --tag-text: #1d4ed8;
-      --tag-border: rgba(37, 99, 235, 0.25);
+      --banner-bg: #ecfdf5;
+      --banner-border: #a7f3d0;
+      --tag-bg: #eff6ff;
+      --tag-text: #0f2942;
+      --tag-border: #bfdbfe;
       --badge-bg: #e2e8f0;
-      --badge-text: #1e3a8a;
-      --pending-bg: rgba(245, 158, 11, 0.14);
-      --pending-border: rgba(217, 119, 6, 0.4);
+      --badge-text: #0f172a;
+      --pending-bg: #fffbeb;
+      --pending-border: #fde68a;
       --pending-text: #b45309;
-      --sold-bg: rgba(254, 226, 226, 0.85);
-      --sold-border: rgba(220, 38, 38, 0.45);
-      --sold-text: #dc2626;
-      --danger-bg: rgba(254, 226, 226, 0.9);
-      --danger-border: rgba(220, 38, 38, 0.35);
+      --sold-bg: #fef2f2;
+      --sold-border: #fecaca;
+      --sold-text: #b91c1c;
+      --danger-bg: #fef2f2;
+      --danger-border: #fecaca;
       --danger-text: #991b1b;
-      --info-bg: rgba(219, 234, 254, 0.9);
-      --info-border: rgba(37, 99, 235, 0.3);
-      --info-text: #1e40af;
-      --logout-bg: linear-gradient(180deg, #ef4444, #dc2626);
+      --info-bg: #f0f9ff;
+      --info-border: #bae6fd;
+      --info-text: #0f2942;
+      --logout-bg: #b91c1c;
+      --shadow-card: 0 12px 30px rgba(15, 41, 66, 0.08);
     }
     * { box-sizing: border-box; }
     body {
       margin: 0;
       min-height: 100dvh;
-      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      font-family: "Inter", system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
       color: var(--text);
-      background: radial-gradient(circle at 50% 0%, var(--bg-top), var(--bg-bottom) 70%);
+      background: linear-gradient(180deg, var(--bg-top), var(--bg-mid) 45%, var(--bg-bottom));
+      font-variant-numeric: tabular-nums;
     }
+    .ico { width: 18px; height: 18px; display: inline-block; flex: 0 0 auto; vertical-align: middle; }
+    .ico-sm { width: 15px; height: 15px; }
+    .ico-lg { width: 22px; height: 22px; }
+    .ico-xl { width: 34px; height: 34px; }
     .app-view { display: none; }
     .app-view.is-active { display: block; }
     .auth-shell { min-height: 100dvh; display: grid; place-items: center; padding: 20px; }
     .auth-card {
-      position: relative; width: 100%; max-width: 420px; padding: 36px 28px 28px;
-      border-radius: 24px; background: var(--card-bg); border: 1px solid var(--card-border);
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+      position: relative; width: 100%; max-width: 420px; padding: 36px 26px 26px;
+      border-radius: 22px; background: var(--card-bg); border: 1px solid var(--card-border);
+      box-shadow: var(--shadow-card);
     }
-    .theme-toggle {
-      width: 40px; height: 40px; border: 1px solid var(--card-border); border-radius: 999px;
-      background: var(--toggle-bg); color: var(--toggle-icon); font-size: 18px; cursor: pointer;
-      display: grid; place-items: center; flex: 0 0 40px;
-    }
-    .auth-card .theme-toggle { position: absolute; top: 18px; right: 18px; }
-    .brand { margin: 0; text-align: center; font-size: 30px; font-weight: 800; letter-spacing: 0.06em; }
-    .brand span { color: var(--accent); }
+    .brand { margin: 0; text-align: center; font-size: 30px; font-weight: 900; letter-spacing: 0.08em; }
+    .brand span { color: var(--accent-blue); }
     .subtitle { margin: 8px 0 22px; text-align: center; color: var(--muted); font-size: 14px; }
     .stepper { display: flex; align-items: center; justify-content: center; gap: 10px; margin: 0 0 24px; }
-    .step { width: 34px; height: 34px; border-radius: 999px; display: grid; place-items: center; font-size: 14px; font-weight: 700; background: var(--step-inactive); color: var(--muted); }
-    .step.is-active, .step.is-done { background: var(--accent); color: #052013; box-shadow: 0 0 18px var(--accent-glow); }
-    .step-line { width: 40px; height: 2px; background: var(--line-bg); }
-    .step-line.is-done { background: var(--accent); }
+    .step { width: 34px; height: 34px; border-radius: 999px; display: grid; place-items: center; font-size: 14px; font-weight: 800; background: var(--step-inactive); color: var(--muted); }
+    .step.is-active, .step.is-done { background: var(--accent-grad); color: #ffffff; }
+    .step-line { width: 40px; height: 2px; border-radius: 2px; background: var(--line-bg); }
+    .step-line.is-done { background: var(--accent-blue); }
     .success-banner { display: flex; align-items: flex-start; gap: 12px; padding: 14px; margin-bottom: 20px; border-radius: 14px; background: var(--banner-bg); border: 1px solid var(--banner-border); font-size: 13px; line-height: 1.45; }
-    .success-check { flex: 0 0 22px; height: 22px; border-radius: 6px; display: grid; place-items: center; background: var(--accent); color: #052013; font-weight: 800; font-size: 13px; }
+    .success-check { flex: 0 0 24px; height: 24px; border-radius: 8px; display: grid; place-items: center; background: var(--accent); color: #ffffff; font-weight: 800; }
     .page { display: none; }
     .page.is-active { display: block; }
     .field { margin-bottom: 14px; }
-    .field label { display: block; margin-bottom: 8px; font-size: 13.5px; font-weight: 600; }
-    .input-group { display: flex; align-items: center; height: 50px; border-radius: 12px; background: var(--input-bg); border: 1px solid var(--input-border); overflow: hidden; }
-    .input-group:focus-within { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-glow); }
-    .prefix { display: inline-flex; align-items: center; gap: 8px; height: 100%; padding: 0 14px; font-weight: 600; color: var(--text); border-right: 1px solid var(--input-border); user-select: none; }
-    .input-icon { padding-left: 14px; color: var(--muted); user-select: none; }
-    .input-group input { flex: 1; width: 100%; min-width: 0; height: 100%; padding: 0 14px; border: 0; background: transparent; color: var(--text); font-size: 15px; outline: none; }
-    .input-group input::placeholder { color: var(--muted); }
-    .toggle-password { height: 100%; padding: 0 14px; border: 0; background: transparent; color: var(--muted); font-size: 18px; cursor: pointer; }
-    .submit-btn { width: 100%; height: 50px; margin-top: 6px; border: 0; border-radius: 14px; background: linear-gradient(180deg, #2fd488, var(--accent)); color: #062114; font-size: 15.5px; font-weight: 700; cursor: pointer; box-shadow: 0 10px 28px var(--accent-glow); }
-    .danger-btn { width: 100%; height: 50px; border: 0; border-radius: 14px; background: var(--logout-bg); color: #ffffff; font-size: 15.5px; font-weight: 700; cursor: pointer; }
+    .field label { display: block; margin-bottom: 7px; font-size: 13px; font-weight: 700; }
+    .input-group { display: flex; align-items: center; height: 48px; border-radius: 12px; background: var(--input-bg); border: 1px solid var(--input-border); overflow: hidden; }
+    .input-group:focus-within { border-color: var(--accent-link); box-shadow: 0 0 0 3px var(--accent-glow); }
+    .prefix { display: inline-flex; align-items: center; gap: 7px; height: 100%; padding: 0 12px; font-weight: 700; font-size: 13.5px; color: var(--text); border-right: 1px solid var(--input-border); user-select: none; }
+    .flag-badge { padding: 2px 7px; border-radius: 6px; font-size: 11px; font-weight: 800; background: var(--tag-bg); color: var(--tag-text); border: 1px solid var(--tag-border); }
+    .input-icon { padding-left: 13px; color: var(--muted); display: inline-flex; align-items: center; user-select: none; }
+    .input-group input { flex: 1; width: 100%; min-width: 0; height: 100%; padding: 0 13px; border: 0; background: transparent; color: var(--text); font-size: 15px; outline: none; }
+    .toggle-password { height: 100%; padding: 0 13px; border: 0; background: transparent; color: var(--muted); cursor: pointer; display: inline-flex; align-items: center; }
+    .submit-btn {
+      width: 100%; height: 48px; margin-top: 6px; border: 0; border-radius: 12px;
+      background: var(--accent-grad); color: #ffffff; font-size: 15px; font-weight: 800;
+      cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    }
+    .danger-btn {
+      width: 100%; height: 48px; border: 0; border-radius: 12px;
+      background: var(--logout-bg); color: #ffffff; font-size: 15px; font-weight: 800;
+      cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    }
     .forgot-wrap { margin-top: 14px; text-align: right; }
     .center-link { margin-top: 14px; text-align: center; font-size: 14px; color: var(--muted); }
-    .link-btn { padding: 0; border: 0; background: transparent; color: var(--accent); font: inherit; font-weight: 600; cursor: pointer; }
+    .link-btn { padding: 0; border: 0; background: transparent; color: var(--accent-link); font: inherit; font-weight: 700; cursor: pointer; }
     .link-btn.muted-link { color: var(--muted); }
     .link-btn:hover { text-decoration: underline; }
-    .card-footer { margin-top: 24px; text-align: center; font-size: 14px; color: var(--muted); }
-    .card-footer .eyebrow { margin: 0 0 8px; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; }
+    .card-footer { margin-top: 22px; text-align: center; font-size: 14px; color: var(--muted); }
+    .card-footer .eyebrow { margin: 0 0 6px; font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; }
     .card-footer p:last-child { margin: 0; }
-    .status { min-height: 20px; margin-top: 10px; font-size: 13px; color: #f87171; text-align: center; }
+    .status { min-height: 20px; margin-top: 10px; font-size: 13px; color: #b91c1c; text-align: center; }
     .status.is-ok { color: var(--accent); }
-    .dash-shell { min-height: 100dvh; max-width: 480px; margin: 0 auto; padding-bottom: 84px; background: var(--bg-bottom); }
+    .dash-shell { min-height: 100dvh; max-width: 480px; margin: 0 auto; padding-bottom: 88px; }
     .topbar {
       position: sticky; top: 0; z-index: 20; display: flex; align-items: center; justify-content: space-between;
-      gap: 12px; padding: 14px 16px; background: rgba(7, 17, 15, 0.92); backdrop-filter: blur(10px);
+      gap: 12px; padding: 14px 16px; background: rgba(255, 255, 255, 0.96); backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--card-border);
     }
-    html[data-theme="light"] .topbar { background: rgba(255, 255, 255, 0.94); }
-    .top-brand { display: flex; align-items: center; gap: 8px; font-size: 20px; font-weight: 800; letter-spacing: 0.05em; }
-    .dot { width: 10px; height: 10px; border-radius: 999px; background: var(--accent); box-shadow: 0 0 12px var(--accent); }
+    .top-brand { display: flex; align-items: center; gap: 9px; font-size: 18px; font-weight: 900; letter-spacing: 0.06em; color: var(--accent-blue); }
+    .dot { width: 9px; height: 9px; border-radius: 999px; background: var(--accent); }
     .top-actions { display: flex; align-items: center; gap: 10px; }
-    .balance-pill { padding: 8px 16px; border-radius: 999px; background: linear-gradient(180deg, #2fd488, var(--accent)); color: #052013; font-weight: 800; font-size: 15px; box-shadow: 0 6px 20px var(--accent-glow); }
+    .balance-pill { padding: 7px 14px; border-radius: 999px; background: var(--accent-grad); color: #ffffff; font-weight: 800; font-size: 14px; }
     .dash-content { padding: 14px 16px; }
-    .stack { display: grid; gap: 14px; }
+    .stack { display: grid; gap: 12px; }
     .dash-tab { display: none; }
     .dash-tab.is-active { display: block; }
     .subpage-bar {
       display: flex; align-items: center; justify-content: space-between; gap: 10px;
-      padding: 12px 14px; border-radius: 16px; background: var(--surface-bg); border: 1px solid var(--card-border);
+      padding: 12px 14px; border-radius: 14px; background: var(--surface-bg); border: 1px solid var(--card-border);
     }
     .back-pill-btn {
       border: 1px solid var(--card-border); background: var(--surface-2); color: var(--text);
       padding: 8px 12px; border-radius: 10px; font-size: 13px; font-weight: 700; cursor: pointer;
+      display: inline-flex; align-items: center; gap: 6px;
     }
-    .subpage-title { font-size: 15px; font-weight: 800; }
-    .ticker { overflow: hidden; white-space: nowrap; padding: 12px 0; border-radius: 14px; background: var(--surface-bg); border: 1px solid var(--card-border); font-size: 13.5px; font-weight: 600; }
+    .subpage-title { font-size: 14px; font-weight: 800; display: inline-flex; align-items: center; gap: 7px; color: var(--accent-blue); }
+    .ticker { overflow: hidden; white-space: nowrap; padding: 11px 0; border-radius: 14px; background: var(--surface-bg); border: 1px solid var(--card-border); font-size: 13px; font-weight: 600; }
     .ticker-track { display: inline-flex; align-items: center; gap: 36px; padding-left: 16px; animation: tickerSlide 28s linear infinite; will-change: transform; }
+    .ticker-item { display: inline-flex; align-items: center; gap: 6px; }
     .ticker:hover .ticker-track { animation-play-state: paused; }
     .ticker .amt { color: var(--accent); font-weight: 800; }
     @keyframes tickerSlide { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
-    .filter-bar { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; padding: 6px; border-radius: 16px; background: var(--surface-bg); border: 1px solid var(--card-border); }
-    .tier-btn { border: 0; border-radius: 12px; padding: 10px 8px; background: transparent; color: var(--muted); font-size: 12.5px; font-weight: 700; cursor: pointer; }
-    .tier-btn.is-active { background: linear-gradient(180deg, #22c57a, #10a360); color: #fff; box-shadow: 0 6px 18px var(--accent-glow); }
-    .sort-bar { display: flex; align-items: center; justify-content: space-between; padding: 10px 14px; border-radius: 14px; background: var(--surface-bg); border: 1px solid var(--card-border); border-top: 2px solid var(--accent); }
-    .sort-label, .section-eyebrow { font-size: 12px; font-weight: 700; letter-spacing: 0.08em; color: var(--muted); border-left: 3px solid var(--accent); padding-left: 8px; text-transform: uppercase; }
-    .sort-btn { border: 1px solid var(--card-border); background: var(--surface-2); color: var(--text); padding: 8px 12px; border-radius: 10px; font-size: 13px; font-weight: 600; cursor: pointer; }
+    .filter-bar { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; padding: 5px; border-radius: 14px; background: var(--surface-bg); border: 1px solid var(--card-border); }
+    .tier-btn { border: 0; border-radius: 10px; padding: 9px 8px; background: transparent; color: var(--muted); font-size: 12.5px; font-weight: 700; cursor: pointer; }
+    .tier-btn.is-active { background: var(--accent-grad); color: #ffffff; }
+    .sort-bar { display: flex; align-items: center; justify-content: space-between; padding: 10px 14px; border-radius: 14px; background: var(--surface-bg); border: 1px solid var(--card-border); }
+    .sort-label, .section-eyebrow { font-size: 11.5px; font-weight: 800; letter-spacing: 0.08em; color: var(--muted); text-transform: uppercase; }
+    .sort-btn { border: 1px solid var(--card-border); background: var(--surface-2); color: var(--text); padding: 7px 12px; border-radius: 10px; font-size: 12.5px; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; }
     .live-banner {
       display: flex; align-items: center; justify-content: space-between; gap: 12px;
-      padding: 16px; border-radius: 18px;
-      background: linear-gradient(90deg, rgba(16, 23, 24, 0.96) 0%, rgba(16, 56, 42, 0.55) 100%);
-      border: 1px solid var(--card-border);
+      padding: 15px 16px; border-radius: 16px; background: var(--surface-bg); border: 1px solid var(--card-border);
     }
-    html[data-theme="light"] .live-banner {
-      background: linear-gradient(90deg, #ffffff 0%, rgba(22, 163, 99, 0.14) 100%);
-    }
-    .live-banner h2 { margin: 0 0 6px; font-size: 18px; }
-    .live-banner p { margin: 0; color: var(--muted); font-size: 12.5px; line-height: 1.45; }
-    .live-sub-row { display: flex; align-items: center; gap: 10px; }
-    .live-dot { width: 10px; height: 10px; border-radius: 999px; background: var(--accent); box-shadow: 0 0 10px var(--accent-glow); flex: 0 0 10px; }
-    .orders-list { display: grid; gap: 12px; overflow: hidden; padding: 4px 2px; }
+    .live-banner h2 { margin: 0 0 5px; font-size: 17px; display: inline-flex; align-items: center; gap: 7px; color: var(--accent-blue); }
+    .live-banner p { margin: 0; color: var(--muted); font-size: 12px; line-height: 1.45; }
+    .live-sub-row { display: flex; align-items: center; gap: 8px; }
+    .live-dot { width: 8px; height: 8px; border-radius: 999px; background: var(--accent); flex: 0 0 8px; }
+    .bolt-badge { width: 42px; height: 42px; border-radius: 12px; display: grid; place-items: center; background: var(--tag-bg); border: 1px solid var(--tag-border); color: var(--accent-blue); flex: 0 0 42px; }
+    .orders-list { display: grid; gap: 11px; overflow: hidden; padding: 2px; }
     .order-card {
-      display: flex; align-items: center; justify-content: space-between; gap: 12px;
-      padding: 18px 16px; border-radius: 18px; background: var(--surface-bg); border: 1px solid var(--card-border);
+      position: relative; display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      padding: 16px; border-radius: 16px; background: var(--surface-bg); border: 1px solid var(--card-border);
       opacity: 1; transform: translate3d(0, 0, 0); max-height: 160px; overflow: hidden; will-change: transform, opacity;
-      transition: border-color 0.25s ease, box-shadow 0.25s ease;
     }
-    .order-card.is-sold-line { border: 1.5px solid #ef4444; box-shadow: 0 0 14px rgba(239, 68, 68, 0.28); }
+    .order-card.is-sold-line { border: 1.5px solid #b91c1c; }
     .order-card.is-wiggle { animation: cardGentleWiggle 3.4s ease-in-out infinite; animation-delay: var(--wiggle-delay, 0s); }
     @keyframes cardGentleWiggle {
       0%, 100% { transform: translate3d(0, 0, 0) rotate(0deg); }
-      25% { transform: translate3d(-1.8px, -1px, 0) rotate(-0.32deg); }
-      50% { transform: translate3d(1.8px, 0.5px, 0) rotate(0.32deg); }
-      75% { transform: translate3d(-1px, 0.6px, 0) rotate(-0.18deg); }
+      25% { transform: translate3d(-1.5px, -0.8px, 0) rotate(-0.25deg); }
+      50% { transform: translate3d(1.5px, 0.4px, 0) rotate(0.25deg); }
+      75% { transform: translate3d(-0.8px, 0.5px, 0) rotate(-0.15deg); }
     }
     .order-card.is-slide-in { animation: orderSlideIn 0.65s cubic-bezier(0.22, 1, 0.36, 1) both, cardGentleWiggle 3.4s ease-in-out 0.7s infinite; }
-    @keyframes orderSlideIn { 0% { opacity: 0; transform: translate3d(105%, 0, 0); border-color: #ef4444; } 100% { opacity: 1; transform: translate3d(0, 0, 0); border-color: var(--card-border); } }
-    .order-card.is-slide-out { border: 1.5px solid #ef4444; box-shadow: 0 0 14px rgba(239, 68, 68, 0.35); animation: orderSlideOut 0.6s cubic-bezier(0.4, 0, 0.9, 0.3) forwards; pointer-events: none; }
+    @keyframes orderSlideIn { 0% { opacity: 0; transform: translate3d(105%, 0, 0); } 100% { opacity: 1; transform: translate3d(0, 0, 0); } }
+    .order-card.is-slide-out { border: 1.5px solid #b91c1c; animation: orderSlideOut 0.6s cubic-bezier(0.4, 0, 0.9, 0.3) forwards; pointer-events: none; }
     @keyframes orderSlideOut {
-      0% { opacity: 1; transform: translate3d(0, 0, 0); max-height: 160px; padding-top: 18px; padding-bottom: 18px; }
+      0% { opacity: 1; transform: translate3d(0, 0, 0); max-height: 160px; padding-top: 16px; padding-bottom: 16px; }
       70% { opacity: 0; transform: translate3d(-108%, 0, 0); }
-      100% { opacity: 0; transform: translate3d(-108%, 0, 0); max-height: 0; padding-top: 0; padding-bottom: 0; margin-top: -12px; border-color: transparent; }
+      100% { opacity: 0; transform: translate3d(-108%, 0, 0); max-height: 0; padding-top: 0; padding-bottom: 0; margin-top: -11px; }
     }
-    .order-card:hover { animation-play-state: paused; border-color: rgba(34, 197, 122, 0.45); box-shadow: 0 8px 22px rgba(0, 0, 0, 0.25); }
-    .order-amount { font-size: 24px; font-weight: 800; margin: 0 0 6px; }
-    .bonus-pill { display: inline-block; padding: 4px 10px; border-radius: 999px; background: var(--banner-bg); border: 1px solid var(--banner-border); color: var(--accent); font-size: 12px; font-weight: 700; margin-bottom: 10px; }
-    .order-source { font-size: 12.5px; color: var(--muted); display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-    .source-tag { padding: 3px 10px; border-radius: 999px; background: var(--tag-bg); border: 1px solid var(--tag-border); color: var(--tag-text); font-weight: 700; font-size: 11px; }
-    .pay-btn { flex: 0 0 auto; min-width: 118px; padding: 12px 16px; border: 0; border-radius: 12px; background: linear-gradient(180deg, #2fd488, var(--accent)); color: #052013; font-weight: 800; font-size: 13px; cursor: pointer; box-shadow: 0 8px 20px var(--accent-glow); }
-    .pay-btn.is-sold { background: var(--sold-bg); color: var(--sold-text); border: 1px solid var(--sold-border); box-shadow: none; cursor: default; }
-    .guide-card { padding: 18px 16px; border-radius: 18px; background: var(--surface-bg); border: 1px solid var(--card-border); }
-    .guide-title { margin: 0 0 14px; font-size: 17px; font-weight: 800; display: flex; align-items: center; gap: 8px; border-left: 3px solid var(--accent); padding-left: 10px; }
-    .guide-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; font-size: 14px; line-height: 1.45; }
+    .order-amount { font-size: 24px; font-weight: 900; margin: 0 0 6px; letter-spacing: -0.02em; }
+    .bonus-pill { display: inline-flex; align-items: center; gap: 5px; padding: 4px 10px; border-radius: 999px; background: var(--banner-bg); border: 1px solid var(--banner-border); color: var(--accent); font-size: 12px; font-weight: 700; margin-bottom: 8px; }
+    .order-source { font-size: 12px; color: var(--muted); display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .source-tag { padding: 3px 9px; border-radius: 999px; background: var(--tag-bg); border: 1px solid var(--tag-border); color: var(--tag-text); font-weight: 700; font-size: 11px; }
+    .pay-btn {
+      flex: 0 0 auto; min-width: 118px; padding: 11px 14px; border: 0; border-radius: 12px;
+      background: var(--accent-grad); color: #ffffff; font-weight: 800; font-size: 12.5px;
+      cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    }
+    .pay-btn.is-sold { background: var(--sold-bg); color: var(--sold-text); border: 1px solid var(--sold-border); cursor: default; }
+    .guide-card { padding: 16px; border-radius: 16px; background: var(--surface-bg); border: 1px solid var(--card-border); }
+    .guide-title { margin: 0 0 12px; font-size: 16px; font-weight: 800; display: flex; align-items: center; gap: 8px; color: var(--accent-blue); }
+    .guide-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; font-size: 13.5px; line-height: 1.45; }
     .guide-list li { display: flex; align-items: flex-start; gap: 10px; }
-    .step-badge { flex: 0 0 22px; height: 22px; border-radius: 6px; background: var(--badge-bg); color: var(--badge-text); font-size: 12px; font-weight: 700; display: grid; place-items: center; }
-    .guide-footer { margin: 14px 0 0; font-size: 13.5px; font-weight: 700; }
+    .step-badge { flex: 0 0 22px; height: 22px; border-radius: 7px; background: var(--badge-bg); color: var(--badge-text); font-size: 12px; font-weight: 800; display: grid; place-items: center; }
+    .guide-footer { margin: 12px 0 0; font-size: 13px; font-weight: 700; color: var(--accent-link); }
 
-    .segment-bar { display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px; padding: 5px; border-radius: 16px; background: var(--surface-bg); border: 1px solid var(--card-border); }
-    .seg-btn { border: 0; border-radius: 12px; padding: 10px 4px; background: transparent; color: var(--muted); font-size: 11.5px; font-weight: 700; cursor: pointer; white-space: nowrap; }
-    .seg-btn.is-active { background: linear-gradient(180deg, #22c57a, #10a360); color: #fff; box-shadow: 0 6px 18px var(--accent-glow); }
+    .segment-bar { display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px; padding: 5px; border-radius: 14px; background: var(--surface-bg); border: 1px solid var(--card-border); }
+    .seg-btn { border: 0; border-radius: 10px; padding: 9px 4px; background: transparent; color: var(--muted); font-size: 11.5px; font-weight: 700; cursor: pointer; white-space: nowrap; display: inline-flex; align-items: center; justify-content: center; gap: 4px; }
+    .seg-btn.is-active { background: var(--accent-grad); color: #ffffff; }
 
-    .empty-card { padding: 48px 20px; border-radius: 18px; background: var(--surface-bg); border: 1px solid var(--card-border); text-align: center; }
-    .empty-icon { font-size: 42px; margin-bottom: 10px; }
-    .empty-card h3 { margin: 0 0 6px; font-size: 17px; }
-    .empty-card p { margin: 0; color: var(--muted); font-size: 13.5px; }
-    .history-card { padding: 18px 16px; border-radius: 18px; background: var(--surface-bg); border: 1px solid var(--card-border); display: grid; gap: 10px; }
+    .empty-card { padding: 44px 20px; border-radius: 16px; background: var(--surface-bg); border: 1px solid var(--card-border); text-align: center; }
+    .empty-icon { width: 54px; height: 54px; margin: 0 auto 12px; border-radius: 14px; background: var(--surface-2); color: var(--muted); display: grid; place-items: center; }
+    .empty-card h3 { margin: 0 0 6px; font-size: 16px; }
+    .empty-card p { margin: 0; color: var(--muted); font-size: 13px; }
+    .history-card { padding: 16px; border-radius: 16px; background: var(--surface-bg); border: 1px solid var(--card-border); display: grid; gap: 9px; }
     .history-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
-    .history-amount { font-size: 21px; font-weight: 800; }
-    .status-pill { padding: 5px 12px; border-radius: 999px; font-size: 11.5px; font-weight: 800; border: 1px solid var(--pending-border); background: var(--pending-bg); color: var(--pending-text); }
+    .history-amount { font-size: 20px; font-weight: 900; }
+    .status-pill { padding: 4px 11px; border-radius: 999px; font-size: 11.5px; font-weight: 800; border: 1px solid var(--pending-border); background: var(--pending-bg); color: var(--pending-text); display: inline-flex; align-items: center; gap: 5px; }
     .status-pill.is-approved { border-color: var(--banner-border); background: var(--banner-bg); color: var(--accent); }
     .status-pill.is-rejected { border-color: var(--sold-border); background: var(--sold-bg); color: var(--sold-text); }
-    .history-meta { font-size: 12.5px; color: var(--muted); }
+    .history-meta { font-size: 12.5px; color: var(--muted); display: flex; align-items: center; gap: 6px; }
     .task-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 12.5px; color: var(--muted); }
-    .task-id { color: var(--text); font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; background: var(--surface-2); padding: 4px 8px; border-radius: 6px; border: 1px solid var(--card-border); }
-    .copy-btn { border: 1px solid var(--card-border); background: var(--surface-2); color: var(--text); padding: 4px 10px; border-radius: 8px; font-size: 12px; font-weight: 600; cursor: pointer; }
+    .task-id { color: var(--text); font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; background: var(--surface-2); padding: 4px 8px; border-radius: 8px; border: 1px solid var(--card-border); }
+    .copy-btn { border: 1px solid var(--card-border); background: var(--surface-2); color: var(--text); padding: 5px 10px; border-radius: 8px; font-size: 12px; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 5px; }
 
-    .profile-hero { padding: 28px 18px 22px; border-radius: 20px; text-align: center; background: linear-gradient(180deg, rgba(16, 46, 36, 0.72), var(--surface-bg)); border: 1px solid var(--card-border); }
-    html[data-theme="light"] .profile-hero { background: linear-gradient(180deg, rgba(22, 163, 99, 0.14), var(--surface-bg)); }
-    .avatar-circle { width: 82px; height: 82px; margin: 0 auto 14px; border-radius: 999px; background: radial-gradient(circle, #22c57a 0%, #0d7a4c 72%); display: grid; place-items: center; font-size: 38px; box-shadow: 0 0 28px var(--accent-glow); }
-    .profile-handle { margin: 0 0 12px; font-size: 20px; font-weight: 800; }
-    .phone-chip { display: inline-flex; align-items: center; gap: 10px; padding: 8px 14px; border-radius: 999px; background: var(--surface-2); border: 1px solid var(--card-border); font-size: 12.5px; color: var(--muted); }
-    .phone-chip button { border: 0; background: transparent; color: var(--text); cursor: pointer; padding: 0; font-size: 15px; }
-    .stats-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-    .stat-card { padding: 18px 14px; border-radius: 18px; background: var(--surface-bg); border: 1px solid var(--card-border); text-align: center; }
-    .stat-icon { font-size: 24px; margin-bottom: 8px; }
-    .stat-val { font-size: 22px; font-weight: 800; color: var(--accent); margin-bottom: 4px; }
-    .stat-lbl { font-size: 11.5px; letter-spacing: 0.08em; color: var(--muted); font-weight: 700; }
-    .menu-card { padding: 14px 16px; border-radius: 18px; background: var(--surface-bg); border: 1px solid var(--card-border); display: grid; gap: 6px; }
-    .withdraw-form[hidden],
-    .withdraw-form.is-hidden,
-    .menu-card[hidden],
-    form[hidden] { display: none !important; }
-    .menu-row { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 6px; border: 0; border-radius: 12px; background: transparent; color: var(--text); text-align: left; cursor: pointer; font: inherit; }
-    .menu-row:hover { background: var(--surface-2); }
+    .profile-hero { padding: 24px 18px 20px; border-radius: 18px; text-align: center; background: var(--surface-bg); border: 1px solid var(--card-border); }
+    .avatar-circle { width: 76px; height: 76px; margin: 0 auto 12px; border-radius: 999px; background: var(--accent-grad); color: #ffffff; display: grid; place-items: center; }
+    .profile-handle { margin: 0 0 10px; font-size: 20px; font-weight: 900; }
+    .phone-chip { display: inline-flex; align-items: center; gap: 10px; padding: 7px 14px; border-radius: 999px; background: var(--surface-2); border: 1px solid var(--card-border); font-size: 12.5px; color: var(--muted); }
+    .phone-chip button { border: 0; background: transparent; color: var(--text); cursor: pointer; padding: 0; display: inline-flex; align-items: center; }
+    .stats-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 11px; }
+    .stat-card { padding: 16px 14px; border-radius: 16px; background: var(--surface-bg); border: 1px solid var(--card-border); text-align: center; }
+    .stat-icon { width: 40px; height: 40px; margin: 0 auto 8px; border-radius: 12px; background: var(--tag-bg); border: 1px solid var(--tag-border); color: var(--accent-blue); display: grid; place-items: center; }
+    .stat-val { font-size: 20px; font-weight: 900; color: var(--accent); margin-bottom: 3px; }
+    .stat-lbl { font-size: 11px; letter-spacing: 0.08em; color: var(--muted); font-weight: 800; }
+
+    /* UNIFORM BOXED ACTION CARDS (same colour for all options including Customer Support) */
+    .action-box-card {
+      width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      padding: 15px 16px; border-radius: 16px; background: var(--surface-bg);
+      border: 1.5px solid var(--card-border); box-shadow: 0 4px 12px rgba(15, 41, 66, 0.05);
+      color: var(--text); cursor: pointer; text-align: left;
+      transition: border-color 0.16s ease, background 0.16s ease, transform 0.14s ease;
+    }
+    .action-box-card:hover { border-color: var(--accent-link); background: #f8fafc; transform: translateY(-1px); }
     .menu-left { display: flex; align-items: center; gap: 12px; }
-    .menu-title { font-size: 15px; font-weight: 700; }
+    .menu-ico { width: 40px; height: 40px; border-radius: 12px; background: var(--tag-bg); border: 1px solid var(--tag-border); color: var(--accent-blue); display: grid; place-items: center; flex: 0 0 40px; }
+    .menu-title { font-size: 15px; font-weight: 800; color: var(--text); }
     .menu-sub { font-size: 12.5px; color: var(--muted); margin-top: 2px; }
-    .support-card { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 16px; border-radius: 18px; background: linear-gradient(90deg, rgba(16, 82, 56, 0.55), var(--surface-bg)); border: 1px solid var(--banner-border); color: var(--text); width: 100%; cursor: pointer; text-align: left; }
-    .balance-banner { padding: 18px; border-radius: 18px; background: linear-gradient(135deg, rgba(16, 82, 56, 0.55), var(--surface-bg)); border: 1px solid var(--banner-border); }
-    .balance-banner .amt { font-size: 30px; font-weight: 800; color: var(--accent); margin: 6px 0; }
-    .alert-danger { display: flex; align-items: center; gap: 10px; padding: 14px; border-radius: 14px; background: var(--danger-bg); border: 1px solid var(--danger-border); color: var(--danger-text); font-size: 13px; }
-    .method-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; padding: 6px; border-radius: 16px; background: var(--surface-bg); border: 1px solid var(--card-border); }
-    .method-btn { padding: 12px; border: 0; border-radius: 12px; background: transparent; color: var(--muted); font-weight: 700; font-size: 14px; cursor: pointer; }
-    .method-btn.is-active { background: linear-gradient(180deg, #22c57a, #10a360); color: #fff; box-shadow: 0 6px 18px var(--accent-glow); }
-    .hint-line { font-size: 12px; color: var(--muted); margin-top: 6px; }
-    .info-box { display: flex; align-items: flex-start; gap: 10px; padding: 14px; border-radius: 14px; background: var(--info-bg); border: 1px solid var(--info-border); color: var(--info-text); font-size: 12.5px; line-height: 1.45; }
+
+    .menu-card { padding: 14px 16px; border-radius: 16px; background: var(--surface-bg); border: 1px solid var(--card-border); display: grid; gap: 8px; }
+    .withdraw-form[hidden], .withdraw-form.is-hidden, .menu-card[hidden], form[hidden] { display: none !important; }
+    .balance-banner { padding: 16px 18px; border-radius: 16px; background: var(--surface-bg); border: 1px solid var(--card-border); }
+    .balance-banner .amt { font-size: 28px; font-weight: 900; color: var(--accent); margin: 6px 0; }
+    .alert-danger { display: flex; align-items: center; gap: 10px; padding: 13px 14px; border-radius: 14px; background: var(--danger-bg); border: 1px solid var(--danger-border); color: var(--danger-text); font-size: 13px; }
+    .method-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; padding: 5px; border-radius: 14px; background: var(--surface-bg); border: 1px solid var(--card-border); }
+    .method-btn { padding: 11px; border: 0; border-radius: 10px; background: transparent; color: var(--muted); font-weight: 700; font-size: 13.5px; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 7px; }
+    .method-btn.is-active { background: var(--accent-grad); color: #ffffff; }
+    .hint-line { font-size: 12px; color: var(--muted); margin-top: 6px; display: flex; align-items: center; gap: 6px; }
+    .info-box { display: flex; align-items: flex-start; gap: 10px; padding: 13px 14px; border-radius: 14px; background: var(--info-bg); border: 1px solid var(--info-border); color: var(--info-text); font-size: 12.5px; line-height: 1.45; }
 
     /* PAYMENT MODAL */
     .payment-modal[hidden] { display: none; }
-    .payment-modal { position: fixed; inset: 0; z-index: 70; background: #f5f7fb; overflow-y: auto; display: flex; flex-direction: column; align-items: center; }
-    .pay-sheet { width: 100%; max-width: 460px; min-height: 100dvh; background: #f5f7fb; color: #0f172a; display: flex; flex-direction: column; }
-    .pay-header { position: sticky; top: 0; z-index: 10; background: #3d5afe; color: #ffffff; padding: 12px 16px; display: flex; align-items: center; justify-content: space-between; }
-    .pay-back-btn { border: 0; background: rgba(255,255,255,0.18); color: #fff; width: 34px; height: 34px; border-radius: 10px; font-size: 18px; cursor: pointer; }
-    .pay-header-title { font-size: 18px; font-weight: 700; }
-    .pay-timer { font-size: 16px; font-weight: 700; font-variant-numeric: tabular-nums; }
-    .pay-body { padding: 20px 16px 26px; background: #ffffff; flex: 1; display: grid; gap: 12px; align-content: start; }
-    .pay-amt-label { text-align: center; color: #64748b; font-size: 13px; margin: 0 0 4px; }
-    .pay-amt-value { text-align: center; color: #2440d8; font-size: 32px; font-weight: 800; margin: 0; }
-    .pay-upi-box { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 14px; border-radius: 12px; background: #f8fafc; border: 1px solid #e2e8f0; }
-    .pay-upi-lbl { font-size: 11px; color: #64748b; text-transform: uppercase; font-weight: 700; }
-    .pay-upi-val { font-size: 15px; font-weight: 700; color: #0f172a; word-break: break-all; }
-    .pay-copy-btn { border: 0; border-radius: 8px; background: #3d5afe; color: #fff; padding: 7px 16px; font-size: 13px; font-weight: 700; cursor: pointer; }
+    .payment-modal { position: fixed; inset: 0; z-index: 70; background: #e8eef5; overflow-y: auto; display: flex; flex-direction: column; align-items: center; }
+    .pay-sheet { width: 100%; max-width: 460px; min-height: 100dvh; background: #e8eef5; color: #0f172a; display: flex; flex-direction: column; }
+    .pay-header { position: sticky; top: 0; z-index: 10; background: var(--accent-blue); color: #ffffff; padding: 13px 16px; display: flex; align-items: center; justify-content: space-between; }
+    .pay-back-btn { border: 0; background: rgba(255,255,255,0.16); color: #ffffff; width: 34px; height: 34px; border-radius: 10px; cursor: pointer; display: grid; place-items: center; }
+    .pay-header-title { font-size: 17px; font-weight: 800; }
+    .pay-timer { font-size: 15px; font-weight: 800; font-variant-numeric: tabular-nums; color: #6ee7b7; }
+    .pay-body { padding: 20px 16px 26px; background: #ffffff; flex: 1; display: grid; gap: 12px; align-content: start; border-radius: 20px 20px 0 0; margin-top: -6px; }
+    .pay-amt-label { text-align: center; color: var(--muted); font-size: 13px; margin: 0 0 4px; }
+    .pay-amt-value { text-align: center; color: var(--text); font-size: 32px; font-weight: 900; margin: 0; }
+    .pay-upi-box { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 14px; border-radius: 12px; background: var(--input-bg); border: 1px solid var(--card-border); }
+    .pay-upi-lbl { font-size: 11px; color: var(--muted); text-transform: uppercase; font-weight: 800; }
+    .pay-upi-val { font-size: 15px; font-weight: 800; color: var(--text); word-break: break-all; }
+    .pay-copy-btn { border: 0; border-radius: 9px; background: var(--accent-blue); color: #ffffff; padding: 8px 15px; font-size: 13px; font-weight: 700; cursor: pointer; }
     .pay-qr-wrap { display: grid; place-items: center; padding: 4px 0; width: 100%; }
-    .pay-qr-img {
-      width: 100%;
-      max-width: 380px;
-      height: auto;
-      aspect-ratio: 1 / 1;
-      object-fit: contain;
-      border: 1.5px solid #cbd5e1;
-      border-radius: 18px;
-      padding: 10px;
-      background: #fff;
-      box-shadow: 0 10px 28px rgba(15, 23, 42, 0.08);
-      user-select: none;
-      -webkit-user-drag: none;
-      pointer-events: none;
-    }
-    .pay-utr-head { display: flex; align-items: center; font-size: 14px; font-weight: 700; color: #0f172a; margin-top: 2px; }
-    .pay-utr-input-wrap { display: flex; align-items: center; gap: 10px; height: 46px; padding: 0 12px; border-radius: 10px; border: 1px solid #cbd5e1; background: #ffffff; }
-    .pay-utr-input-wrap span { font-size: 13px; font-weight: 800; color: #0f172a; white-space: nowrap; }
-    .pay-utr-input-wrap input { flex: 1; border: 0; outline: none; font-size: 14px; color: #0f172a; background: transparent; min-width: 0; }
-    .pay-upload-box {
-      display: flex; align-items: center; justify-content: space-between; gap: 10px;
-      padding: 12px 14px; border-radius: 10px; border: 1.5px dashed #3d5afe; background: #f0f4ff;
-      cursor: pointer; font-size: 13.5px; font-weight: 700; color: #1e40af;
-    }
+    .pay-qr-img { width: 100%; max-width: 380px; height: auto; aspect-ratio: 1 / 1; object-fit: contain; border: 1.5px solid var(--card-border); border-radius: 16px; padding: 10px; background: #fff; user-select: none; -webkit-user-drag: none; pointer-events: none; }
+    .pay-utr-head { display: flex; align-items: center; font-size: 14px; font-weight: 800; color: var(--text); margin-top: 2px; }
+    .pay-utr-input-wrap { display: flex; align-items: center; gap: 10px; height: 46px; padding: 0 12px; border-radius: 12px; border: 1px solid var(--card-border); background: #ffffff; }
+    .pay-utr-input-wrap span { font-size: 13px; font-weight: 800; color: var(--text); white-space: nowrap; }
+    .pay-utr-input-wrap input { flex: 1; border: 0; outline: none; font-size: 14px; color: var(--text); background: transparent; min-width: 0; }
+    .pay-upload-box { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 12px 14px; border-radius: 12px; border: 1.5px dashed var(--accent-link); background: var(--tag-bg); cursor: pointer; font-size: 13.5px; font-weight: 700; color: var(--accent-link); }
     .pay-upload-box input[type="file"] { display: none; }
-    .pay-upload-preview {
-      max-height: 120px; border-radius: 8px; border: 1px solid #cbd5e1; object-fit: contain;
-      justify-self: center; display: none;
-    }
+    .pay-upload-preview { max-height: 120px; border-radius: 10px; border: 1px solid var(--card-border); object-fit: contain; justify-self: center; display: none; }
     .pay-upload-preview.is-visible { display: block; }
-    .pay-submit-btn { width: 100%; height: 48px; border: 0; border-radius: 10px; background: #3d5afe; color: #ffffff; font-size: 15px; font-weight: 700; cursor: pointer; }
-    .pay-status { text-align: center; font-size: 13px; color: #dc2626; min-height: 18px; margin: 0; }
-    .pay-status.is-ok { color: #16a34a; }
-    .pay-secured {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 7px;
-      margin: 4px auto 0;
-      font-size: 12.5px;
-      font-weight: 500;
-      color: #64748b;
-    }
-    .pay-secured-shield {
-      width: 16px;
-      height: 16px;
-      border-radius: 4px;
-      border: 1.5px solid #16a34a;
-      color: #16a34a;
-      display: inline-grid;
-      place-items: center;
-      font-size: 10px;
-      font-weight: 800;
-      line-height: 1;
-    }
+    .pay-submit-btn { width: 100%; height: 48px; border: 0; border-radius: 12px; background: var(--accent-grad); color: #ffffff; font-size: 15px; font-weight: 800; cursor: pointer; }
+    .pay-status { text-align: center; font-size: 13px; color: #b91c1c; min-height: 18px; margin: 0; }
+    .pay-status.is-ok { color: var(--accent); }
+    .pay-secured { display: inline-flex; align-items: center; justify-content: center; gap: 7px; margin: 4px auto 0; font-size: 12.5px; font-weight: 600; color: var(--muted); }
+    .pay-secured-shield { width: 18px; height: 18px; border-radius: 5px; background: var(--banner-bg); color: var(--accent); display: inline-grid; place-items: center; }
 
-    /* FULL-SCREEN CLEAN CUSTOMER SUPPORT MODAL */
+    /* CUSTOMER SUPPORT MODAL (matching same colour system) */
     .support-modal[hidden] { display: none; }
-    .support-modal {
-      position: fixed;
-      inset: 0;
-      z-index: 80;
-      background: #ffffff;
-      color: #0f172a;
-      display: flex;
-      flex-direction: column;
-    }
-    .support-header {
-      background: #3d5afe;
-      color: #ffffff;
-      padding: 14px 16px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      flex: 0 0 auto;
-    }
-    .support-header-left { display: flex; align-items: center; gap: 12px; font-weight: 700; font-size: 18px; }
-    .support-back-btn {
-      width: 34px; height: 34px; border: 0; border-radius: 10px;
-      background: rgba(255, 255, 255, 0.18); color: #fff; font-size: 18px; cursor: pointer;
-      display: grid; place-items: center;
-    }
-    .support-chat-body {
-      flex: 1;
-      overflow-y: auto;
-      padding: 16px;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-      background: #f8fafc;
-    }
+    .support-modal { position: fixed; inset: 0; z-index: 80; background: var(--surface-2); color: var(--text); display: flex; flex-direction: column; }
+    .support-header { background: var(--accent-grad); color: #ffffff; padding: 14px 16px; display: flex; align-items: center; justify-content: space-between; gap: 10px; flex: 0 0 auto; }
+    .support-header-left { display: flex; align-items: center; gap: 12px; font-weight: 800; font-size: 17px; }
+    .support-back-btn { width: 34px; height: 34px; border: 0; border-radius: 10px; background: rgba(255,255,255,0.16); color: #ffffff; cursor: pointer; display: grid; place-items: center; }
+    .support-chat-body { flex: 1; overflow-y: auto; padding: 16px; display: flex; flex-direction: column; gap: 12px; background: var(--bg-mid); }
     .chat-row { display: flex; flex-direction: column; align-items: flex-start; }
     .chat-row.is-user { align-items: flex-end; }
-    .chat-bubble {
-      max-width: 80%;
-      padding: 11px 14px;
-      border-radius: 16px;
-      font-size: 14.5px;
-      line-height: 1.45;
-      background: #ffffff;
-      color: #0f172a;
-      border: 1px solid #e2e8f0;
-      word-break: break-word;
-    }
-    .chat-row.is-user .chat-bubble {
-      background: #3d5afe;
-      color: #ffffff;
-      border-color: #3d5afe;
-    }
-    .chat-time { font-size: 11px; color: #64748b; margin-top: 4px; padding: 0 4px; }
-    .chat-composer {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      padding: 12px 14px;
-      background: #ffffff;
-      border-top: 1px solid #e2e8f0;
-      flex: 0 0 auto;
-    }
-    .chat-composer input {
-      flex: 1;
-      height: 44px;
-      border-radius: 999px;
-      border: 1px solid #cbd5e1;
-      padding: 0 16px;
-      font-size: 14.5px;
-      color: #0f172a;
-      background: #f8fafc;
-      outline: none;
-    }
-    .chat-composer input:focus { border-color: #3d5afe; background: #ffffff; }
-    .chat-send-btn {
-      height: 44px;
-      padding: 0 20px;
-      border: 0;
-      border-radius: 999px;
-      background: #3d5afe;
-      color: #ffffff;
-      font-size: 14.5px;
-      font-weight: 700;
-      cursor: pointer;
-    }
+    .chat-bubble { max-width: 80%; padding: 11px 14px; border-radius: 14px; font-size: 14.5px; line-height: 1.45; background: #ffffff; color: var(--text); border: 1px solid var(--card-border); word-break: break-word; }
+    .chat-row.is-user .chat-bubble { background: var(--accent-grad); color: #ffffff; border: 0; }
+    .chat-time { font-size: 11px; color: var(--muted); margin-top: 4px; padding: 0 4px; }
+    .chat-composer { display: flex; align-items: center; gap: 10px; padding: 12px 14px; background: #ffffff; border-top: 1px solid var(--card-border); flex: 0 0 auto; }
+    .chat-composer input { flex: 1; height: 44px; border-radius: 999px; border: 1px solid var(--card-border); padding: 0 16px; font-size: 14.5px; color: var(--text); background: var(--input-bg); outline: none; }
+    .chat-composer input:focus { border-color: var(--accent-link); background: #ffffff; }
+    .chat-send-btn { height: 44px; padding: 0 20px; border: 0; border-radius: 999px; background: var(--accent-grad); color: #ffffff; font-size: 14.5px; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; }
 
-    .bottom-nav { position: fixed; left: 50%; bottom: 0; transform: translateX(-50%); width: 100%; max-width: 480px; display: grid; grid-template-columns: repeat(3, 1fr); padding: 10px 8px 12px; background: rgba(7, 15, 13, 0.96); border-top: 1px solid var(--card-border); z-index: 30; }
-    html[data-theme="light"] .bottom-nav { background: rgba(255, 255, 255, 0.98); }
-    .nav-btn { border: 0; background: transparent; color: var(--muted); display: grid; justify-items: center; gap: 4px; font-size: 12px; font-weight: 600; cursor: pointer; }
-    .nav-btn.is-active { color: var(--accent); }
+    .bottom-nav { position: fixed; left: 50%; bottom: 0; transform: translateX(-50%); width: 100%; max-width: 480px; display: grid; grid-template-columns: repeat(3, 1fr); padding: 10px 8px 12px; background: rgba(255, 255, 255, 0.96); backdrop-filter: blur(12px); border-top: 1px solid var(--card-border); z-index: 30; }
+    .nav-btn { border: 0; background: transparent; color: var(--muted); display: grid; justify-items: center; gap: 4px; font-size: 11.5px; font-weight: 700; cursor: pointer; padding: 4px 0; border-radius: 10px; }
+    .nav-btn.is-active { color: var(--accent-blue); }
   </style>
 </head>
 <body>
+  <svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+    <symbol id="ic-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></symbol>
+    <symbol id="ic-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></symbol>
+    <symbol id="ic-eye" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></symbol>
+    <symbol id="ic-user" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21a8 8 0 0 0-16 0"/><circle cx="12" cy="8" r="4"/></symbol>
+    <symbol id="ic-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 6-10 7L2 6"/></symbol>
+    <symbol id="ic-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></symbol>
+    <symbol id="ic-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+    <symbol id="ic-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+    <symbol id="ic-arrow-left" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 19-7-7 7-7M19 12H5"/></symbol>
+    <symbol id="ic-arrow-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></symbol>
+    <symbol id="ic-sort" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m7 16 3 3 3-3M10 19V5M17 8l-3-3-3 3M14 5v14"/></symbol>
+    <symbol id="ic-flame" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 17c1.38 0 2.5-1.12 2.5-2.5 0-1.6-1.5-2.7-2.5-4.5-.8 1.4-2.5 2.5-2.5 4.5z"/><path d="M12 2c2.5 3.2 6 6 6 10.5A6 6 0 0 1 6 12.5C6 8.6 9.2 5.4 12 2z"/></symbol>
+    <symbol id="ic-zap" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></symbol>
+    <symbol id="ic-gift" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"/><path d="M7.5 8a2.5 2.5 0 0 1 0-5C10 3 12 8 12 8s2-5 4.5-5a2.5 2.5 0 0 1 0 5"/></symbol>
+    <symbol id="ic-card" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></symbol>
+    <symbol id="ic-ban" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m5.7 5.7 12.6 12.6"/></symbol>
+    <symbol id="ic-clipboard" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="4" width="8" height="4" rx="1"/><path d="M16 6h2a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h2"/></symbol>
+    <symbol id="ic-home" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 10.5 9-7.5 9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1v-9.5z"/></symbol>
+    <symbol id="ic-wallet" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12V7a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-5z"/><path d="M16 12h5v4h-5a2 2 0 0 1 0-4z"/></symbol>
+    <symbol id="ic-trend" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m22 7-8.5 8.5-5-5L2 17"/><path d="M16 7h6v6"/></symbol>
+    <symbol id="ic-bank" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10h18M5 10v7m4-7v7m6-7v7m4-7v7M2 21h20M12 3 2 8v2h20V8L12 3z"/></symbol>
+    <symbol id="ic-phone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></symbol>
+    <symbol id="ic-history" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5M12 7v5l3 2"/></symbol>
+    <symbol id="ic-chat" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></symbol>
+    <symbol id="ic-logout" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5M21 12H9"/></symbol>
+    <symbol id="ic-alert" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><path d="M12 9v4M12 17h.01"/></symbol>
+    <symbol id="ic-info" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 16v-4M12 8h.01"/></symbol>
+    <symbol id="ic-camera" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></symbol>
+    <symbol id="ic-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></symbol>
+    <symbol id="ic-send" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m22 2-7 20-4-9-9-4 20-7z"/><path d="M22 2 11 13"/></symbol>
+    <symbol id="ic-inbox" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 16 12 14 15 10 15 8 12 2 12"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/></symbol>
+  </svg>
+
   <div class="app-view is-active" id="authView">
     <div class="auth-shell">
       <main class="auth-card">
-        <button type="button" class="theme-toggle js-theme-toggle" aria-label="Toggle color theme" aria-pressed="false">🌙</button>
         <h1 class="brand">SUPER <span>PAY</span></h1>
         <section class="page is-active" id="loginPage" aria-label="Login">
           <p class="subtitle">Login with your registered account</p>
           <form id="loginForm" novalidate>
-            <div class="field"><label for="loginMobile">Mobile Number</label><div class="input-group"><span class="prefix">🇮🇳 +91</span><input id="loginMobile" type="tel" inputmode="numeric" maxlength="10" placeholder="10-digit number" required /></div></div>
-            <div class="field"><label for="loginPassword">Password</label><div class="input-group"><span class="input-icon">🔒</span><input id="loginPassword" type="password" placeholder="Enter your password" required /><button type="button" class="toggle-password" data-target="loginPassword" aria-label="Toggle password">👁</button></div></div>
-            <button type="submit" class="submit-btn">🔒 Login</button>
+            <div class="field"><label for="loginMobile">Mobile Number</label><div class="input-group"><span class="prefix"><span class="flag-badge">IN</span> +91</span><input id="loginMobile" type="tel" inputmode="numeric" maxlength="10" placeholder="10-digit number" required /></div></div>
+            <div class="field"><label for="loginPassword">Password</label><div class="input-group"><span class="input-icon"><svg class="ico"><use href="#ic-lock"/></svg></span><input id="loginPassword" type="password" placeholder="Enter your password" required /><button type="button" class="toggle-password" data-target="loginPassword" aria-label="Toggle password"><svg class="ico"><use href="#ic-eye"/></svg></button></div></div>
+            <button type="submit" class="submit-btn"><svg class="ico"><use href="#ic-lock"/></svg> Login</button>
             <p class="status" id="loginStatus" role="alert"></p>
             <div class="forgot-wrap"><button type="button" class="link-btn" data-show-page="forgotPage">Forgot password?</button></div>
           </form>
@@ -459,11 +356,11 @@
           <div class="stepper"><span class="step is-active" id="regStep1">1</span><span class="step-line" id="regLine1"></span><span class="step" id="regStep2">2</span></div>
           <form id="registerForm" novalidate>
             <div id="regStep1Fields">
-              <div class="field"><label for="regUsername">Username</label><div class="input-group"><span class="input-icon">👤</span><input id="regUsername" type="text" placeholder="Choose a username" required /></div></div>
-              <div class="field"><label for="regMobile">Mobile Number</label><div class="input-group"><span class="prefix">🇮🇳 +91</span><input id="regMobile" type="tel" inputmode="numeric" maxlength="10" placeholder="10-digit number" required /></div></div>
-              <div class="field"><label for="regPassword">Password</label><div class="input-group"><span class="input-icon">🔒</span><input id="regPassword" type="password" placeholder="At least 6 characters" required /><button type="button" class="toggle-password" data-target="regPassword" aria-label="Toggle password">👁</button></div></div>
-              <div class="field"><label for="regConfirmPassword">Confirm Password</label><div class="input-group"><span class="input-icon">🔐</span><input id="regConfirmPassword" type="password" placeholder="Re-enter password" required /><button type="button" class="toggle-password" data-target="regConfirmPassword" aria-label="Toggle password">👁</button></div></div>
-              <button type="button" class="submit-btn" id="regSendOtpBtn">✉️ Send OTP</button>
+              <div class="field"><label for="regUsername">Username</label><div class="input-group"><span class="input-icon"><svg class="ico"><use href="#ic-user"/></svg></span><input id="regUsername" type="text" placeholder="Choose a username" required /></div></div>
+              <div class="field"><label for="regMobile">Mobile Number</label><div class="input-group"><span class="prefix"><span class="flag-badge">IN</span> +91</span><input id="regMobile" type="tel" inputmode="numeric" maxlength="10" placeholder="10-digit number" required /></div></div>
+              <div class="field"><label for="regPassword">Password</label><div class="input-group"><span class="input-icon"><svg class="ico"><use href="#ic-lock"/></svg></span><input id="regPassword" type="password" placeholder="At least 6 characters" required /><button type="button" class="toggle-password" data-target="regPassword" aria-label="Toggle password"><svg class="ico"><use href="#ic-eye"/></svg></button></div></div>
+              <div class="field"><label for="regConfirmPassword">Confirm Password</label><div class="input-group"><span class="input-icon"><svg class="ico"><use href="#ic-shield"/></svg></span><input id="regConfirmPassword" type="password" placeholder="Re-enter password" required /><button type="button" class="toggle-password" data-target="regConfirmPassword" aria-label="Toggle password"><svg class="ico"><use href="#ic-eye"/></svg></button></div></div>
+              <button type="button" class="submit-btn" id="regSendOtpBtn"><svg class="ico"><use href="#ic-mail"/></svg> Send OTP</button>
             </div>
             <div id="regStep2Fields" hidden>
               <div class="field"><label for="regOtp">Enter OTP</label><div class="input-group"><input id="regOtp" type="text" inputmode="numeric" maxlength="6" placeholder="6-digit OTP" /></div></div>
@@ -477,11 +374,11 @@
         <section class="page" id="forgotPage" aria-label="Forgot Password">
           <p class="subtitle">Reset your registered account password</p>
           <div class="stepper"><span class="step is-active" id="fpStep1">1</span><span class="step-line" id="fpLine1"></span><span class="step" id="fpStep2">2</span><span class="step-line" id="fpLine2"></span><span class="step" id="fpStep3">3</span></div>
-          <div class="success-banner" id="fpSuccessBanner" hidden><span class="success-check">✓</span><div>Password updated successfully! <button type="button" class="link-btn" data-show-page="loginPage">Login now →</button></div></div>
+          <div class="success-banner" id="fpSuccessBanner" hidden><span class="success-check"><svg class="ico-sm"><use href="#ic-check"/></svg></span><div>Password updated successfully! <button type="button" class="link-btn" data-show-page="loginPage">Login now →</button></div></div>
           <form id="forgotForm" novalidate>
-            <div id="fpStep1Fields"><div class="field"><label for="fpMobile">Registered Mobile Number</label><div class="input-group"><span class="prefix">🇮🇳 +91</span><input id="fpMobile" type="tel" inputmode="numeric" maxlength="10" placeholder="10-digit number" required /></div></div><button type="button" class="submit-btn" id="fpSendOtpBtn">✉️ Send OTP</button></div>
+            <div id="fpStep1Fields"><div class="field"><label for="fpMobile">Registered Mobile Number</label><div class="input-group"><span class="prefix"><span class="flag-badge">IN</span> +91</span><input id="fpMobile" type="tel" inputmode="numeric" maxlength="10" placeholder="10-digit number" required /></div></div><button type="button" class="submit-btn" id="fpSendOtpBtn"><svg class="ico"><use href="#ic-mail"/></svg> Send OTP</button></div>
             <div id="fpStep2Fields" hidden><div class="field"><label for="fpOtp">Verification OTP</label><div class="input-group"><input id="fpOtp" type="text" inputmode="numeric" maxlength="6" placeholder="Enter 6-digit OTP" /></div></div><button type="button" class="submit-btn" id="fpVerifyOtpBtn">Verify OTP</button></div>
-            <div id="fpStep3Fields" hidden><div class="field"><label for="fpNewPassword">New Password</label><div class="input-group"><span class="input-icon">🔒</span><input id="fpNewPassword" type="password" placeholder="At least 6 characters" /><button type="button" class="toggle-password" data-target="fpNewPassword" aria-label="Toggle password">👁</button></div></div><div class="field"><label for="fpConfirmPassword">Confirm New Password</label><div class="input-group"><span class="input-icon">🔐</span><input id="fpConfirmPassword" type="password" placeholder="Re-enter password" /><button type="button" class="toggle-password" data-target="fpConfirmPassword" aria-label="Toggle password">👁</button></div></div><button type="submit" class="submit-btn">🔐 Reset Password</button></div>
+            <div id="fpStep3Fields" hidden><div class="field"><label for="fpNewPassword">New Password</label><div class="input-group"><span class="input-icon"><svg class="ico"><use href="#ic-lock"/></svg></span><input id="fpNewPassword" type="password" placeholder="At least 6 characters" /><button type="button" class="toggle-password" data-target="fpNewPassword" aria-label="Toggle password"><svg class="ico"><use href="#ic-eye"/></svg></button></div></div><div class="field"><label for="fpConfirmPassword">Confirm New Password</label><div class="input-group"><span class="input-icon"><svg class="ico"><use href="#ic-shield"/></svg></span><input id="fpConfirmPassword" type="password" placeholder="Re-enter password" /><button type="button" class="toggle-password" data-target="fpConfirmPassword" aria-label="Toggle password"><svg class="ico"><use href="#ic-eye"/></svg></button></div></div><button type="submit" class="submit-btn"><svg class="ico"><use href="#ic-lock"/></svg> Reset Password</button></div>
             <p class="status" id="forgotStatus" role="alert"></p>
             <div class="center-link"><button type="button" class="link-btn muted-link" data-show-page="loginPage">← Back to Login</button></div>
           </form>
@@ -496,7 +393,6 @@
         <div class="top-brand"><span class="dot"></span><span>SUPER PAY</span></div>
         <div class="top-actions">
           <div class="balance-pill" id="walletBalance">₹0.00</div>
-          <button type="button" class="theme-toggle js-theme-toggle" aria-label="Toggle color theme" aria-pressed="false">🌙</button>
         </div>
       </header>
 
@@ -505,14 +401,14 @@
           <div class="stack">
             <div class="ticker" aria-label="Recent withdrawals">
               <div class="ticker-track">
-                <span>👤 Dinesh Kaur • <span class="amt">₹48,711.00</span> withdrawn</span>
-                <span>👤 Rahul Verma • <span class="amt">₹19,450.00</span> withdrawn</span>
-                <span>👤 Priya Singh • <span class="amt">₹32,800.00</span> withdrawn</span>
-                <span>👤 Aman Patel • <span class="amt">₹12,300.00</span> withdrawn</span>
-                <span>👤 Dinesh Kaur • <span class="amt">₹48,711.00</span> withdrawn</span>
-                <span>👤 Rahul Verma • <span class="amt">₹19,450.00</span> withdrawn</span>
-                <span>👤 Priya Singh • <span class="amt">₹32,800.00</span> withdrawn</span>
-                <span>👤 Aman Patel • <span class="amt">₹12,300.00</span> withdrawn</span>
+                <span class="ticker-item"><svg class="ico-sm"><use href="#ic-user"/></svg> Dinesh Kaur • <span class="amt">₹48,711.00</span> withdrawn</span>
+                <span class="ticker-item"><svg class="ico-sm"><use href="#ic-user"/></svg> Rahul Verma • <span class="amt">₹19,450.00</span> withdrawn</span>
+                <span class="ticker-item"><svg class="ico-sm"><use href="#ic-user"/></svg> Priya Singh • <span class="amt">₹32,800.00</span> withdrawn</span>
+                <span class="ticker-item"><svg class="ico-sm"><use href="#ic-user"/></svg> Aman Patel • <span class="amt">₹12,300.00</span> withdrawn</span>
+                <span class="ticker-item"><svg class="ico-sm"><use href="#ic-user"/></svg> Dinesh Kaur • <span class="amt">₹48,711.00</span> withdrawn</span>
+                <span class="ticker-item"><svg class="ico-sm"><use href="#ic-user"/></svg> Rahul Verma • <span class="amt">₹19,450.00</span> withdrawn</span>
+                <span class="ticker-item"><svg class="ico-sm"><use href="#ic-user"/></svg> Priya Singh • <span class="amt">₹32,800.00</span> withdrawn</span>
+                <span class="ticker-item"><svg class="ico-sm"><use href="#ic-user"/></svg> Aman Patel • <span class="amt">₹12,300.00</span> withdrawn</span>
               </div>
             </div>
             <div class="filter-bar" role="tablist" aria-label="Price range">
@@ -522,21 +418,21 @@
             </div>
             <div class="sort-bar">
               <span class="sort-label">SORT BY PRICE</span>
-              <button type="button" class="sort-btn" id="sortOrdersBtn">⇅ High to Low</button>
+              <button type="button" class="sort-btn" id="sortOrdersBtn"><svg class="ico-sm"><use href="#ic-sort"/></svg> High to Low</button>
             </div>
             <div class="live-banner">
               <div>
-                <h2>🔥 Live Orders</h2>
+                <h2><svg class="ico"><use href="#ic-flame"/></svg> Live Orders</h2>
                 <div class="live-sub-row">
                   <span class="live-dot" aria-hidden="true"></span>
                   <p id="tierBannerSub">Instant Add Amount + Bonus • Payouts from 1Win, Stake, Parimatch, 4Rabet, 1xBet, MelBet, Betway, Dafabet, BC.Game, Mostbet</p>
                 </div>
               </div>
-              <span style="font-size:28px;">⚡</span>
+              <div class="bolt-badge"><svg class="ico-lg"><use href="#ic-zap"/></svg></div>
             </div>
             <div class="orders-list" id="ordersList"></div>
             <section class="guide-card">
-              <h3 class="guide-title">📋 How to Place an Order</h3>
+              <h3 class="guide-title"><svg class="ico"><use href="#ic-clipboard"/></svg> How to Place an Order</h3>
               <ol class="guide-list">
                 <li><span class="step-badge">1</span><span>Go to the Home page.</span></li>
                 <li><span class="step-badge">2</span><span>Check the available orders.</span></li>
@@ -544,7 +440,7 @@
                 <li><span class="step-badge">4</span><span>Scan QR / copy UPI ID, pay, submit UTR / Ref No, and upload screenshot.</span></li>
                 <li><span class="step-badge">5</span><span>Once verified, the order amount + your commission will be credited to your SUPER PAY account.</span></li>
               </ol>
-              <p class="guide-footer">The more orders you complete, the more you earn! 🚀💰</p>
+              <p class="guide-footer">The more orders you complete, the more you earn.</p>
             </section>
           </div>
         </section>
@@ -552,10 +448,10 @@
         <section class="dash-tab" id="tabOrders">
           <div class="stack">
             <div class="segment-bar" role="tablist">
-              <button type="button" class="seg-btn is-active" data-order-status="success">✅ Success</button>
-              <button type="button" class="seg-btn" data-order-status="pending">⌛ Pending</button>
-              <button type="button" class="seg-btn" data-order-status="failed">❌ Failed</button>
-              <button type="button" class="seg-btn" data-order-status="withdraw">💸 Withdraw</button>
+              <button type="button" class="seg-btn is-active" data-order-status="success"><svg class="ico-sm"><use href="#ic-check"/></svg> Success</button>
+              <button type="button" class="seg-btn" data-order-status="pending"><svg class="ico-sm"><use href="#ic-clock"/></svg> Pending</button>
+              <button type="button" class="seg-btn" data-order-status="failed"><svg class="ico-sm"><use href="#ic-x"/></svg> Failed</button>
+              <button type="button" class="seg-btn" data-order-status="withdraw"><svg class="ico-sm"><use href="#ic-wallet"/></svg> Withdraw</button>
             </div>
             <div class="section-eyebrow" id="ordersSectionTitle">SUCCESS ORDERS</div>
             <div id="ordersHistoryContainer"></div>
@@ -565,89 +461,97 @@
         <section class="dash-tab" id="tabProfile">
           <div class="stack">
             <div class="profile-hero">
-              <div class="avatar-circle">👤</div>
+              <div class="avatar-circle"><svg class="ico-xl"><use href="#ic-user"/></svg></div>
               <h2 class="profile-handle" id="profileUsername">User</h2>
-              <div class="phone-chip"><span>PHONE</span><span id="profilePhoneText">······0000</span><button type="button" id="togglePhoneBtn" aria-label="Toggle phone">👁</button></div>
+              <div class="phone-chip"><span>PHONE</span><span id="profilePhoneText">······0000</span><button type="button" id="togglePhoneBtn" aria-label="Toggle phone"><svg class="ico-sm"><use href="#ic-eye"/></svg></button></div>
             </div>
             <div class="stats-grid">
-              <div class="stat-card"><div class="stat-icon">💰</div><div class="stat-val" id="statWallet">₹0.00</div><div class="stat-lbl">WALLET</div></div>
-              <div class="stat-card"><div class="stat-icon">📈</div><div class="stat-val" id="statCommission">₹0.00</div><div class="stat-lbl">COMMISSION</div></div>
+              <div class="stat-card"><div class="stat-icon"><svg class="ico-lg"><use href="#ic-wallet"/></svg></div><div class="stat-val" id="statWallet">₹0.00</div><div class="stat-lbl">WALLET</div></div>
+              <div class="stat-card"><div class="stat-icon"><svg class="ico-lg"><use href="#ic-trend"/></svg></div><div class="stat-val" id="statCommission">₹0.00</div><div class="stat-lbl">COMMISSION</div></div>
             </div>
-            <div class="menu-card">
-              <div class="section-eyebrow" style="margin-bottom:6px;">QUICK ACTIONS</div>
-              <button type="button" class="menu-row" data-open-page="pageWithdraw"><span class="menu-left"><span>💸</span><span class="menu-title">Request Withdrawal</span></span><span>→</span></button>
-              <button type="button" class="menu-row" data-open-page="pageHistory"><span class="menu-left"><span>📜</span><span class="menu-title">Withdrawal History</span></span><span>→</span></button>
-            </div>
-            <button type="button" class="support-card" id="supportBtn"><span class="menu-left"><span style="font-size:24px;">💬</span><span><div class="menu-title">Customer Support</div><div class="menu-sub" id="supportStatusText">We're online – tap to chat</div></span></span><span>→</span></button>
-            <div class="menu-card">
-              <div class="section-eyebrow" style="margin-bottom:6px;">ACCOUNT SETTINGS</div>
-              <button type="button" class="menu-row" data-open-page="pagePassword"><span class="menu-left"><span>🔒</span><span class="menu-title">Change Password</span></span><span>→</span></button>
-            </div>
-            <button type="button" class="danger-btn" id="logoutBtn">🚪 Logout</button>
+
+            <button type="button" class="action-box-card" data-open-page="pageWithdraw">
+              <span class="menu-left"><span class="menu-ico"><svg class="ico"><use href="#ic-wallet"/></svg></span><span><div class="menu-title">Request Withdrawal</div><div class="menu-sub">Bank transfer or instant UPI payout</div></span></span>
+              <svg class="ico"><use href="#ic-arrow-right"/></svg>
+            </button>
+
+            <button type="button" class="action-box-card" data-open-page="pageHistory">
+              <span class="menu-left"><span class="menu-ico"><svg class="ico"><use href="#ic-history"/></svg></span><span><div class="menu-title">Withdrawal History</div><div class="menu-sub">Track all payout requests &amp; status</div></span></span>
+              <svg class="ico"><use href="#ic-arrow-right"/></svg>
+            </button>
+
+            <button type="button" class="action-box-card" data-open-page="pagePassword">
+              <span class="menu-left"><span class="menu-ico"><svg class="ico"><use href="#ic-lock"/></svg></span><span><div class="menu-title">Change Password / PIN</div><div class="menu-sub">Update your account security password</div></span></span>
+              <svg class="ico"><use href="#ic-arrow-right"/></svg>
+            </button>
+
+            <button type="button" class="action-box-card" id="supportBtn">
+              <span class="menu-left"><span class="menu-ico"><svg class="ico-lg"><use href="#ic-chat"/></svg></span><span><div class="menu-title">Customer Support</div><div class="menu-sub" id="supportStatusText">We're online – tap to chat</div></span></span>
+              <svg class="ico"><use href="#ic-arrow-right"/></svg>
+            </button>
+
+            <button type="button" class="danger-btn" id="logoutBtn"><svg class="ico"><use href="#ic-logout"/></svg> Logout</button>
           </div>
         </section>
 
-        <!-- PAGE 1: REQUEST WITHDRAWAL -->
         <section class="dash-tab" id="pageWithdraw">
           <div class="stack">
             <div class="subpage-bar">
-              <button type="button" class="back-pill-btn" data-back-profile>← Back to Profile</button>
-              <span class="subpage-title">💸 Request Withdrawal</span>
+              <button type="button" class="back-pill-btn" data-back-profile><svg class="ico-sm"><use href="#ic-arrow-left"/></svg> Back to Profile</button>
+              <span class="subpage-title"><svg class="ico-sm"><use href="#ic-wallet"/></svg> Request Withdrawal</span>
             </div>
             <div><h2 style="margin:0 0 4px;">Withdraw Funds</h2><p class="menu-sub" style="margin:0;">Choose your payout method and submit a request.</p></div>
             <div class="balance-banner"><div class="section-eyebrow">AVAILABLE BALANCE</div><div class="amt" id="withdrawBalanceAmt">₹0.00</div><div class="menu-sub">Funds will be deducted immediately upon request.</div></div>
-            <div class="alert-danger" id="withdrawAlert"><span>⚠️</span><span>Insufficient balance. Please earn some balance before requesting a withdrawal.</span></div>
+            <div class="alert-danger" id="withdrawAlert"><svg class="ico"><use href="#ic-alert"/></svg><span>Insufficient balance. Please earn some balance before requesting a withdrawal.</span></div>
             <div class="method-tabs" role="tablist" aria-label="Withdrawal method">
-              <button type="button" class="method-btn is-active" data-method="bank" aria-selected="true">🏦 Bank Transfer</button>
-              <button type="button" class="method-btn" data-method="upi" aria-selected="false">📱 UPI</button>
+              <button type="button" class="method-btn is-active" data-method="bank" aria-selected="true"><svg class="ico-sm"><use href="#ic-bank"/></svg> Bank Transfer</button>
+              <button type="button" class="method-btn" data-method="upi" aria-selected="false"><svg class="ico-sm"><use href="#ic-phone"/></svg> UPI</button>
             </div>
             <form class="menu-card withdraw-form" id="bankWithdrawForm" novalidate>
-              <div class="section-eyebrow" style="margin-bottom:8px;">BANK TRANSFER DETAILS</div>
+              <div class="section-eyebrow" style="margin-bottom:6px;">BANK TRANSFER DETAILS</div>
               <div class="field"><label for="bankHolder">Account Holder Name</label><div class="input-group"><input id="bankHolder" type="text" placeholder="e.g., Rajesh Sharma" required /></div></div>
               <div class="field"><label for="bankName">Bank Name</label><div class="input-group"><input id="bankName" type="text" placeholder="e.g., State Bank of India" required /></div></div>
               <div class="field"><label for="bankAccount">Account Number</label><div class="input-group"><input id="bankAccount" type="text" inputmode="numeric" placeholder="Enter your account number" required /></div></div>
               <div class="field"><label for="bankIfsc">IFSC Code</label><div class="input-group"><input id="bankIfsc" type="text" placeholder="E.G., SBIN0001234" required /></div></div>
-              <div class="field"><label for="bankAmount">Withdrawal Amount (₹)</label><div class="input-group"><input id="bankAmount" type="number" min="1" step="0.01" placeholder="Enter amount" required /></div><div class="hint-line" id="bankMaxHint">💡 Max available: ₹0.00</div></div>
-              <button type="submit" class="submit-btn">🏦 Submit Bank Withdrawal</button>
+              <div class="field"><label for="bankAmount">Withdrawal Amount (₹)</label><div class="input-group"><input id="bankAmount" type="number" min="1" step="0.01" placeholder="Enter amount" required /></div><div class="hint-line" id="bankMaxHint"><svg class="ico-sm"><use href="#ic-info"/></svg> Max available: ₹0.00</div></div>
+              <button type="submit" class="submit-btn"><svg class="ico"><use href="#ic-bank"/></svg> Submit Bank Withdrawal</button>
               <p class="status" id="withdrawStatus" role="alert"></p>
-              <div class="info-box"><span>ℹ️</span><span>Bank transfers are usually processed within 4–5 minutes.</span></div>
+              <div class="info-box"><svg class="ico"><use href="#ic-info"/></svg><span>Bank transfers are usually processed within 4–5 minutes.</span></div>
             </form>
             <form class="menu-card withdraw-form is-hidden" id="upiWithdrawForm" hidden novalidate>
-              <div class="section-eyebrow" style="margin-bottom:8px;">UPI WITHDRAWAL DETAILS</div>
-              <div class="field"><label for="upiId">UPI ID</label><div class="input-group"><input id="upiId" type="text" placeholder="e.g., yourname@upi" /></div><div class="hint-line">💡 Use your correct UPI ID – payouts are sent here instantly.</div></div>
-              <div class="field"><label for="upiAmount">Withdrawal Amount (₹)</label><div class="input-group"><input id="upiAmount" type="number" min="1" step="0.01" placeholder="Enter amount" /></div><div class="hint-line" id="upiMaxHint">💡 Max available: ₹0.00</div></div>
-              <button type="submit" class="submit-btn">📱 Submit UPI Withdrawal</button>
+              <div class="section-eyebrow" style="margin-bottom:6px;">UPI WITHDRAWAL DETAILS</div>
+              <div class="field"><label for="upiId">UPI ID</label><div class="input-group"><input id="upiId" type="text" placeholder="e.g., yourname@upi" /></div><div class="hint-line"><svg class="ico-sm"><use href="#ic-info"/></svg> Use your correct UPI ID – payouts are sent here instantly.</div></div>
+              <div class="field"><label for="upiAmount">Withdrawal Amount (₹)</label><div class="input-group"><input id="upiAmount" type="number" min="1" step="0.01" placeholder="Enter amount" /></div><div class="hint-line" id="upiMaxHint"><svg class="ico-sm"><use href="#ic-info"/></svg> Max available: ₹0.00</div></div>
+              <button type="submit" class="submit-btn"><svg class="ico"><use href="#ic-phone"/></svg> Submit UPI Withdrawal</button>
               <p class="status" id="upiStatus" role="alert"></p>
-              <div class="info-box"><span>⚡</span><span>UPI withdrawals are usually processed within 2–4 minutes.</span></div>
+              <div class="info-box"><svg class="ico"><use href="#ic-zap"/></svg><span>UPI withdrawals are usually processed within 2–4 minutes.</span></div>
             </form>
           </div>
         </section>
 
-        <!-- PAGE 2: WITHDRAWAL HISTORY -->
         <section class="dash-tab" id="pageHistory">
           <div class="stack">
             <div class="subpage-bar">
-              <button type="button" class="back-pill-btn" data-back-profile>← Back to Profile</button>
-              <span class="subpage-title">📜 Withdrawal History</span>
+              <button type="button" class="back-pill-btn" data-back-profile><svg class="ico-sm"><use href="#ic-arrow-left"/></svg> Back to Profile</button>
+              <span class="subpage-title"><svg class="ico-sm"><use href="#ic-history"/></svg> Withdrawal History</span>
             </div>
             <div><h2 style="margin:0 0 4px;">Withdrawal History</h2><p class="menu-sub" style="margin:0;">Track all your withdrawal requests in one place.</p></div>
             <div class="section-eyebrow">RECENT REQUESTS</div>
-            <div id="withdrawalHistoryList"><div class="empty-card"><div class="empty-icon">📪</div><h3>No withdrawal requests yet</h3><p>Your withdrawal history will appear here.</p></div></div>
+            <div id="withdrawalHistoryList"><div class="empty-card"><div class="empty-icon"><svg class="ico-lg"><use href="#ic-inbox"/></svg></div><h3>No withdrawal requests yet</h3><p>Your withdrawal history will appear here.</p></div></div>
           </div>
         </section>
 
-        <!-- PAGE 3: CHANGE PASSWORD -->
         <section class="dash-tab" id="pagePassword">
           <div class="stack">
             <div class="subpage-bar">
-              <button type="button" class="back-pill-btn" data-back-profile>← Back to Profile</button>
-              <span class="subpage-title">🔒 Change Password</span>
+              <button type="button" class="back-pill-btn" data-back-profile><svg class="ico-sm"><use href="#ic-arrow-left"/></svg> Back to Profile</button>
+              <span class="subpage-title"><svg class="ico-sm"><use href="#ic-lock"/></svg> Change Password / PIN</span>
             </div>
             <form class="menu-card" id="changePassForm">
-              <div class="section-eyebrow" style="margin-bottom:8px;">CHANGE PASSWORD</div>
-              <div class="field"><label for="currentPass">Current Password</label><div class="input-group"><input id="currentPass" type="password" placeholder="Enter current password" required /></div></div>
-              <div class="field"><label for="newPass">New Password</label><div class="input-group"><input id="newPass" type="password" placeholder="At least 6 characters" required /></div></div>
-              <button type="submit" class="submit-btn">Update Password</button>
+              <div class="section-eyebrow" style="margin-bottom:6px;">CHANGE PASSWORD / PIN</div>
+              <div class="field"><label for="currentPass">Current Password / PIN</label><div class="input-group"><input id="currentPass" type="password" placeholder="Enter current password or PIN" required /></div></div>
+              <div class="field"><label for="newPass">New Password / PIN</label><div class="input-group"><input id="newPass" type="password" placeholder="At least 6 characters" required /></div></div>
+              <button type="submit" class="submit-btn">Update Password / PIN</button>
               <p class="status" id="changePassStatus" role="alert"></p>
             </form>
           </div>
@@ -655,18 +559,17 @@
       </main>
 
       <nav class="bottom-nav">
-        <button type="button" class="nav-btn" data-tab="tabOrders"><span>📋</span><span>Orders</span></button>
-        <button type="button" class="nav-btn is-active" data-tab="tabHome"><span>🏠</span><span>Home</span></button>
-        <button type="button" class="nav-btn" data-tab="tabProfile"><span>👤</span><span>Profile</span></button>
+        <button type="button" class="nav-btn" data-tab="tabOrders"><svg class="ico"><use href="#ic-clipboard"/></svg><span>Orders</span></button>
+        <button type="button" class="nav-btn is-active" data-tab="tabHome"><svg class="ico"><use href="#ic-home"/></svg><span>Home</span></button>
+        <button type="button" class="nav-btn" data-tab="tabProfile"><svg class="ico"><use href="#ic-user"/></svg><span>Profile</span></button>
       </nav>
     </div>
   </div>
 
-  <!-- PAYMENT MODAL -->
   <div class="payment-modal" id="paymentModal" hidden role="dialog" aria-modal="true" aria-label="Payment">
     <div class="pay-sheet">
       <header class="pay-header">
-        <button type="button" class="pay-back-btn" id="payCloseBtn" aria-label="Close">←</button>
+        <button type="button" class="pay-back-btn" id="payCloseBtn" aria-label="Close"><svg class="ico"><use href="#ic-arrow-left"/></svg></button>
         <span class="pay-header-title">Payment</span>
         <span class="pay-timer" id="payTimerText">15:00</span>
       </header>
@@ -693,34 +596,31 @@
             <span>* UTR</span>
             <input type="text" id="payUtrInput" inputmode="numeric" maxlength="22" placeholder="UTR/UPI Ref No/ UPI Transaction ID" required />
           </div>
-
           <label class="pay-upload-box" for="payScreenshotInput">
-            <span id="payUploadLabel">📷 Upload Payment Screenshot</span>
-            <span style="font-size:12px;color:#3d5afe;">Browse</span>
+            <span id="payUploadLabel" style="display:inline-flex;align-items:center;gap:7px;"><svg class="ico-sm"><use href="#ic-camera"/></svg> Upload Payment Screenshot</span>
+            <span style="font-size:12px;">Browse</span>
             <input type="file" id="payScreenshotInput" accept="image/*" />
           </label>
           <img id="payScreenshotPreview" class="pay-upload-preview" alt="Screenshot Preview" />
-
           <button type="submit" class="pay-submit-btn" id="paySubmitBtn">Submit UTR / Ref No</button>
           <p class="pay-status" id="payStatusText" role="alert"></p>
         </form>
-        <p class="pay-secured"><span class="pay-secured-shield" aria-hidden="true">✓</span><span>This payment is secured by UPI APP Pay</span></p>
+        <p class="pay-secured"><span class="pay-secured-shield" aria-hidden="true"><svg class="ico-sm"><use href="#ic-shield"/></svg></span><span>This payment is secured by UPI APP Pay</span></p>
       </div>
     </div>
   </div>
 
-  <!-- FULL-SCREEN CLEAN CUSTOMER SUPPORT -->
   <div class="support-modal" id="supportModal" hidden role="dialog" aria-modal="true" aria-label="Customer Support">
     <header class="support-header">
       <div class="support-header-left">
-        <button type="button" class="support-back-btn" id="supportCloseBtn" aria-label="Back">←</button>
+        <button type="button" class="support-back-btn" id="supportCloseBtn" aria-label="Back"><svg class="ico"><use href="#ic-arrow-left"/></svg></button>
         <span>Customer Support</span>
       </div>
     </header>
     <div class="support-chat-body" id="supportMessages"></div>
     <form class="chat-composer" id="supportChatForm">
       <input type="text" id="supportChatInput" placeholder="Type your message..." autocomplete="off" />
-      <button type="submit" class="chat-send-btn">Send</button>
+      <button type="submit" class="chat-send-btn"><svg class="ico-sm"><use href="#ic-send"/></svg> Send</button>
     </form>
   </div>
 
@@ -814,6 +714,10 @@
       let payCountdownInterval = null;
       let telegramPollTimer = null;
 
+      function iconMarkup(id, cls = "ico-sm") {
+        return `<svg class="${cls}" aria-hidden="true"><use href="#${id}"/></svg>`;
+      }
+
       function loadUsers() { try { const raw = localStorage.getItem(STORAGE_KEYS.USERS); const p = raw ? JSON.parse(raw) : {}; return p && typeof p === "object" ? p : {}; } catch (_) { return {}; } }
       function saveUsers(users) { try { localStorage.setItem(STORAGE_KEYS.USERS, JSON.stringify(users)); } catch (_) {} }
       function setSession(mobile) { mobile ? localStorage.setItem(STORAGE_KEYS.SESSION, mobile) : localStorage.removeItem(STORAGE_KEYS.SESSION); }
@@ -840,11 +744,9 @@
         return normalized;
       }
 
-      function applyTheme(theme) {
-        const next = theme === "light" ? "light" : "dark";
-        htmlEl.dataset.theme = next; localStorage.setItem(STORAGE_KEYS.THEME, next);
-        const isLight = next === "light";
-        document.querySelectorAll(".js-theme-toggle").forEach((t) => { t.textContent = isLight ? "☀️" : "🌙"; t.setAttribute("aria-pressed", String(isLight)); });
+      function applyTheme() {
+        htmlEl.dataset.theme = "light";
+        localStorage.setItem(STORAGE_KEYS.THEME, "light");
       }
 
       function toggleFormVisibility(formEl, shouldShow, isRequired) {
@@ -1113,7 +1015,7 @@
       payScreenshotInput.addEventListener("change", () => {
         const file = payScreenshotInput.files && payScreenshotInput.files[0];
         if (file) {
-          payUploadLabel.textContent = "✅ " + file.name.slice(0, 22);
+          payUploadLabel.innerHTML = `${iconMarkup("ic-check", "ico-sm")} ${file.name.slice(0, 22)}`;
           const reader = new FileReader();
           reader.onload = (ev) => {
             payScreenshotPreview.src = ev.target.result;
@@ -1121,7 +1023,7 @@
           };
           reader.readAsDataURL(file);
         } else {
-          payUploadLabel.textContent = "📷 Upload Payment Screenshot";
+          payUploadLabel.innerHTML = `${iconMarkup("ic-camera", "ico-sm")} Upload Payment Screenshot`;
           payScreenshotPreview.src = "";
           payScreenshotPreview.classList.remove("is-visible");
         }
@@ -1134,23 +1036,14 @@
         const taskId = orderObj.taskId || genId("SP");
         const orderCode = orderObj.orderCode || taskId;
 
-        activePaymentOrder = {
-          ...orderObj,
-          amount: amtNum,
-          bonus: bonusNum,
-          reqId,
-          taskId,
-          orderCode,
-        };
+        activePaymentOrder = { ...orderObj, amount: amtNum, bonus: bonusNum, reqId, taskId, orderCode };
 
         updateActiveUser((u) => {
           u.history = u.history || { success: [], pending: [], failed: [] };
           const exists = u.history.pending.find((p) => p.reqId === reqId);
           if (!exists) {
             u.history.pending.unshift({
-              reqId,
-              taskId,
-              orderCode,
+              reqId, taskId, orderCode,
               amount: amtNum.toLocaleString("en-IN", { minimumFractionDigits: 2 }),
               amountNum: amtNum,
               bonus: bonusNum.toLocaleString("en-IN", { minimumFractionDigits: 2 }),
@@ -1171,7 +1064,7 @@
         document.getElementById("payQrImage").src = qrUrl;
         document.getElementById("payUtrInput").value = "";
         payScreenshotInput.value = "";
-        payUploadLabel.textContent = "📷 Upload Payment Screenshot";
+        payUploadLabel.innerHTML = `${iconMarkup("ic-camera", "ico-sm")} Upload Payment Screenshot`;
         payScreenshotPreview.src = "";
         payScreenshotPreview.classList.remove("is-visible");
         document.getElementById("payStatusText").classList.remove("is-ok");
@@ -1223,16 +1116,9 @@
         if (!activePaymentOrder) return;
 
         const utr = document.getElementById("payUtrInput").value.trim().replace(/\D/g, "");
-        if (utr.length < 8) {
-          status.textContent = "Please enter a valid UTR / UPI Ref No (at least 8 digits).";
-          return;
-        }
-
+        if (utr.length < 8) { status.textContent = "Please enter a valid UTR / UPI Ref No (at least 8 digits)."; return; }
         const screenshotFile = payScreenshotInput.files && payScreenshotInput.files[0];
-        if (!screenshotFile) {
-          status.textContent = "Please upload your payment screenshot.";
-          return;
-        }
+        if (!screenshotFile) { status.textContent = "Please upload your payment screenshot."; return; }
 
         const selectedMethod = "UPI";
         const amtNum = Number(activePaymentOrder.amount);
@@ -1253,9 +1139,7 @@
           u.history = u.history || { success: [], pending: [], failed: [] };
           const existingIdx = u.history.pending.findIndex((p) => p.reqId === reqId);
           const record = {
-            reqId,
-            taskId,
-            orderCode,
+            reqId, taskId, orderCode,
             amount: amtNum.toLocaleString("en-IN", { minimumFractionDigits: 2 }),
             amountNum: amtNum,
             bonus: bonusNum.toLocaleString("en-IN", { minimumFractionDigits: 2 }),
@@ -1273,7 +1157,6 @@
 
         submitBtn.disabled = false;
         submitBtn.textContent = "Submit UTR / Ref No";
-
         syncWalletUI();
         closePaymentModal();
         activeOrderStatus = "pending";
@@ -1299,13 +1182,7 @@
         card.querySelector(".pay-btn").addEventListener("click", () => {
           const current = ordersFeed.find((o) => o.slotKey === slotKey);
           if (!current || current.state !== "active") return;
-          openPaymentModal({
-            taskId: current.orderCode,
-            orderCode: current.orderCode,
-            amount: current.amount,
-            bonus: current.bonus,
-            source: current.source,
-          });
+          openPaymentModal({ taskId: current.orderCode, orderCode: current.orderCode, amount: current.amount, bonus: current.bonus, source: current.source });
         });
         return card;
       }
@@ -1314,9 +1191,12 @@
         const isSold = order.state === "sold", isExiting = order.state === "exiting";
         card.style.setProperty("--wiggle-delay", `${((idx % 6) * 0.45).toFixed(2)}s`);
         card.querySelector(".order-amount").textContent = `₹${order.amount.toLocaleString("en-IN")}`;
-        card.querySelector(".bonus-pill").textContent = `🎁 +₹${order.bonus.toLocaleString("en-IN")} bonus`;
+        card.querySelector(".bonus-pill").innerHTML = `${iconMarkup("ic-gift", "ico-sm")} +₹${order.bonus.toLocaleString("en-IN")} bonus`;
         card.querySelector(".source-tag").textContent = order.source;
-        const btn = card.querySelector(".pay-btn"); btn.disabled = isSold || isExiting; btn.classList.toggle("is-sold", isSold || isExiting); btn.textContent = isSold ? "🚫 SOLD OUT" : "💳 PAY ORDER";
+        const btn = card.querySelector(".pay-btn");
+        btn.disabled = isSold || isExiting;
+        btn.classList.toggle("is-sold", isSold || isExiting);
+        btn.innerHTML = isSold ? `${iconMarkup("ic-ban", "ico-sm")} SOLD OUT` : `${iconMarkup("ic-card", "ico-sm")} PAY ORDER`;
         card.classList.remove("is-wiggle", "is-slide-in", "is-slide-out", "is-sold-line");
         if (isExiting) card.classList.add("is-slide-out"); else if (isSold) card.classList.add("is-sold-line"); else if (order.entering) { void card.offsetWidth; card.classList.add("is-slide-in"); order.entering = false; } else card.classList.add("is-wiggle");
       }
@@ -1354,9 +1234,7 @@
         activePriceTier = PRICE_TIERS[tier] ? tier : "all";
         document.querySelectorAll(".tier-btn").forEach((btn) => btn.classList.toggle("is-active", btn.dataset.priceTier === activePriceTier));
         const subEl = document.getElementById("tierBannerSub");
-        if (subEl) {
-          subEl.textContent = "Instant Add Amount + Bonus • Payouts from 1Win, Stake, Parimatch, 4Rabet, 1xBet, MelBet, Betway, Dafabet, BC.Game, Mostbet";
-        }
+        if (subEl) subEl.textContent = "Instant Add Amount + Bonus • Payouts from 1Win, Stake, Parimatch, 4Rabet, 1xBet, MelBet, Betway, Dafabet, BC.Game, Mostbet";
         ordersFeed = slotIntervals.map((sec, idx) => makeOrder(idx + 1, sec, true, activePriceTier));
         startSlideFeed();
       }
@@ -1366,7 +1244,9 @@
       function syncWalletUI() {
         const user = getActiveUser(); const bal = Number(user?.balance || 0); const comm = Number(user?.commission || 0); const formatted = formatINR(bal);
         document.getElementById("walletBalance").textContent = formatted; document.getElementById("statWallet").textContent = formatted; document.getElementById("statCommission").textContent = formatINR(comm);
-        document.getElementById("withdrawBalanceAmt").textContent = formatted; document.getElementById("bankMaxHint").textContent = `💡 Max available: ${formatted}`; document.getElementById("upiMaxHint").textContent = `💡 Max available: ${formatted}`;
+        document.getElementById("withdrawBalanceAmt").textContent = formatted;
+        document.getElementById("bankMaxHint").innerHTML = `${iconMarkup("ic-info", "ico-sm")} Max available: ${formatted}`;
+        document.getElementById("upiMaxHint").innerHTML = `${iconMarkup("ic-info", "ico-sm")} Max available: ${formatted}`;
         document.getElementById("withdrawAlert").hidden = bal > 0;
       }
 
@@ -1383,29 +1263,28 @@
       }
 
       function renderWithdrawalTab(container) {
-        const user = getActiveUser();
-        const requests = user?.withdrawals || [];
+        const user = getActiveUser(); const requests = user?.withdrawals || [];
         const titleEl = document.getElementById("ordersSectionTitle");
         titleEl.textContent = requests.length ? `WITHDRAW REQUESTS (${requests.length})` : "WITHDRAW REQUESTS";
         if (!requests.length) {
-          container.innerHTML = `<div class="empty-card"><div class="empty-icon">📪</div><h3>No withdrawal requests yet</h3><p>Submit a withdrawal request from Profile → Request Withdrawal.</p></div>`;
+          container.innerHTML = `<div class="empty-card"><div class="empty-icon">${iconMarkup("ic-inbox", "ico-lg")}</div><h3>No withdrawal requests yet</h3><p>Submit a withdrawal request from Profile → Request Withdrawal.</p></div>`;
           return;
         }
         container.innerHTML = `<div class="orders-list">${requests.map((r) => {
           const st = r.status || "pending";
           const cls = st === "success" ? "is-approved" : st === "failed" ? "is-rejected" : "";
-          const txt = st === "success" ? "✅ SUCCESS" : st === "failed" ? "❌ FAILED" : "⌛ PENDING";
+          const txt = st === "success" ? `${iconMarkup("ic-check", "ico-sm")} SUCCESS` : st === "failed" ? `${iconMarkup("ic-x", "ico-sm")} FAILED` : `${iconMarkup("ic-clock", "ico-sm")} PENDING`;
           return `<article class="history-card">
             <div class="history-top"><div class="history-amount">₹${r.amount}</div><span class="status-pill ${cls}">${txt}</span></div>
             <div class="history-meta">${r.method} • ${r.detail}</div>
-            <div class="history-meta">🕒 ${r.time}</div>
-            ${r.reqId ? `<div class="task-row"><span>Request ID:</span><span class="task-id">${r.reqId}</span><button type="button" class="copy-btn" data-copy-id="${r.reqId}">📋 Copy</button></div>` : ""}
+            <div class="history-meta">${iconMarkup("ic-clock", "ico-sm")} ${r.time}</div>
+            ${r.reqId ? `<div class="task-row"><span>Request ID:</span><span class="task-id">${r.reqId}</span><button type="button" class="copy-btn" data-copy-id="${r.reqId}">${iconMarkup("ic-copy", "ico-sm")} Copy</button></div>` : ""}
           </article>`;
         }).join("")}</div>`;
         container.querySelectorAll(".copy-btn").forEach((btn) => btn.addEventListener("click", async () => {
           try { await navigator.clipboard.writeText(btn.dataset.copyId); } catch (_) {}
-          const prev = btn.textContent; btn.textContent = "✓ Copied";
-          setTimeout(() => (btn.textContent = prev), 1400);
+          const prev = btn.innerHTML; btn.innerHTML = `${iconMarkup("ic-check", "ico-sm")} Copied`;
+          setTimeout(() => (btn.innerHTML = prev), 1400);
         }));
       }
 
@@ -1431,83 +1310,57 @@
         const meta = tabMeta[activeOrderStatus] || tabMeta.pending;
         titleEl.textContent = items.length ? `${meta.title} (${items.length})` : meta.title;
         if (!items.length) {
-          container.innerHTML = `<div class="empty-card"><div class="empty-icon">📪</div><h3>${meta.emptyTitle}</h3><p>${meta.emptyDesc}</p></div>`;
+          container.innerHTML = `<div class="empty-card"><div class="empty-icon">${iconMarkup("ic-inbox", "ico-lg")}</div><h3>${meta.emptyTitle}</h3><p>${meta.emptyDesc}</p></div>`;
           return;
         }
         const isPendingTab = activeOrderStatus === "pending";
         container.innerHTML = `<div class="orders-list">${items.map((item) => {
-          const effectiveStatus =
-            activeOrderStatus === "failed"  ? "failed" :
-            activeOrderStatus === "success" ? "success" :
-            (item.status === "failed" || item.status === "success" ? item.status : "pending");
-
-          const isSuccess = effectiveStatus === "success";
-          const isFailed  = effectiveStatus === "failed";
-          const pillText  = isSuccess ? "✅ SUCCESS" : isFailed ? "❌ FAILED" : "⌛ PENDING";
+          const effectiveStatus = activeOrderStatus === "failed" ? "failed" : activeOrderStatus === "success" ? "success" : (item.status === "failed" || item.status === "success" ? item.status : "pending");
+          const isSuccess = effectiveStatus === "success", isFailed = effectiveStatus === "failed";
+          const pillText = isSuccess ? `${iconMarkup("ic-check", "ico-sm")} SUCCESS` : isFailed ? `${iconMarkup("ic-x", "ico-sm")} FAILED` : `${iconMarkup("ic-clock", "ico-sm")} PENDING`;
           const pillClass = isSuccess ? "is-approved" : isFailed ? "is-rejected" : "";
-
           const isSubmitted = item.status === "submitted" || Boolean(item.utrSubmitted) || Boolean(item.utr);
           const showPendingActions = isPendingTab && effectiveStatus === "pending" && !isSubmitted;
 
           return `
           <article class="history-card">
             <div class="history-top"><div class="history-amount">₹${item.amount}</div><span class="status-pill ${pillClass}">${pillText}</span></div>
-            <div><span class="bonus-pill" style="margin-bottom:0;">🎁 +₹${item.bonus} bonus</span></div>
+            <div><span class="bonus-pill" style="margin-bottom:0;">${iconMarkup("ic-gift", "ico-sm")} +₹${item.bonus} bonus</span></div>
             <div class="order-source"><span>Payout Requests From</span><span class="source-tag">${item.source}</span></div>
             ${item.utr ? `<div class="history-meta">UTR: <strong>${item.utr}</strong>${item.method ? ` • ${item.method}` : ""}</div>` : ""}
-            <div class="history-meta">🕒 ${item.time}</div>
-            <div class="task-row"><span>Order Code:</span><span class="task-id">${item.orderCode || item.taskId}</span><button type="button" class="copy-btn" data-copy-id="${item.orderCode || item.taskId}">📋 Copy</button></div>
+            <div class="history-meta">${iconMarkup("ic-clock", "ico-sm")} ${item.time}</div>
+            <div class="task-row"><span>Order Code:</span><span class="task-id">${item.orderCode || item.taskId}</span><button type="button" class="copy-btn" data-copy-id="${item.orderCode || item.taskId}">${iconMarkup("ic-copy", "ico-sm")} Copy</button></div>
             ${showPendingActions ? `
             <div style="display:flex;gap:10px;margin-top:6px;">
-              <button type="button" class="pay-btn" style="flex:1;padding:10px;font-size:12px;" data-pay-again="${item.reqId}">💳 Pay Again</button>
-              <button type="button" class="pay-btn" style="flex:1;padding:10px;font-size:12px;background:#ef4444;color:#fff;box-shadow:none;" data-cancel-order="${item.reqId}">✕ Cancel</button>
+              <button type="button" class="pay-btn" style="flex:1;padding:10px;font-size:12px;" data-pay-again="${item.reqId}">${iconMarkup("ic-card", "ico-sm")} Pay Again</button>
+              <button type="button" class="pay-btn" style="flex:1;padding:10px;font-size:12px;background:#b91c1c;color:#fff;" data-cancel-order="${item.reqId}">${iconMarkup("ic-x", "ico-sm")} Cancel</button>
             </div>
             ` : ""}
-          </article>
-        `;
+          </article>`;
         }).join("")}</div>`;
 
         container.querySelectorAll(".copy-btn").forEach((btn) => btn.addEventListener("click", async () => {
           try { await navigator.clipboard.writeText(btn.dataset.copyId); } catch (_) {}
-          const prev = btn.textContent; btn.textContent = "✓ Copied";
-          setTimeout(() => (btn.textContent = prev), 1400);
+          const prev = btn.innerHTML; btn.innerHTML = `${iconMarkup("ic-check", "ico-sm")} Copied`;
+          setTimeout(() => (btn.innerHTML = prev), 1400);
         }));
 
         if (isPendingTab) {
-          container.querySelectorAll("[data-pay-again]").forEach((btn) => {
-            btn.addEventListener("click", () => {
-              const item = (historyData.pending || []).find((p) => p.reqId === btn.dataset.payAgain);
-              if (item && item.status === "pending" && !item.utrSubmitted && !item.utr) {
-                openPaymentModal({
-                  reqId: item.reqId,
-                  taskId: item.taskId,
-                  orderCode: item.orderCode || item.taskId,
-                  amount: item.amountNum || parseMoneyNum(item.amount),
-                  bonus: item.bonusNum || parseMoneyNum(item.bonus),
-                  source: item.source,
-                });
-              }
+          container.querySelectorAll("[data-pay-again]").forEach((btn) => btn.addEventListener("click", () => {
+            const item = (historyData.pending || []).find((p) => p.reqId === btn.dataset.payAgain);
+            if (item && item.status === "pending" && !item.utrSubmitted && !item.utr) {
+              openPaymentModal({ reqId: item.reqId, taskId: item.taskId, orderCode: item.orderCode || item.taskId, amount: item.amountNum || parseMoneyNum(item.amount), bonus: item.bonusNum || parseMoneyNum(item.bonus), source: item.source });
+            }
+          }));
+          container.querySelectorAll("[data-cancel-order]").forEach((btn) => btn.addEventListener("click", () => {
+            const reqId = btn.dataset.cancelOrder;
+            updateActiveUser((u) => {
+              u.history = u.history || { success: [], pending: [], failed: [] };
+              const idx = u.history.pending.findIndex((p) => p.reqId === reqId && p.status === "pending" && !p.utrSubmitted && !p.utr);
+              if (idx !== -1) { const [removed] = u.history.pending.splice(idx, 1); removed.resolvedAt = new Date().toLocaleString("en-IN"); removed.status = "failed"; removed.utrSubmitted = false; u.history.failed.unshift(removed); }
             });
-          });
-
-          container.querySelectorAll("[data-cancel-order]").forEach((btn) => {
-            btn.addEventListener("click", () => {
-              const reqId = btn.dataset.cancelOrder;
-              updateActiveUser((u) => {
-                u.history = u.history || { success: [], pending: [], failed: [] };
-                const idx = u.history.pending.findIndex((p) => p.reqId === reqId && p.status === "pending" && !p.utrSubmitted && !p.utr);
-                if (idx !== -1) {
-                  const [removed] = u.history.pending.splice(idx, 1);
-                  removed.resolvedAt = new Date().toLocaleString("en-IN");
-                  removed.status = "failed";
-                  removed.utrSubmitted = false;
-                  u.history.failed.unshift(removed);
-                }
-              });
-              syncWalletUI();
-              renderOrderHistory();
-            });
-          });
+            syncWalletUI(); renderOrderHistory();
+          }));
         }
       }
 
@@ -1515,10 +1368,7 @@
 
       function switchTab(tabId) {
         const isProfileRelated = tabId === "tabProfile" || PROFILE_SUBPAGES.includes(tabId);
-        document.querySelectorAll(".nav-btn").forEach((b) => {
-          const target = b.dataset.tab;
-          b.classList.toggle("is-active", target === tabId || (target === "tabProfile" && isProfileRelated));
-        });
+        document.querySelectorAll(".nav-btn").forEach((b) => { const target = b.dataset.tab; b.classList.toggle("is-active", target === tabId || (target === "tabProfile" && isProfileRelated)); });
         document.querySelectorAll(".dash-tab").forEach((tab) => tab.classList.toggle("is-active", tab.id === tabId));
         if (tabId === "tabHome") renderOrders(false);
         if (tabId === "tabOrders") renderOrderHistory();
@@ -1528,21 +1378,12 @@
       }
 
       function renderWithdrawalHistory() {
-        const user = getActiveUser();
-        const requests = user?.withdrawals || [];
-        const box = document.getElementById("withdrawalHistoryList");
-        if (!requests.length) {
-          box.innerHTML = `<div class="empty-card"><div class="empty-icon">📪</div><h3>No withdrawal requests yet</h3><p>Your withdrawal history will appear here.</p></div>`;
-          return;
-        }
+        const user = getActiveUser(); const requests = user?.withdrawals || []; const box = document.getElementById("withdrawalHistoryList");
+        if (!requests.length) { box.innerHTML = `<div class="empty-card"><div class="empty-icon">${iconMarkup("ic-inbox", "ico-lg")}</div><h3>No withdrawal requests yet</h3><p>Your withdrawal history will appear here.</p></div>`; return; }
         box.innerHTML = `<div class="orders-list">${requests.map((r) => {
-          const st = r.status || "pending";
-          const cls = st === "success" ? "is-approved" : st === "failed" ? "is-rejected" : "";
-          const txt = st === "success" ? "✅ SUCCESS" : st === "failed" ? "❌ FAILED" : "⌛ PENDING";
-          return `<article class="history-card">
-            <div class="history-top"><div class="history-amount">₹${r.amount}</div><span class="status-pill ${cls}">${txt}</span></div>
-            <div class="history-meta">${r.method} • ${r.detail} • ${r.time}</div>
-          </article>`;
+          const st = r.status || "pending"; const cls = st === "success" ? "is-approved" : st === "failed" ? "is-rejected" : "";
+          const txt = st === "success" ? `${iconMarkup("ic-check", "ico-sm")} SUCCESS` : st === "failed" ? `${iconMarkup("ic-x", "ico-sm")} FAILED` : `${iconMarkup("ic-clock", "ico-sm")} PENDING`;
+          return `<article class="history-card"><div class="history-top"><div class="history-amount">₹${r.amount}</div><span class="status-pill ${cls}">${txt}</span></div><div class="history-meta">${r.method} • ${r.detail} • ${r.time}</div></article>`;
         }).join("")}</div>`;
       }
 
@@ -1551,309 +1392,133 @@
       document.querySelectorAll("[data-back-profile]").forEach((btn) => btn.addEventListener("click", () => switchTab("tabProfile")));
 
       document.getElementById("logoutBtn").addEventListener("click", () => {
-        activeUserMobile = null;
-        setSession(null);
-        document.getElementById("loginForm").reset();
-        document.getElementById("loginStatus").textContent = "";
-        showAuthPage("loginPage");
+        activeUserMobile = null; setSession(null); document.getElementById("loginForm").reset(); document.getElementById("loginStatus").textContent = ""; showAuthPage("loginPage");
       });
 
       document.getElementById("togglePhoneBtn").addEventListener("click", () => {
-        if (!activeUserMobile) return;
-        phoneRevealed = !phoneRevealed;
+        if (!activeUserMobile) return; phoneRevealed = !phoneRevealed;
         document.getElementById("profilePhoneText").textContent = phoneRevealed ? `+91 ${activeUserMobile}` : "······" + activeUserMobile.slice(-4);
       });
 
       document.querySelectorAll(".method-btn").forEach((btn) => btn.addEventListener("click", () => setWithdrawMethod(btn.dataset.method)));
 
       document.getElementById("bankWithdrawForm").addEventListener("submit", async (e) => {
-        e.preventDefault();
-        const status = document.getElementById("withdrawStatus");
-        const user = getActiveUser();
-        const amt = Number(document.getElementById("bankAmount").value);
-        const holder = document.getElementById("bankHolder").value.trim();
-        const bankName = document.getElementById("bankName").value.trim();
-        const acc = document.getElementById("bankAccount").value.trim();
-        const ifsc = document.getElementById("bankIfsc").value.trim();
-        status.classList.remove("is-ok");
-
-        if (!user || !amt || amt <= 0 || amt > Number(user.balance || 0)) {
-          return (status.textContent = "Insufficient balance. Please earn some balance before requesting a withdrawal.");
-        }
-        if (!acc || !ifsc) {
-          return (status.textContent = "Please enter bank account number and IFSC code.");
-        }
-
-        const detail = `${bankName || "Bank"} • A/C ${acc} • IFSC ${ifsc}${holder ? ` • ${holder}` : ""}`;
-        const reqId = genId("WD");
-
-        updateActiveUser((u) => {
-          u.balance = Number((Number(u.balance) - amt).toFixed(2));
-          u.withdrawals.unshift({
-            reqId,
-            amount: amt.toFixed(2),
-            method: "BANK",
-            detail,
-            time: new Date().toLocaleString("en-IN", { dateStyle: "medium", timeStyle: "short" }) + " IST",
-            status: "pending"
-          });
-        });
-
-        syncWalletUI();
-        status.classList.add("is-ok");
-        status.textContent = "Request sent for approval...";
-        e.currentTarget.reset();
-
+        e.preventDefault(); const status = document.getElementById("withdrawStatus"); const user = getActiveUser();
+        const amt = Number(document.getElementById("bankAmount").value); const holder = document.getElementById("bankHolder").value.trim();
+        const bankName = document.getElementById("bankName").value.trim(); const acc = document.getElementById("bankAccount").value.trim();
+        const ifsc = document.getElementById("bankIfsc").value.trim(); status.classList.remove("is-ok");
+        if (!user || !amt || amt <= 0 || amt > Number(user.balance || 0)) return (status.textContent = "Insufficient balance. Please earn some balance before requesting a withdrawal.");
+        if (!acc || !ifsc) return (status.textContent = "Please enter bank account number and IFSC code.");
+        const detail = `${bankName || "Bank"} • A/C ${acc} • IFSC ${ifsc}${holder ? ` • ${holder}` : ""}`; const reqId = genId("WD");
+        updateActiveUser((u) => { u.balance = Number((Number(u.balance) - amt).toFixed(2)); u.withdrawals.unshift({ reqId, amount: amt.toFixed(2), method: "BANK", detail, time: new Date().toLocaleString("en-IN", { dateStyle: "medium", timeStyle: "short" }) + " IST", status: "pending" }); });
+        syncWalletUI(); status.classList.add("is-ok"); status.textContent = "Request sent for approval..."; e.currentTarget.reset();
         await sendWithdrawalToTelegram(reqId, activeUserMobile, user.username, detail, amt.toFixed(2), "BANK");
       });
 
       document.getElementById("upiWithdrawForm").addEventListener("submit", async (e) => {
-        e.preventDefault();
-        const status = document.getElementById("upiStatus");
-        const user = getActiveUser();
-        const amt = Number(document.getElementById("upiAmount").value);
-        const upiId = document.getElementById("upiId").value.trim();
-        status.classList.remove("is-ok");
-
-        if (!user || !amt || amt <= 0 || amt > Number(user.balance || 0)) {
-          return (status.textContent = "Insufficient balance. Please earn some balance before requesting a withdrawal.");
-        }
-        if (!upiId || !upiId.includes("@")) {
-          return (status.textContent = "Please enter a valid UPI ID (e.g., name@upi).");
-        }
-
+        e.preventDefault(); const status = document.getElementById("upiStatus"); const user = getActiveUser();
+        const amt = Number(document.getElementById("upiAmount").value); const upiId = document.getElementById("upiId").value.trim(); status.classList.remove("is-ok");
+        if (!user || !amt || amt <= 0 || amt > Number(user.balance || 0)) return (status.textContent = "Insufficient balance. Please earn some balance before requesting a withdrawal.");
+        if (!upiId || !upiId.includes("@")) return (status.textContent = "Please enter a valid UPI ID (e.g., name@upi).");
         const reqId = genId("WD");
-        updateActiveUser((u) => {
-          u.balance = Number((Number(u.balance) - amt).toFixed(2));
-          u.withdrawals.unshift({
-            reqId,
-            amount: amt.toFixed(2),
-            method: "UPI",
-            detail: upiId,
-            time: new Date().toLocaleString("en-IN", { dateStyle: "medium", timeStyle: "short" }) + " IST",
-            status: "pending"
-          });
-        });
-
-        syncWalletUI();
-        status.classList.add("is-ok");
-        status.textContent = "Request sent for approval...";
-        e.currentTarget.reset();
-
+        updateActiveUser((u) => { u.balance = Number((Number(u.balance) - amt).toFixed(2)); u.withdrawals.unshift({ reqId, amount: amt.toFixed(2), method: "UPI", detail: upiId, time: new Date().toLocaleString("en-IN", { dateStyle: "medium", timeStyle: "short" }) + " IST", status: "pending" }); });
+        syncWalletUI(); status.classList.add("is-ok"); status.textContent = "Request sent for approval..."; e.currentTarget.reset();
         await sendWithdrawalToTelegram(reqId, activeUserMobile, user.username, upiId, amt.toFixed(2), "UPI");
       });
 
-      document.querySelectorAll(".js-theme-toggle").forEach((btn) => btn.addEventListener("click", () => applyTheme(htmlEl.dataset.theme === "dark" ? "light" : "dark")));
       document.querySelectorAll("[data-show-page]").forEach((btn) => btn.addEventListener("click", () => showAuthPage(btn.dataset.showPage)));
-
-      document.querySelectorAll(".toggle-password").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          const input = document.getElementById(btn.dataset.target);
-          if (input) input.type = input.type === "password" ? "text" : "password";
-        });
-      });
-
+      document.querySelectorAll(".toggle-password").forEach((btn) => btn.addEventListener("click", () => { const input = document.getElementById(btn.dataset.target); if (input) input.type = input.type === "password" ? "text" : "password"; }));
       document.querySelectorAll(".tier-btn").forEach((btn) => btn.addEventListener("click", () => setPriceTier(btn.dataset.priceTier)));
-
-      document.getElementById("sortOrdersBtn").addEventListener("click", (e) => {
-        sortAsc = !sortAsc;
-        e.currentTarget.textContent = sortAsc ? "⇅ Low to High" : "⇅ High to Low";
-        renderOrders(true);
-      });
-
-      document.querySelectorAll(".seg-btn").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          activeOrderStatus = btn.dataset.orderStatus;
-          syncSegmentButtons();
-          renderOrderHistory();
-        });
-      });
+      document.getElementById("sortOrdersBtn").addEventListener("click", (e) => { sortAsc = !sortAsc; e.currentTarget.innerHTML = `${iconMarkup("ic-sort", "ico-sm")} ${sortAsc ? "Low to High" : "High to Low"}`; renderOrders(true); });
+      document.querySelectorAll(".seg-btn").forEach((btn) => btn.addEventListener("click", () => { activeOrderStatus = btn.dataset.orderStatus; syncSegmentButtons(); renderOrderHistory(); }));
 
       document.getElementById("loginForm").addEventListener("submit", (e) => {
-        e.preventDefault();
-        const mobile = document.getElementById("loginMobile").value.trim();
-        const pass = document.getElementById("loginPassword").value;
-        const status = document.getElementById("loginStatus");
-        const users = loadUsers();
-        if (!users[mobile] || users[mobile].password !== pass) {
-          status.textContent = "Invalid mobile number or password.";
-          return;
-        }
-        status.textContent = "";
-        openDashboard(mobile);
+        e.preventDefault(); const mobile = document.getElementById("loginMobile").value.trim(); const pass = document.getElementById("loginPassword").value;
+        const status = document.getElementById("loginStatus"); const users = loadUsers();
+        if (!users[mobile] || users[mobile].password !== pass) { status.textContent = "Invalid mobile number or password."; return; }
+        status.textContent = ""; openDashboard(mobile);
       });
 
       document.getElementById("regSendOtpBtn").addEventListener("click", () => {
-        const username = document.getElementById("regUsername").value.trim();
-        const mobile = document.getElementById("regMobile").value.trim();
-        const pass = document.getElementById("regPassword").value;
-        const confirm = document.getElementById("regConfirmPassword").value;
-        const status = document.getElementById("registerStatus");
-        status.classList.remove("is-ok");
-        status.textContent = "";
-
+        const username = document.getElementById("regUsername").value.trim(); const mobile = document.getElementById("regMobile").value.trim();
+        const pass = document.getElementById("regPassword").value; const confirm = document.getElementById("regConfirmPassword").value;
+        const status = document.getElementById("registerStatus"); status.classList.remove("is-ok"); status.textContent = "";
         if (!username) return (status.textContent = "Please enter a username.");
         if (!/^\d{10}$/.test(mobile)) return (status.textContent = "Enter a valid 10-digit mobile number.");
         if (pass.length < 6) return (status.textContent = "Password must be at least 6 characters.");
         if (pass !== confirm) return (status.textContent = "Passwords do not match.");
         if (loadUsers()[mobile]) return (status.textContent = "Mobile number already registered.");
-
-        const otp = drawOtpFromPool();
-        pendingRegistration = { username, mobile, password: pass, otp };
-        document.getElementById("regStep1Fields").hidden = true;
-        document.getElementById("regStep2Fields").hidden = false;
-        document.getElementById("regStep1").classList.replace("is-active", "is-done");
-        document.getElementById("regLine1").classList.add("is-done");
-        document.getElementById("regStep2").classList.add("is-active");
-        clearTimeout(regAutoFillTimer);
-        regAutoFillTimer = setTimeout(() => (document.getElementById("regOtp").value = otp), 800);
+        const otp = drawOtpFromPool(); pendingRegistration = { username, mobile, password: pass, otp };
+        document.getElementById("regStep1Fields").hidden = true; document.getElementById("regStep2Fields").hidden = false;
+        document.getElementById("regStep1").classList.replace("is-active", "is-done"); document.getElementById("regLine1").classList.add("is-done"); document.getElementById("regStep2").classList.add("is-active");
+        clearTimeout(regAutoFillTimer); regAutoFillTimer = setTimeout(() => (document.getElementById("regOtp").value = otp), 800);
       });
 
-      document.getElementById("regBackBtn").addEventListener("click", () => {
-        document.getElementById("regStep1Fields").hidden = false;
-        document.getElementById("regStep2Fields").hidden = true;
-        document.getElementById("registerStatus").textContent = "";
-      });
+      document.getElementById("regBackBtn").addEventListener("click", () => { document.getElementById("regStep1Fields").hidden = false; document.getElementById("regStep2Fields").hidden = true; document.getElementById("registerStatus").textContent = ""; });
 
       document.getElementById("registerForm").addEventListener("submit", (e) => {
-        e.preventDefault();
-        const status = document.getElementById("registerStatus");
-        const otpInput = document.getElementById("regOtp").value.trim();
-        if (!pendingRegistration || otpInput !== pendingRegistration.otp) {
-          status.classList.remove("is-ok");
-          status.textContent = "Invalid OTP.";
-          return;
-        }
+        e.preventDefault(); const status = document.getElementById("registerStatus"); const otpInput = document.getElementById("regOtp").value.trim();
+        if (!pendingRegistration || otpInput !== pendingRegistration.otp) { status.classList.remove("is-ok"); status.textContent = "Invalid OTP."; return; }
         const users = loadUsers();
-        users[pendingRegistration.mobile] = {
-          username: pendingRegistration.username,
-          mobile: pendingRegistration.mobile,
-          password: pendingRegistration.password,
-          balance: 0,
-          commission: 0,
-          withdrawals: [],
-          history: { success: [], pending: [], failed: [] },
-        };
-        saveUsers(users);
-        const mobile = pendingRegistration.mobile;
-        pendingRegistration = null;
-        e.currentTarget.reset();
-        openDashboard(mobile);
+        users[pendingRegistration.mobile] = { username: pendingRegistration.username, mobile: pendingRegistration.mobile, password: pendingRegistration.password, balance: 0, commission: 0, withdrawals: [], history: { success: [], pending: [], failed: [] } };
+        saveUsers(users); const mobile = pendingRegistration.mobile; pendingRegistration = null; e.currentTarget.reset(); openDashboard(mobile);
       });
 
       document.getElementById("fpSendOtpBtn").addEventListener("click", () => {
-        const mobile = document.getElementById("fpMobile").value.trim();
-        const status = document.getElementById("forgotStatus");
-        status.classList.remove("is-ok");
-        status.textContent = "";
+        const mobile = document.getElementById("fpMobile").value.trim(); const status = document.getElementById("forgotStatus"); status.classList.remove("is-ok"); status.textContent = "";
         if (!/^\d{10}$/.test(mobile)) return (status.textContent = "Enter a valid 10-digit mobile number.");
         if (!loadUsers()[mobile]) return (status.textContent = "No account found with this mobile number.");
-        pendingResetMobile = mobile;
-        pendingResetOtp = drawOtpFromPool();
-        document.getElementById("fpStep1Fields").hidden = true;
-        document.getElementById("fpStep2Fields").hidden = false;
-        document.getElementById("fpStep1").classList.replace("is-active", "is-done");
-        document.getElementById("fpLine1").classList.add("is-done");
-        document.getElementById("fpStep2").classList.add("is-active");
+        pendingResetMobile = mobile; pendingResetOtp = drawOtpFromPool();
+        document.getElementById("fpStep1Fields").hidden = true; document.getElementById("fpStep2Fields").hidden = false;
+        document.getElementById("fpStep1").classList.replace("is-active", "is-done"); document.getElementById("fpLine1").classList.add("is-done"); document.getElementById("fpStep2").classList.add("is-active");
         setTimeout(() => (document.getElementById("fpOtp").value = pendingResetOtp), 800);
       });
 
       document.getElementById("fpVerifyOtpBtn").addEventListener("click", () => {
-        const otpInput = document.getElementById("fpOtp").value.trim();
-        const status = document.getElementById("forgotStatus");
-        status.classList.remove("is-ok");
+        const otpInput = document.getElementById("fpOtp").value.trim(); const status = document.getElementById("forgotStatus"); status.classList.remove("is-ok");
         if (otpInput !== pendingResetOtp) return (status.textContent = "Invalid OTP.");
-        document.getElementById("fpStep2Fields").hidden = true;
-        document.getElementById("fpStep3Fields").hidden = false;
-        document.getElementById("fpStep2").classList.replace("is-active", "is-done");
-        document.getElementById("fpLine2").classList.add("is-done");
-        document.getElementById("fpStep3").classList.add("is-active");
-        status.textContent = "";
+        document.getElementById("fpStep2Fields").hidden = true; document.getElementById("fpStep3Fields").hidden = false;
+        document.getElementById("fpStep2").classList.replace("is-active", "is-done"); document.getElementById("fpLine2").classList.add("is-done"); document.getElementById("fpStep3").classList.add("is-active"); status.textContent = "";
       });
 
       document.getElementById("forgotForm").addEventListener("submit", (e) => {
-        e.preventDefault();
-        const status = document.getElementById("forgotStatus");
-        const np = document.getElementById("fpNewPassword").value;
-        const cp = document.getElementById("fpConfirmPassword").value;
-        status.classList.remove("is-ok");
+        e.preventDefault(); const status = document.getElementById("forgotStatus"); const np = document.getElementById("fpNewPassword").value; const cp = document.getElementById("fpConfirmPassword").value; status.classList.remove("is-ok");
         if (np.length < 6) return (status.textContent = "Password must be at least 6 characters.");
         if (np !== cp) return (status.textContent = "Passwords do not match.");
         const users = loadUsers();
-        if (pendingResetMobile && users[pendingResetMobile]) {
-          users[pendingResetMobile].password = np;
-          saveUsers(users);
-          document.getElementById("fpStep3Fields").hidden = true;
-          document.getElementById("fpSuccessBanner").hidden = false;
-          status.textContent = "";
-        }
+        if (pendingResetMobile && users[pendingResetMobile]) { users[pendingResetMobile].password = np; saveUsers(users); document.getElementById("fpStep3Fields").hidden = true; document.getElementById("fpSuccessBanner").hidden = false; status.textContent = ""; }
       });
 
       document.getElementById("changePassForm").addEventListener("submit", (e) => {
-        e.preventDefault();
-        const cur = document.getElementById("currentPass").value;
-        const nxt = document.getElementById("newPass").value;
-        const status = document.getElementById("changePassStatus");
-        const user = getActiveUser();
-        status.classList.remove("is-ok");
+        e.preventDefault(); const cur = document.getElementById("currentPass").value; const nxt = document.getElementById("newPass").value; const status = document.getElementById("changePassStatus"); const user = getActiveUser(); status.classList.remove("is-ok");
         if (!user || user.password !== cur) return (status.textContent = "Current password is incorrect.");
         if (nxt.length < 6) return (status.textContent = "New password must be at least 6 characters.");
-        updateActiveUser((u) => { u.password = nxt; });
-        status.classList.add("is-ok");
-        status.textContent = "Password updated successfully!";
-        e.currentTarget.reset();
+        updateActiveUser((u) => { u.password = nxt; }); status.classList.add("is-ok"); status.textContent = "Password updated successfully!"; e.currentTarget.reset();
       });
 
-      /* CLEAN FULL-SCREEN CUSTOMER SUPPORT */
       const supportModal = document.getElementById("supportModal");
       const supportMsgs = document.getElementById("supportMessages");
-
       function appendSupportMsg(text, isUser) {
-        const row = document.createElement("div");
-        row.className = "chat-row" + (isUser ? " is-user" : "");
+        const row = document.createElement("div"); row.className = "chat-row" + (isUser ? " is-user" : "");
         const time = new Date().toLocaleTimeString("en-IN", { hour: "2-digit", minute: "2-digit" });
-
-        const bubble = document.createElement("div");
-        bubble.className = "chat-bubble";
-        bubble.textContent = text;
-
-        const timeEl = document.createElement("div");
-        timeEl.className = "chat-time";
-        timeEl.textContent = time;
-
-        row.appendChild(bubble);
-        row.appendChild(timeEl);
-        supportMsgs.appendChild(row);
-        supportMsgs.scrollTop = supportMsgs.scrollHeight;
+        const bubble = document.createElement("div"); bubble.className = "chat-bubble"; bubble.textContent = text;
+        const timeEl = document.createElement("div"); timeEl.className = "chat-time"; timeEl.textContent = time;
+        row.appendChild(bubble); row.appendChild(timeEl); supportMsgs.appendChild(row); supportMsgs.scrollTop = supportMsgs.scrollHeight;
       }
-
-      document.getElementById("supportBtn").addEventListener("click", () => {
-        supportModal.hidden = false;
-      });
-      document.getElementById("supportCloseBtn").addEventListener("click", () => {
-        supportModal.hidden = true;
-      });
+      document.getElementById("supportBtn").addEventListener("click", () => { supportModal.hidden = false; });
+      document.getElementById("supportCloseBtn").addEventListener("click", () => { supportModal.hidden = true; });
       document.getElementById("supportChatForm").addEventListener("submit", (e) => {
-        e.preventDefault();
-        const input = document.getElementById("supportChatInput");
-        const txt = input.value.trim();
-        if (!txt) return;
-        appendSupportMsg(txt, true);
-        input.value = "";
-        setTimeout(() => {
-          appendSupportMsg("Please wait, our team will contact you soon.", false);
-        }, 500);
+        e.preventDefault(); const input = document.getElementById("supportChatInput"); const txt = input.value.trim(); if (!txt) return;
+        appendSupportMsg(txt, true); input.value = "";
+        setTimeout(() => appendSupportMsg("Please wait, our team will contact you soon.", false), 500);
       });
 
       setWithdrawMethod("bank");
-      applyTheme(localStorage.getItem(STORAGE_KEYS.THEME) || "dark");
+      applyTheme();
       startTelegramPolling();
       const savedSession = getSession();
-      if (savedSession && loadUsers()[savedSession]) {
-        openDashboard(savedSession);
-      } else {
-        showAuthPage("loginPage");
-      }
+      if (savedSession && loadUsers()[savedSession]) openDashboard(savedSession);
+      else showAuthPage("loginPage");
     });
   </script>
 </body>
